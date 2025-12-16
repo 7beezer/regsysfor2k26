@@ -76,6 +76,9 @@ const EditRegistration = () => {
           </div>
         )}
       </div>
+      <div className="branding">
+        code2k26
+      </div>
     </div>
   );
 };

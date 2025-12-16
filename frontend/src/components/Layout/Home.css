@@ -8,6 +8,18 @@
   position: relative;
 }
 
+.branding {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  color: #888888;
+  font-size: 14.5px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: bold;
+  font-style: oblique;
+  z-index: 1000;
+}
+
 .home-content {
   max-width: 640px;
   width: 100%;
@@ -25,8 +37,19 @@
 .home-header h1 {
   font-size: 32px;
   margin-bottom: 32px;
-  text-transform: uppercase;
   letter-spacing: 2px;
+}
+
+.poppins-font {
+  font-family: 'Poppins', sans-serif;
+  text-transform: none !important;
+}
+
+.poppins-bold-oblique {
+  font-family: 'Poppins', sans-serif;
+  font-weight: bold;
+  font-style: oblique;
+  text-transform: none !important;
 }
 
 .home-actions {
@@ -87,5 +110,3 @@
     font-size: 24px;
   }
 }
-
-

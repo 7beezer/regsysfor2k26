@@ -38,10 +38,15 @@ def generate_registration_pdf(registration):
         pdf = FPDF()
         pdf.add_page()
         pdf.set_font("Arial", size=12)
+        
+        # Set margins to ensure content fits within page
+        pdf.set_left_margin(10)
+        pdf.set_right_margin(10)
+        pdf.set_auto_page_break(True, margin=15)
 
         # Header
         pdf.set_font("Arial", 'B', 16)
-        pdf.cell(200, 10, txt="CODE 2K26 Registration Confirmation", ln=True, align='C')
+        pdf.cell(200, 10, txt="code2k26 Registration Info", ln=True, align='C')
         pdf.ln(10)
 
         # Registration ID
@@ -49,32 +54,78 @@ def generate_registration_pdf(registration):
         pdf.cell(200, 10, txt=f"Registration ID: {registration.registration_id}", ln=True, align='C')
         pdf.ln(10)
 
-        # School Info
+        # School Info with Grid Layout
         pdf.set_font("Arial", 'B', 12)
         pdf.cell(200, 10, txt="School Information", ln=True)
         pdf.set_font("Arial", size=12)
-        pdf.cell(50, 8, txt="School Name:", ln=False)
-        pdf.cell(150, 8, txt=registration.school_name, ln=True)
-        pdf.cell(50, 8, txt="School Code:", ln=False)
-        pdf.cell(150, 8, txt=registration.school_code, ln=True)
-        pdf.cell(50, 8, txt="Email:", ln=False)
-        pdf.cell(150, 8, txt=registration.school_email, ln=True)
-        pdf.cell(50, 8, txt="Teacher Name:", ln=False)
-        pdf.cell(150, 8, txt=registration.teacher_name, ln=True)
-        pdf.cell(50, 8, txt="Teacher Mobile:", ln=False)
-        pdf.cell(150, 8, txt=registration.teacher_mobile, ln=True)
-        pdf.cell(50, 8, txt="Registered On:", ln=False)
-        pdf.cell(150, 8, txt=registration.created_at.strftime('%Y-%m-%d %H:%M:%S'), ln=True)
-        pdf.ln(5)
+        
+        # Create a grid-like layout for school information
+        # Column widths: 50 for labels, 130 for values (total 180, leaving 20mm margin)
+        col_width_label = 50
+        col_width_value = 130
+        row_height = 8
+        
+        # Draw grid headers
+        pdf.set_fill_color(200, 200, 200)
+        pdf.cell(col_width_label, row_height, txt="Field", border=1, fill=True)
+        pdf.cell(col_width_value, row_height, txt="Value", border=1, fill=True, ln=True)
+        
+        # Reset fill color
+        pdf.set_fill_color(255, 255, 255)
+        
+        # School Name
+        pdf.cell(col_width_label, row_height, txt="School Name:", border=1)
+        pdf.cell(col_width_value, row_height, txt=registration.school_name, border=1, ln=True)
+        
+        # School Code
+        pdf.cell(col_width_label, row_height, txt="School Code:", border=1)
+        pdf.cell(col_width_value, row_height, txt=registration.school_code, border=1, ln=True)
+        
+        # Email
+        pdf.cell(col_width_label, row_height, txt="Email:", border=1)
+        pdf.cell(col_width_value, row_height, txt=registration.school_email, border=1, ln=True)
+        
+        # Teacher Name
+        pdf.cell(col_width_label, row_height, txt="Teacher Name:", border=1)
+        pdf.cell(col_width_value, row_height, txt=registration.teacher_name, border=1, ln=True)
+        
+        # Teacher Mobile
+        pdf.cell(col_width_label, row_height, txt="Teacher Mobile:", border=1)
+        pdf.cell(col_width_value, row_height, txt=registration.teacher_mobile, border=1, ln=True)
+        
+        # Registered On
+        pdf.cell(col_width_label, row_height, txt="Registered On:", border=1)
+        pdf.cell(col_width_value, row_height, txt=registration.created_at.strftime('%Y-%m-%d %H:%M:%S'), border=1, ln=True)
+        
+        pdf.ln(10)
 
-        # Events & Participants
+        # Events & Participants with Grid Layout
         pdf.set_font("Arial", 'B', 12)
         pdf.cell(200, 10, txt="Registered Events & Participants", ln=True)
         pdf.set_font("Arial", size=12)
+        
+        # Create a grid for events and participants
+        col_width_event = 90
+        col_width_participant = 90
+        row_height = 8
+        
+        # Draw grid headers
+        pdf.set_fill_color(200, 200, 200)
+        pdf.cell(col_width_event, row_height, txt="Event Name", border=1, fill=True)
+        pdf.cell(col_width_participant, row_height, txt="Participants", border=1, fill=True, ln=True)
+        
+        # Reset fill color
+        pdf.set_fill_color(255, 255, 255)
+        
+        # Populate grid with event data
         for event_name, participants in events.items():
-            pdf.cell(200, 8, txt=f"Event: {event_name}", ln=True)
-            for participant in participants:
-                pdf.cell(200, 8, txt=f"  - {participant}", ln=True)
+            # Event name cell
+            pdf.cell(col_width_event, row_height, txt=event_name, border=1)
+            
+            # Participants cell (comma-separated)
+            participants_text = ", ".join(participants)
+            pdf.cell(col_width_participant, row_height, txt=participants_text, border=1, ln=True)
+        
         pdf.ln(10)
 
         # Footer

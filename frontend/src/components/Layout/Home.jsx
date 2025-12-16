@@ -10,9 +10,9 @@ const Home = () => {
     <div className="home-container">
       <div className="home-content pixel-border-simple">
         <div className="home-header">
-          <h1>Welcome to the CODE 2K26 Registration</h1>
+          <h1 className="poppins-font">welcome to registrations</h1>
         </div>
-        
+         
         <div className="home-actions">
           <div className="action-card">
             <h2>Register</h2>
@@ -21,7 +21,7 @@ const Home = () => {
               Register
             </PixelatedButton>
           </div>
-          
+           
           <div className="action-card">
             <h2>Edit</h2>
             <p>Already registered? Edit your registration here!</p>
@@ -30,13 +30,14 @@ const Home = () => {
             </PixelatedButton>
           </div>
         </div>
-        
+         
 
+      </div>
+      <div className="branding">
+        <span className="poppins-bold-oblique">code2k26</span>
       </div>
     </div>
   );
 };
 
 export default Home;
-
-
