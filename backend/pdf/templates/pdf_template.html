@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Registration Details - CODE 2K26</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Consolas&display=swap');
+        @page {
+            size: A4;
+            margin: 20mm;
+        }
+        body {
+            font-family: 'Consolas', monospace;
+            background-color: #FFFFFF;
+            color: #000000;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            background-color: #FFFFFF;
+            border: 3px solid #000000;
+            padding: 30px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #000000;
+            padding-bottom: 20px;
+        }
+        .header h1 {
+            color: #000000;
+            margin: 0;
+            font-size: 32px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+        .header h2 {
+            color: #000000;
+            margin: 10px 0 0 0;
+            font-size: 18px;
+            font-weight: normal;
+        }
+        .content {
+            margin: 30px 0;
+        }
+        .info-section {
+            margin: 25px 0;
+            padding: 20px;
+            border: 2px solid #000000;
+        }
+        .info-section h2 {
+            color: #000000;
+            font-size: 20px;
+            margin-top: 0;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            border-bottom: 1px solid #000000;
+            padding-bottom: 10px;
+        }
+        .info-row {
+            margin: 12px 0;
+            padding: 8px 0;
+        }
+        .info-label {
+            font-weight: bold;
+            display: inline-block;
+            width: 180px;
+            text-transform: uppercase;
+        }
+        .info-value {
+            color: #000000;
+        }
+        .registration-id {
+            background-color: #000000;
+            color: #FFFFFF;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 18px;
+            margin: 25px 0;
+            letter-spacing: 3px;
+            border: 3px solid #000000;
+        }
+        .events-list {
+            margin: 15px 0;
+        }
+        .event-item {
+            margin: 15px 0;
+            padding: 15px;
+            border: 2px solid #000000;
+        }
+        .event-name {
+            font-weight: bold;
+            font-size: 16px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #000000;
+            padding-bottom: 5px;
+        }
+        .participants {
+            margin-top: 10px;
+            padding-left: 20px;
+        }
+        .participant-name {
+            margin: 5px 0;
+            padding: 3px 0;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #000000;
+            font-size: 12px;
+            color: #000000;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>CODE 2K26</h1>
+            <h2>Registration Confirmation</h2>
+        </div>
+        
+        <div class="registration-id">{{ registration_id }}</div>
+        
+        <div class="content">
+            <div class="info-section">
+                <h2>School Information</h2>
+                <div class="info-row">
+                    <span class="info-label">School Name:</span>
+                    <span class="info-value">{{ school_name }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">School Code:</span>
+                    <span class="info-value">{{ school_code }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">School Email:</span>
+                    <span class="info-value">{{ school_email }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Teacher Name:</span>
+                    <span class="info-value">{{ teacher_name }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Teacher Mobile:</span>
+                    <span class="info-value">{{ teacher_mobile }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Registration ID:</span>
+                    <span class="info-value">{{ registration_id }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Registered On:</span>
+                    <span class="info-value">{{ created_at }}</span>
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <h2>Registered Events & Participants</h2>
+                <div class="events-list">
+                    {% for event_name, participants in events.items %}
+                    <div class="event-item">
+                        <div class="event-name">{{ event_name }}</div>
+                        <div class="participants">
+                            {% for participant in participants %}
+                            <div class="participant-name">• {{ participant }}</div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>This is an official registration confirmation for CODE 2K26</p>
+            <p>Generated on {{ generated_at }}</p>
+        </div>
+    </div>
+</body>
+</html>
+
+

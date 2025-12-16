@@ -1,0 +1,17 @@
+.participant-step {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.participant-instruction {
+  margin-bottom: 24px;
+  color: #FFFFFF;
+  font-size: 14px;
+}
+
+.participants-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+

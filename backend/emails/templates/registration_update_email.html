@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Updated - CODE 2K26</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Consolas&display=swap');
+        body {
+            font-family: 'Consolas', monospace;
+            background-color: #FFFFFF;
+            color: #000000;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #FFFFFF;
+            border: 2px solid #000000;
+            padding: 30px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            color: #000000;
+            margin: 0;
+            font-size: 24px;
+            text-transform: uppercase;
+        }
+        .success-icon {
+            text-align: center;
+            font-size: 48px;
+            margin: 20px 0;
+        }
+        .content {
+            margin: 30px 0;
+        }
+        .info-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #000000;
+        }
+        .info-section h2 {
+            color: #000000;
+            font-size: 18px;
+            margin-top: 0;
+            text-transform: uppercase;
+        }
+        .info-row {
+            margin: 10px 0;
+            padding: 5px 0;
+        }
+        .info-label {
+            font-weight: bold;
+            display: inline-block;
+            width: 150px;
+        }
+        .info-value {
+            color: #000000;
+        }
+        .registration-id {
+            background-color: #FFFFFF;
+            color: #000000;
+            padding: 10px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 16px;
+            margin: 20px 0;
+            letter-spacing: 2px;
+        }
+        .events-list {
+            margin: 10px 0;
+        }
+        .event-item {
+            margin: 10px 0;
+            padding: 10px;
+            border: 1px solid #FFFFFF;
+        }
+        .event-name {
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .participants {
+            margin-top: 5px;
+            padding-left: 20px;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #000000;
+            font-size: 12px;
+            color: #000000;
+        }
+        .link {
+            color: #000000;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>CODE 2K26</h1>
+            <div class="success-icon">✓</div>
+            <h2>Registration Updated Successfully</h2>
+        </div>
+        
+        <div class="content">
+            <p>Hello {{ teacher_name }},</p>
+            <p>Your registration has been updated for CODE 2K26. Participants from Primary and Middle have to join WhatsApp group and participants from Senior have to join Discord Server. Below are your updated registration details:</p>
+            
+            <div class="registration-id">{{ registration_id }}</div>
+            
+            <div class="info-section">
+                <h2>School Information</h2>
+                <div class="info-row">
+                    <span class="info-label">School Name:</span>
+                    <span class="info-value">{{ school_name }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">School Code:</span>
+                    <span class="info-value">{{ school_code }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Registration ID:</span>
+                    <span class="info-value">{{ registration_id }}</span>
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <h2>Registered Events</h2>
+                <div class="events-list">
+                    {% for event_name, participants in events.items %}
+                    <div class="event-item">
+                        <div class="event-name">{{ event_name }}</div>
+                        <div class="participants">
+                            {% for participant in participants %}
+                            • {{ participant }}<br>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Thank you for registering for CODE 2K26!</p>
+            <p>For any queries, please contact us.</p>
+        </div>
+    </div>
+</body>
+</html>
+
+

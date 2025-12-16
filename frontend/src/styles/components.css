@@ -1,0 +1,74 @@
+/* Component-specific styles */
+
+/* Button base styles */
+button {
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 16px;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  color: #000000;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.2s ease-in-out;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Input base styles */
+input, textarea {
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 16px;
+  background-color: transparent;
+  color: #000000;
+  border: 2px solid #000000;
+  padding: 8px 12px;
+  width: 100%;
+  transition: all 0.2s ease-in-out;
+}
+
+input:focus, textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px #000000;
+}
+
+input:disabled, textarea:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #808080;
+}
+
+/* Label styles */
+label {
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: block;
+  margin-bottom: 8px;
+  color: #000000;
+}
+
+/* Error message styles */
+.error-message {
+  color: #000000;
+  font-size: 14px;
+  margin-top: 4px;
+  padding: 4px 8px;
+  border: 1px solid #000000;
+  background-color: #FFFFFF;
+}
+
+/* Loading states */
+.loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+

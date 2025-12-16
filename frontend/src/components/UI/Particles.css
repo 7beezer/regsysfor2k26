@@ -1,0 +1,23 @@
+.particles-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.7;
+  mix-blend-mode: multiply;
+}
+
+/* Fine grain: smaller screens slightly reduce density via CSS scaling */
+@media (max-width: 480px) {
+  .particles-canvas {
+    opacity: 0.45;
+  }
+}
+
+/* Slight blur to emulate depth (keeps CPU low) */
+.particles-canvas {
+  filter: blur(0.2px);
+}

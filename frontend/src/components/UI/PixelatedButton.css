@@ -1,0 +1,147 @@
+:root {
+  --btn-accent: #00bcd4;
+  --btn-accent-strong: #00a8bf;
+  --btn-foreground: #000000;
+}
+
+.pixelated-button {
+  padding: 12px 24px;
+  border: 2px solid rgba(255,255,255,0.06);
+  background-color: var(--btn-accent);
+  color: #ffffff;
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: transform 220ms cubic-bezier(.2,.9,.2,1), box-shadow 220ms ease, background 180ms ease;
+  position: relative;
+  display: inline-block;
+  min-width: 120px;
+  border-radius: 6px;
+  overflow: visible;
+}
+
+.btn-inner {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-text {
+  display: inline-block;
+  position: relative;
+  z-index: 3;
+  transition: transform 300ms cubic-bezier(.2,.9,.2,1);
+}
+
+.btn-highlight {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 100%;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(255,255,255,0.12), rgba(255,255,255,0.02));
+  transform: translateX(-110%);
+  transition: transform 420ms cubic-bezier(.2,.9,.2,1), opacity 300ms ease;
+  opacity: 0;
+  border-radius: 6px;
+}
+
+.pixelated-button:hover:not(.disabled) {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 14px 40px rgba(0,0,0,0.6), 0 0 20px rgba(0,188,212,0.12);
+}
+
+.pixelated-button:hover .btn-text {
+  transform: translateX(6px) rotateZ(0.5deg);
+}
+
+.pixelated-button:hover .btn-highlight {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.pixelated-button:active:not(.disabled) {
+  transform: translateY(-1px) scale(0.99);
+}
+
+.pixelated-button.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pixelated-button:focus {
+  outline: 3px solid rgba(0,188,212,0.18);
+  outline-offset: 3px;
+}
+
+.pixelated-button-primary {
+  background-color: transparent;
+  color: #FFFFFF;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+
+.pixelated-button-primary:hover:not(.disabled) {
+  background-color: rgba(255,255,255,0.06);
+}
+
+.pixelated-button-secondary {
+  background-color: transparent;
+  color: #FFFFFF;
+  border: 2px solid rgba(255,255,255,0.12);
+}
+
+.pixelated-button-secondary:hover:not(.disabled) {
+  background-color: rgba(255,255,255,0.04);
+}
+
+/* subtle moving glow using pseudo element */
+.pixelated-button::after {
+  content: '';
+  position: absolute;
+  left: -20%;
+  top: -40%;
+  width: 140%;
+  height: 180%;
+  background: radial-gradient(circle at 10% 10%, rgba(255,255,255,0.06), transparent 10%, transparent 60%);
+  opacity: 0;
+  transition: opacity 260ms ease, transform 420ms ease;
+  pointer-events: none;
+}
+
+.pixelated-button:hover::after {
+  opacity: 1;
+  transform: translateX(6%);
+}
+
+/* Invert buttons when used on light backgrounds */
+.light-theme .pixelated-button {
+  background-color: transparent !important;
+  color: #111111 !important;
+  border-color: rgba(0,0,0,0.14) !important;
+}
+
+.light-theme .pixelated-button:hover:not(.disabled) {
+  background-color: rgba(0,0,0,0.06) !important;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08) !important;
+}
+
+.light-theme .pixelated-button::after {
+  background: linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+}
+
+/* Ensure disabled appearance consistent */
+.pixelated-button.disabled,
+.pixelated-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+

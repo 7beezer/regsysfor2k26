@@ -1,0 +1,60 @@
+.pixelated-input-container {
+  margin-bottom: 16px;
+}
+
+.pixelated-input-label {
+  display: block;
+  margin-bottom: 8px;
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #FFFFFF;
+}
+
+.pixelated-input-label .required {
+  color: #FFFFFF;
+  margin-left: 4px;
+}
+
+.pixelated-input {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid rgba(255,255,255,0.12);
+  background-color: rgba(0,0,0,0.48);
+  color: #FFFFFF;
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 16px;
+  transition: all 0.12s ease-in-out;
+}
+
+.pixelated-input:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255,255,255,0.08);
+  transform: translateY(-1px);
+}
+
+.pixelated-input::placeholder {
+  color: rgba(255,255,255,0.5);
+}
+
+.pixelated-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pixelated-input.error {
+  border-color: #FFFFFF;
+  box-shadow: 0 0 0 1px #FFFFFF;
+}
+
+.pixelated-input-container .error-message {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #FFDDDD;
+  padding: 4px 8px;
+  border: 1px solid rgba(255,0,0,0.2);
+  background-color: rgba(255,0,0,0.04);
+}
+
+

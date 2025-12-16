@@ -1,0 +1,287 @@
+"""
+API views for CODE2K26 Registration System.
+"""
+from django.conf import settings
+from django.db import transaction
+from django.db import models as dj_models
+from rest_framework import viewsets, status
+from rest_framework.decorators import action, api_view, permission_classes
+from rest_framework.response import Response
+from rest_framework.permissions import AllowAny
+from .models import Event, Registration
+from .serializers import (
+    EventSerializer, RegistrationSerializer, RegistrationCreateSerializer,
+    RegistrationUpdateSerializer
+)
+from .permissions import AdminOnly
+from sheets.sync import sync_registration_to_sheets, delete_registration_from_sheets
+from emails.service import send_registration_email, send_registration_update_email
+# Lazy import for PDF generator (WeasyPrint may not be available)
+
+
+class EventViewSet(viewsets.ReadOnlyModelViewSet):
+    """ViewSet for viewing events."""
+    queryset = Event.objects.filter(is_active=True)
+    serializer_class = EventSerializer
+    permission_classes = [AllowAny]
+    pagination_class = None  # Disable pagination for events (few events)
+
+
+class RegistrationViewSet(viewsets.ModelViewSet):
+    """ViewSet for registration operations."""
+    queryset = Registration.objects.prefetch_related('participants__event').all()
+    permission_classes = [AllowAny]  # Public registration, admin for edit/delete
+    
+    def get_serializer_class(self):
+        if self.action == 'create':
+            return RegistrationCreateSerializer
+        elif self.action in ['update', 'partial_update']:
+            return RegistrationUpdateSerializer
+        return RegistrationSerializer
+    
+    def get_permissions(self):
+        """Override permissions for admin-only actions."""
+        # Delete always requires admin
+        # Update/partial_update can be public if accessed by registration_id, admin if by pk
+        if self.action == 'destroy':
+            return [AdminOnly()]
+        return super().get_permissions()
+    
+    @transaction.atomic
+    def create(self, request, *args, **kwargs):
+        """Create a new registration with participants."""
+        try:
+            serializer = self.get_serializer(data=request.data)
+            serializer.is_valid(raise_exception=True)
+            
+            registration = serializer.save()
+        except Exception as e:
+            # Log the actual error for debugging
+            import logging
+            logger = logging.getLogger(__name__)
+            logger.error(f"Registration creation error: {str(e)}", exc_info=True)
+            # Re-raise to return proper error response
+            raise
+        
+        # Sync to Google Sheets (non-blocking, log errors)
+        try:
+            sync_registration_to_sheets(registration)
+        except Exception as e:
+            # Log error but don't fail registration
+            import logging
+            logger = logging.getLogger(__name__)
+            logger.error(f"Failed to sync registration {registration.registration_id} to Sheets: {str(e)}")
+        
+        # Send email (non-blocking, log errors)
+        try:
+            send_registration_email(registration)
+        except Exception as e:
+            import logging
+            logger = logging.getLogger(__name__)
+            logger.error(f"Failed to send email for registration {registration.registration_id}: {str(e)}")
+        
+        response_serializer = RegistrationSerializer(registration)
+        return Response(response_serializer.data, status=status.HTTP_201_CREATED)
+    
+    def retrieve(self, request, *args, **kwargs):
+        """Retrieve a registration by ID or registration_id."""
+        registration_id = kwargs.get('pk')
+        try:
+            registration = Registration.objects.prefetch_related('participants__event').get(
+                registration_id=registration_id
+            )
+        except Registration.DoesNotExist:
+            try:
+                registration = Registration.objects.prefetch_related('participants__event').get(
+                    pk=registration_id
+                )
+            except Registration.DoesNotExist:
+                return Response(
+                    {'error': 'Registration not found'},
+                    status=status.HTTP_404_NOT_FOUND
+                )
+        
+        serializer = self.get_serializer(registration)
+        return Response(serializer.data)
+    
+    @transaction.atomic
+    def update(self, request, *args, **kwargs):
+        """Update a registration. Public if accessed by registration_id, admin if by pk."""
+        lookup_url_kwarg = self.lookup_url_kwarg or self.lookup_field
+        lookup_value = self.kwargs[lookup_url_kwarg]
+        
+        # Determine if this is admin access (numeric pk) or public access (registration_id)
+        is_numeric_id = False
+        try:
+            int(lookup_value)
+            is_numeric_id = True
+        except ValueError:
+            pass
+        
+        # If accessing by numeric ID (admin panel), require admin auth
+        if is_numeric_id:
+            auth_header = request.headers.get('Authorization', '')
+            if not (auth_header.startswith('Bearer') and auth_header.replace('Bearer ', '').strip() == 'authenticated'):
+                return Response(
+                    {'error': 'Admin authentication required for this operation'},
+                    status=status.HTTP_403_FORBIDDEN
+                )
+            # Get by pk for admin
+            try:
+                instance = Registration.objects.prefetch_related('participants__event').get(pk=lookup_value)
+            except Registration.DoesNotExist:
+                return Response(
+                    {'error': 'Registration not found'},
+                    status=status.HTTP_404_NOT_FOUND
+                )
+        else:
+            # Public access by registration_id
+            try:
+                instance = Registration.objects.prefetch_related('participants__event').get(registration_id=lookup_value)
+            except Registration.DoesNotExist:
+                return Response(
+                    {'error': 'Registration not found'},
+                    status=status.HTTP_404_NOT_FOUND
+                )
+        
+        serializer = self.get_serializer(instance, data=request.data)
+        serializer.is_valid(raise_exception=True)
+        
+        registration = serializer.save()
+        
+        # Sync to Google Sheets
+        try:
+            sync_registration_to_sheets(registration)
+        except Exception as e:
+            import logging
+            logger = logging.getLogger(__name__)
+            logger.error(f"Failed to sync registration {registration.registration_id} to Sheets: {str(e)}")
+        
+        # Send update email
+        try:
+            send_registration_update_email(registration)
+        except Exception as e:
+            import logging
+            logger = logging.getLogger(__name__)
+            logger.error(f"Failed to send update email for registration {registration.registration_id}: {str(e)}")
+        
+        response_serializer = RegistrationSerializer(registration)
+        return Response(response_serializer.data)
+    
+    @transaction.atomic
+    def destroy(self, request, *args, **kwargs):
+        """Delete a registration."""
+        instance = self.get_object()
+        registration_id = instance.registration_id
+        
+        # Delete from Google Sheets
+        try:
+            delete_registration_from_sheets(instance)
+        except Exception as e:
+            import logging
+            logger = logging.getLogger(__name__)
+            logger.error(f"Failed to delete registration {registration_id} from Sheets: {str(e)}")
+        
+        instance.delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+@api_view(['POST'])
+@permission_classes([AllowAny])
+def admin_login(request):
+    """Simple password-based admin login."""
+    password = request.data.get('password')
+    
+    if password == settings.ADMIN_PASSWORD:
+        # Return success (in production, use proper JWT/session auth)
+        return Response({'success': True, 'message': 'Login successful'})
+    
+    return Response(
+        {'success': False, 'error': 'Invalid password'},
+        status=status.HTTP_401_UNAUTHORIZED
+    )
+
+
+@api_view(['GET'])
+@permission_classes([AdminOnly])
+def admin_registrations(request):
+    """List all registrations for admin."""
+    search_query = request.query_params.get('search', '')
+    queryset = Registration.objects.prefetch_related('participants__event').all()
+    
+    if search_query:
+        queryset = queryset.filter(
+            dj_models.Q(registration_id__icontains=search_query) |
+            dj_models.Q(school_code__icontains=search_query) |
+            dj_models.Q(school_name__icontains=search_query) |
+            dj_models.Q(school_email__icontains=search_query)
+        )
+    
+    # Use pagination
+    from rest_framework.pagination import PageNumberPagination
+    paginator = PageNumberPagination()
+    paginator.page_size = 50
+    page = paginator.paginate_queryset(queryset, request)
+    
+    if page is not None:
+        serializer = RegistrationSerializer(page, many=True)
+        return paginator.get_paginated_response(serializer.data)
+    
+    serializer = RegistrationSerializer(queryset, many=True)
+    return Response(serializer.data)
+
+
+@api_view(['GET'])
+@permission_classes([AdminOnly])
+def admin_search(request):
+    """Search registrations by registration ID or school code."""
+    query = request.query_params.get('q', '')
+    
+    if not query:
+        return Response({'error': 'Query parameter "q" is required'}, status=status.HTTP_400_BAD_REQUEST)
+    
+    from django.db.models import Q
+    
+    try:
+        registration = Registration.objects.prefetch_related('participants__event').get(
+            Q(registration_id=query) | Q(school_code=query)
+        )
+        serializer = RegistrationSerializer(registration)
+        return Response(serializer.data)
+    except Registration.DoesNotExist:
+        return Response({'error': 'Registration not found'}, status=status.HTTP_404_NOT_FOUND)
+    except Registration.MultipleObjectsReturned:
+        return Response({'error': 'Multiple registrations found'}, status=status.HTTP_400_BAD_REQUEST)
+
+
+@api_view(['GET'])
+@permission_classes([AdminOnly])
+def download_pdf(request, pk):
+    """Generate and download PDF for a registration."""
+    try:
+        registration = Registration.objects.prefetch_related('participants__event').get(pk=pk)
+    except Registration.DoesNotExist:
+        return Response({'error': 'Registration not found'}, status=status.HTTP_404_NOT_FOUND)
+    
+    try:
+        # Lazy import to avoid issues if WeasyPrint is not properly installed
+        from pdf.generator import generate_registration_pdf
+        pdf_response = generate_registration_pdf(registration)
+        return pdf_response
+    except ImportError as e:
+        import logging
+        logger = logging.getLogger(__name__)
+        logger.error(f"PDF backend import error: {str(e)}")
+        return Response(
+            {'error': f'PDF generation backend not available: {str(e)}'},
+            status=status.HTTP_503_SERVICE_UNAVAILABLE
+        )
+    except Exception as e:
+        import logging
+        logger = logging.getLogger(__name__)
+        logger.error(f"Failed to generate PDF for registration {registration.registration_id}: {str(e)}")
+        return Response(
+            {'error': 'Failed to generate PDF'},
+            status=status.HTTP_500_INTERNAL_SERVER_ERROR
+        )
+

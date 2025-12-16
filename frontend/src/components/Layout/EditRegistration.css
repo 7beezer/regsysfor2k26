@@ -1,0 +1,72 @@
+.edit-registration-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+  background-color: #FFFFFF;
+}
+
+.edit-registration-content {
+  max-width: 600px;
+  width: 100%;
+  padding: 60px 40px;
+  background-color: transparent;
+  color: #000000;
+}
+
+.edit-registration-content h1 {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 32px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.search-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.registration-info {
+  padding: 20px;
+  border: 2px solid #000000;
+  background-color: transparent;
+}
+
+.registration-info p {
+  margin-bottom: 12px;
+  font-size: 16px;
+}
+
+.registration-info p:last-child {
+  margin-bottom: 0;
+}
+
+.edit-footer {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid #000000;
+  text-align: center;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+@media (max-width: 768px) {
+  .edit-registration-content {
+    padding: 40px 24px;
+  }
+
+  .edit-registration-content h1 {
+    font-size: 24px;
+  }
+}
+
+

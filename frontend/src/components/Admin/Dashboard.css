@@ -1,0 +1,82 @@
+.admin-dashboard {
+  min-height: 100vh;
+  padding: 32px 16px;
+  background-color: #0b0b0b;
+  color: #FFFFFF;
+}
+
+.dashboard-header {
+  max-width: 1200px;
+  margin: 0 auto 32px;
+  padding: 18px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #FFFFFF;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border-radius: 6px;
+}
+
+.dashboard-header h1 {
+  font-size: 32px;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #FFFFFF;
+}
+
+.dashboard-actions {
+  display: flex;
+  gap: 16px;
+}
+
+.dashboard-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.search-bar {
+  margin-bottom: 24px;
+}
+
+.search-bar input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background-color: rgba(255,255,255,0.02);
+  color: #FFFFFF;
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 16px;
+}
+
+.search-bar input:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(255,255,255,0.06);
+}
+
+.search-bar input::placeholder {
+  color: rgba(255,255,255,0.6);
+}
+
+@media (max-width: 768px) {
+  .dashboard-header {
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .dashboard-header h1 {
+    font-size: 24px;
+  }
+
+  .dashboard-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+
