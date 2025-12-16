@@ -1,11 +1,11 @@
 """
-PDF generation service for registrations.
+PDF generation service for registrations using FPDF.
 """
 from datetime import datetime
-from django.template.loader import render_to_string
-from django.http import HttpResponse
-from io import BytesIO
-from django.http import HttpResponse
+from django.http import FileResponse
+from django.conf import settings
+from pathlib import Path
+import os
 
 
 def prepare_event_data(registration):
@@ -21,88 +21,93 @@ def prepare_event_data(registration):
 
 def generate_registration_pdf(registration):
     """
-    Generate a PDF for a registration.
-    Returns HttpResponse with PDF content.
+    Generate a PDF for a registration using FPDF.
+    Saves to MEDIA_ROOT/pdfs and returns FileResponse.
     """
     events = prepare_event_data(registration)
 
-    context = {
-        'registration_id': registration.registration_id,
-        'school_code': registration.school_code,
-        'school_name': registration.school_name,
-        'teacher_in_charge_email': registration.school_email,
-        'teacher_name': registration.teacher_name,
-        'teacher_mobile': registration.teacher_mobile,
-        'created_at': registration.created_at.strftime('%Y-%m-%d %H:%M:%S'),
-        'events': events,
-        'generated_at': datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
-    }
+    # Ensure pdf directory exists
+    media_root = getattr(settings, 'MEDIA_ROOT', None) or getattr(settings, 'STATIC_ROOT', None) or Path(settings.BASE_DIR)
+    pdf_dir = Path(media_root) / 'pdfs'
+    os.makedirs(pdf_dir, exist_ok=True)
+    pdf_path = pdf_dir / f"CODE2K26_Registration_{registration.registration_id}.pdf"
 
-    # Try WeasyPrint first (preferred HTML -> PDF)
     try:
-        from weasyprint import HTML
+        from fpdf import FPDF
 
-        html_string = render_to_string('pdf_template.html', context)
-        html = HTML(string=html_string)
-        pdf_file = html.write_pdf()
-        response = HttpResponse(pdf_file, content_type='application/pdf')
-        filename = f"CODE2K26_Registration_{registration.registration_id}.pdf"
-        response['Content-Disposition'] = f'attachment; filename="{filename}"'
-        return response
-    except Exception:
-        # Fall back to ReportLab-based simple PDF if WeasyPrint unavailable
-        try:
-            from reportlab.lib.pagesizes import A4
-            from reportlab.pdfgen import canvas
-        except Exception as e:
-            # ReportLab not available either
-            raise ImportError('No PDF backend available (WeasyPrint and ReportLab missing)') from e
+        pdf = FPDF()
+        pdf.add_page()
+        pdf.set_font("Arial", size=12)
 
-        buffer = BytesIO()
-        c = canvas.Canvas(buffer, pagesize=A4)
-        width, height = A4
-        x_margin = 40
-        y = height - 60
+        # Header
+        pdf.set_font("Arial", 'B', 16)
+        pdf.cell(200, 10, txt="CODE 2K26 Registration Confirmation", ln=True, align='C')
+        pdf.ln(10)
 
-        c.setFont('Helvetica-Bold', 14)
-        c.drawString(x_margin, y, 'CODE2K26 Registration')
-        y -= 24
+        # Registration ID
+        pdf.set_font("Arial", 'B', 14)
+        pdf.cell(200, 10, txt=f"Registration ID: {registration.registration_id}", ln=True, align='C')
+        pdf.ln(10)
 
-        c.setFont('Helvetica', 11)
-        c.drawString(x_margin, y, f'Registration ID: {registration.registration_id}')
-        y -= 18
-        c.drawString(x_margin, y, f'School Code: {registration.school_code}')
-        y -= 18
-        c.drawString(x_margin, y, f'School Name: {registration.school_name}')
-        y -= 18
-        c.drawString(x_margin, y, f'Teacher In-Charge Email: {registration.school_email}')
-        y -= 18
-        c.drawString(x_margin, y, f'Teacher: {registration.teacher_name} ({registration.teacher_mobile})')
-        y -= 26
+        # School Info
+        pdf.set_font("Arial", 'B', 12)
+        pdf.cell(200, 10, txt="School Information", ln=True)
+        pdf.set_font("Arial", size=12)
+        pdf.cell(50, 8, txt="School Name:", ln=False)
+        pdf.cell(150, 8, txt=registration.school_name, ln=True)
+        pdf.cell(50, 8, txt="School Code:", ln=False)
+        pdf.cell(150, 8, txt=registration.school_code, ln=True)
+        pdf.cell(50, 8, txt="Email:", ln=False)
+        pdf.cell(150, 8, txt=registration.school_email, ln=True)
+        pdf.cell(50, 8, txt="Teacher Name:", ln=False)
+        pdf.cell(150, 8, txt=registration.teacher_name, ln=True)
+        pdf.cell(50, 8, txt="Teacher Mobile:", ln=False)
+        pdf.cell(150, 8, txt=registration.teacher_mobile, ln=True)
+        pdf.cell(50, 8, txt="Registered On:", ln=False)
+        pdf.cell(150, 8, txt=registration.created_at.strftime('%Y-%m-%d %H:%M:%S'), ln=True)
+        pdf.ln(5)
 
-        c.setFont('Helvetica-Bold', 12)
-        c.drawString(x_margin, y, 'Events & Participants:')
-        y -= 18
+        # Events & Participants
+        pdf.set_font("Arial", 'B', 12)
+        pdf.cell(200, 10, txt="Registered Events & Participants", ln=True)
+        pdf.set_font("Arial", size=12)
+        for event_name, participants in events.items():
+            pdf.cell(200, 8, txt=f"Event: {event_name}", ln=True)
+            for participant in participants:
+                pdf.cell(200, 8, txt=f"  - {participant}", ln=True)
+        pdf.ln(10)
 
-        c.setFont('Helvetica', 10)
-        for event_name, names in events.items():
-            c.drawString(x_margin + 8, y, f'- {event_name}')
-            y -= 16
-            for pname in names:
-                c.drawString(x_margin + 18, y, f'• {pname}')
-                y -= 14
-                if y < 80:
-                    c.showPage()
-                    y = height - 60
-                    c.setFont('Helvetica', 10)
+        # Footer
+        pdf.set_font("Arial", size=10)
+        pdf.cell(200, 10, txt=f"Generated on {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}", ln=True, align='C')
 
-        c.showPage()
-        c.save()
-        pdf_value = buffer.getvalue()
-        buffer.close()
+        # Output to file
+        pdf.output(str(pdf_path))
 
-        response = HttpResponse(pdf_value, content_type='application/pdf')
+        # Return FileResponse
+        f = open(pdf_path, 'rb')
+        response = FileResponse(f, content_type='application/pdf')
         filename = f"CODE2K26_Registration_{registration.registration_id}.pdf"
         response['Content-Disposition'] = f'attachment; filename="{filename}"'
         return response
 
+    except Exception as e:
+        import logging
+        logger = logging.getLogger(__name__)
+        logger.error(f"Failed to generate PDF for registration {registration.registration_id}: {str(e)}", exc_info=True)
+        raise ImportError('FPDF generation failed') from e
+
+
+def ensure_registration_pdf(registration):
+    """Ensure a PDF exists for `registration`. Generates and saves the file if missing.
+
+    This function intentionally discards the HttpResponse and only performs generation side-effects.
+    It's safe to call from a background thread.
+    """
+    try:
+        # Call the main generator which writes file; ignore the returned response
+        generate_registration_pdf(registration)
+    except Exception as e:
+        import logging
+        logger = logging.getLogger(__name__)
+        logger.error(f"Pre-generate PDF failed for {registration.registration_id}: {e}", exc_info=True)

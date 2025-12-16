@@ -17,6 +17,11 @@ from .permissions import AdminOnly
 from sheets.sync import sync_registration_to_sheets, delete_registration_from_sheets
 from emails.service import send_registration_email, send_registration_update_email
 # Lazy import for PDF generator (WeasyPrint may not be available)
+from pathlib import Path
+import os
+from threading import Thread
+from pathlib import Path
+import os
 
 
 class EventViewSet(viewsets.ReadOnlyModelViewSet):
@@ -81,6 +86,7 @@ class RegistrationViewSet(viewsets.ModelViewSet):
             logger.error(f"Failed to send email for registration {registration.registration_id}: {str(e)}")
         
         response_serializer = RegistrationSerializer(registration)
+
         return Response(response_serializer.data, status=status.HTTP_201_CREATED)
     
     def retrieve(self, request, *args, **kwargs):
@@ -166,6 +172,7 @@ class RegistrationViewSet(viewsets.ModelViewSet):
             logger.error(f"Failed to send update email for registration {registration.registration_id}: {str(e)}")
         
         response_serializer = RegistrationSerializer(registration)
+
         return Response(response_serializer.data)
     
     @transaction.atomic
@@ -174,6 +181,15 @@ class RegistrationViewSet(viewsets.ModelViewSet):
         instance = self.get_object()
         registration_id = instance.registration_id
         
+        # Delete the PDF file if it exists
+        try:
+            media_root = getattr(settings, 'MEDIA_ROOT', None) or getattr(settings, 'STATIC_ROOT', None) or Path(settings.BASE_DIR)
+            pdf_path = Path(media_root) / 'pdfs' / f"CODE2K26_Registration_{registration_id}.pdf"
+            if pdf_path.exists():
+                os.remove(pdf_path)
+        except Exception:
+            pass
+
         # Delete from Google Sheets
         try:
             delete_registration_from_sheets(instance)

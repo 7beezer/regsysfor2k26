@@ -19,7 +19,7 @@ A full-stack registration system for CODE club's CODE2K26 symposium, built with 
 - Django REST Framework
 - SQLite (development) / PostgreSQL (production)
 - Google Sheets API (gspread)
-- WeasyPrint (PDF generation)
+- FPDF (PDF generation)
 
 **Frontend:**
 - React 18.2

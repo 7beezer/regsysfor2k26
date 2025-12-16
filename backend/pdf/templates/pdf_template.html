@@ -1,121 +1,29 @@
 <!DOCTYPE html>
 <html>
 <head>
+    {% load static %}
     <meta charset="UTF-8">
     <title>Registration Details - CODE 2K26</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Consolas&display=swap');
-        @page {
-            size: A4;
-            margin: 20mm;
+        /* Minimal, printer-friendly styles */
+        @font-face {
+            font-family: 'Roboto';
+            font-weight: 700;
+            src: url("{% static 'fonts/Roboto-Bold.ttf' %}") format('truetype');
         }
-        body {
-            font-family: 'Consolas', monospace;
-            background-color: #FFFFFF;
-            color: #000000;
-            margin: 0;
-            padding: 0;
-            line-height: 1.6;
-        }
-        .container {
-            max-width: 100%;
-            margin: 0 auto;
-            background-color: #FFFFFF;
-            border: 3px solid #000000;
-            padding: 30px;
-        }
-        .header {
-            text-align: center;
-            margin-bottom: 30px;
-            border-bottom: 2px solid #000000;
-            padding-bottom: 20px;
-        }
-        .header h1 {
-            color: #000000;
-            margin: 0;
-            font-size: 32px;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-        }
-        .header h2 {
-            color: #000000;
-            margin: 10px 0 0 0;
-            font-size: 18px;
-            font-weight: normal;
-        }
-        .content {
-            margin: 30px 0;
-        }
-        .info-section {
-            margin: 25px 0;
-            padding: 20px;
-            border: 2px solid #000000;
-        }
-        .info-section h2 {
-            color: #000000;
-            font-size: 20px;
-            margin-top: 0;
-            margin-bottom: 15px;
-            text-transform: uppercase;
-            border-bottom: 1px solid #000000;
-            padding-bottom: 10px;
-        }
-        .info-row {
-            margin: 12px 0;
-            padding: 8px 0;
-        }
-        .info-label {
-            font-weight: bold;
-            display: inline-block;
-            width: 180px;
-            text-transform: uppercase;
-        }
-        .info-value {
-            color: #000000;
-        }
-        .registration-id {
-            background-color: #000000;
-            color: #FFFFFF;
-            padding: 15px;
-            text-align: center;
-            font-weight: bold;
-            font-size: 18px;
-            margin: 25px 0;
-            letter-spacing: 3px;
-            border: 3px solid #000000;
-        }
-        .events-list {
-            margin: 15px 0;
-        }
-        .event-item {
-            margin: 15px 0;
-            padding: 15px;
-            border: 2px solid #000000;
-        }
-        .event-name {
-            font-weight: bold;
-            font-size: 16px;
-            text-transform: uppercase;
-            margin-bottom: 10px;
-            border-bottom: 1px solid #000000;
-            padding-bottom: 5px;
-        }
-        .participants {
-            margin-top: 10px;
-            padding-left: 20px;
-        }
-        .participant-name {
-            margin: 5px 0;
-            padding: 3px 0;
-        }
-        .footer {
-            text-align: center;
-            margin-top: 40px;
-            padding-top: 20px;
-            border-top: 2px solid #000000;
-            font-size: 12px;
-            color: #000000;
-        }
+        @page { size: A4; margin: 18mm; }
+        body { font-family: 'Roboto', sans-serif; color: #000; margin: 0; padding: 0; font-size: 12px; }
+        .container { padding: 18px; }
+        .header { text-align: left; margin-bottom: 12px; }
+        .header h1 { margin: 0; font-size: 20px; font-weight: 700; }
+        .meta { margin-top: 6px; color: #333; font-size: 11px; }
+        .section { margin-top: 12px; }
+        .label { display: inline-block; width: 140px; font-weight: 700; }
+        .value { color: #000; }
+        .regid { margin: 10px 0; font-weight: 700; }
+        .event { margin-top: 8px; }
+        .participant { margin-left: 12px; }
+        .footer { margin-top: 18px; font-size: 10px; color: #444; }
     </style>
 </head>
 <body>
