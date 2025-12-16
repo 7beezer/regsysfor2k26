@@ -17,7 +17,7 @@ const RegistrationViewModal = ({ registration, onClose }) => {
           <p><strong>Registration ID:</strong> {registration.registration_id}</p>
           <p><strong>School Code:</strong> {registration.school_code}</p>
           <p><strong>School Name:</strong> {registration.school_name}</p>
-          <p><strong>School Email:</strong> {registration.school_email}</p>
+          <p><strong>Teacher In-Charge Email:</strong> {registration.school_email}</p>
           <p><strong>Teacher:</strong> {registration.teacher_name} — {registration.teacher_mobile}</p>
 
           <div className="rv-events">

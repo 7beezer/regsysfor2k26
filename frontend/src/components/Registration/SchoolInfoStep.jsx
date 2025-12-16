@@ -18,7 +18,7 @@ const SchoolInfoStep = ({ data, onChange, errors }) => {
         required
       />
       <PixelatedInput
-        label="School Email"
+        label="Teacher In-Charge Email"
         type="email"
         value={data.school_email || ''}
         onChange={(e) => handleChange('school_email', e.target.value)}

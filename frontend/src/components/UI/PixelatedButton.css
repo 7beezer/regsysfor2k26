@@ -20,6 +20,10 @@
   min-width: 120px;
   border-radius: 6px;
   overflow: visible;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
 }
 
 .btn-inner {
@@ -38,32 +42,20 @@
 }
 
 .btn-highlight {
-  position: absolute;
-  left: 0;
-  top: 0;
-  height: 100%;
-  width: 100%;
-  z-index: 2;
-  pointer-events: none;
-  background: linear-gradient(90deg, rgba(255,255,255,0.12), rgba(255,255,255,0.02));
-  transform: translateX(-110%);
-  transition: transform 420ms cubic-bezier(.2,.9,.2,1), opacity 300ms ease;
-  opacity: 0;
-  border-radius: 6px;
+  display: none;
 }
 
 .pixelated-button:hover:not(.disabled) {
   transform: translateY(-3px) scale(1.02);
-  box-shadow: 0 14px 40px rgba(0,0,0,0.6), 0 0 20px rgba(0,188,212,0.12);
+  box-shadow: 0 14px 40px rgba(0,0,0,0.6), 0 0 20px rgba(255,255,255,0.12);
 }
 
 .pixelated-button:hover .btn-text {
-  transform: translateX(6px) rotateZ(0.5deg);
+  transform: translateX(2px);
 }
 
 .pixelated-button:hover .btn-highlight {
-  transform: translateX(0);
-  opacity: 1;
+  display: none;
 }
 
 .pixelated-button:active:not(.disabled) {
@@ -76,7 +68,7 @@
 }
 
 .pixelated-button:focus {
-  outline: 3px solid rgba(0,188,212,0.18);
+  outline: 3px solid rgba(255,255,255,0.18);
   outline-offset: 3px;
 }
 
@@ -102,21 +94,11 @@
 
 /* subtle moving glow using pseudo element */
 .pixelated-button::after {
-  content: '';
-  position: absolute;
-  left: -20%;
-  top: -40%;
-  width: 140%;
-  height: 180%;
-  background: radial-gradient(circle at 10% 10%, rgba(255,255,255,0.06), transparent 10%, transparent 60%);
-  opacity: 0;
-  transition: opacity 260ms ease, transform 420ms ease;
-  pointer-events: none;
+  display: none;
 }
 
 .pixelated-button:hover::after {
-  opacity: 1;
-  transform: translateX(6%);
+  display: none;
 }
 
 /* Invert buttons when used on light backgrounds */

@@ -3,66 +3,65 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 32px 16px;
+  padding: 40px 20px;
   background-color: #FFFFFF;
+  position: relative;
 }
 
 .home-content {
-  max-width: 900px;
+  max-width: 640px;
   width: 100%;
-  padding: 48px 32px;
-  color: #000000;
+  padding: 36px 32px;
+  color: #FFFFFF;
   text-align: center;
-}
-
-/* Apply frosted look via utility class on container */
-.home-content, .action-card {
-  background: rgba(0,0,0,0.55);
+  background: rgba(0,0,0,0.78);
   border: 1px solid rgba(255,255,255,0.06);
-  box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
-  border-radius: 6px;
-  color: #FFFFFF;
+  border-radius: 8px;
 }
 
 .home-header h1 {
-  font-size: 36px;
-  margin-bottom: 48px;
+  font-size: 32px;
+  margin-bottom: 32px;
   text-transform: uppercase;
   letter-spacing: 2px;
 }
 
 .home-actions {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 32px;
-  margin-bottom: 48px;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
 }
 
 .action-card {
-  padding: 40px;
-  border: 2px solid rgba(0,0,0,0.06);
-  background-color: transparent;
-  transition: all 0.2s ease-in-out;
+  padding: 20px 24px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.02);
+  transition: all 220ms ease;
+  border-radius: 6px;
+}
+
+.action-card h2 {
+  font-size: 18px;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
 .action-card:hover {
-  background-color: rgba(255,255,255,0.04);
-  transform: translateY(-4px);
+  background: rgba(255,255,255,0.04);
+  border-color: rgba(255,255,255,0.12);
+  transform: translateX(4px);
 }
 
 .action-card p {
-  opacity: 0.8;
-  line-height: 1.6;
-}
-
-.home-footer {
-  margin-top: 48px;
-  padding-top: 24px;
-  border-top: 1px solid #FFFFFF;
+  opacity: 0.85;
+  line-height: 1.5;
   font-size: 14px;
-  opacity: 0.8;
+  margin-bottom: 12px;
 }
 
 @media (max-width: 768px) {

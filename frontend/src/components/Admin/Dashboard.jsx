@@ -94,7 +94,9 @@ const Dashboard = () => {
       link.remove();
       window.URL.revokeObjectURL(url);
     } catch (err) {
-      alert(err.message || 'Failed to download PDF');
+      console.error('PDF download error:', err);
+      const errorMsg = err.response?.data?.error || err.message || 'Failed to download PDF';
+      alert(errorMsg);
     }
   };
 

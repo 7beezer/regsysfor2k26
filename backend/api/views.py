@@ -268,20 +268,12 @@ def download_pdf(request, pk):
         from pdf.generator import generate_registration_pdf
         pdf_response = generate_registration_pdf(registration)
         return pdf_response
-    except ImportError as e:
-        import logging
-        logger = logging.getLogger(__name__)
-        logger.error(f"PDF backend import error: {str(e)}")
-        return Response(
-            {'error': f'PDF generation backend not available: {str(e)}'},
-            status=status.HTTP_503_SERVICE_UNAVAILABLE
-        )
     except Exception as e:
         import logging
         logger = logging.getLogger(__name__)
-        logger.error(f"Failed to generate PDF for registration {registration.registration_id}: {str(e)}")
+        logger.error(f"Failed to generate PDF for registration {registration.registration_id}: {str(e)}", exc_info=True)
         return Response(
-            {'error': 'Failed to generate PDF'},
+            {'error': f'Failed to generate PDF: {str(e)}'},
             status=status.HTTP_500_INTERNAL_SERVER_ERROR
         )
 

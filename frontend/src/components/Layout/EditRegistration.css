@@ -3,69 +3,94 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 32px 16px;
+  padding: 40px 20px;
   background-color: #FFFFFF;
+  position: relative;
 }
 
 .edit-registration-content {
-  max-width: 600px;
+  max-width: 640px;
   width: 100%;
-  padding: 60px 40px;
-  background-color: transparent;
-  color: #000000;
+  padding: 36px 32px;
+  background: rgba(0,0,0,0.78);
+  color: #FFFFFF;
+  border-radius: 8px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  border: 1px solid rgba(255,255,255,0.06);
+  text-align: center;
 }
 
 .edit-registration-content h1 {
   text-align: center;
   font-size: 32px;
-  margin-bottom: 32px;
+  margin-bottom: 0;
   text-transform: uppercase;
   letter-spacing: 2px;
+}
+
+.edit-header {
+  text-align: center;
+  margin-bottom: 32px;
 }
 
 .search-section {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 14px;
+  text-align: left;
 }
 
 .edit-form {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 14px;
+  text-align: left;
+}
+
+.edit-form > p {
+  font-size: 14px;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 8px;
+  text-align: center;
 }
 
 .registration-info {
-  padding: 20px;
-  border: 2px solid #000000;
-  background-color: transparent;
+  padding: 16px 18px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.02);
+  border-radius: 6px;
+  margin-bottom: 8px;
+  text-align: left;
 }
 
 .registration-info p {
-  margin-bottom: 12px;
-  font-size: 16px;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.88);
 }
 
 .registration-info p:last-child {
   margin-bottom: 0;
 }
 
-.edit-footer {
-  margin-top: 48px;
-  padding-top: 24px;
-  border-top: 1px solid #000000;
+.error-message {
+  color: #ffb3b3;
+  font-size: 13px;
+  padding: 8px 12px;
+  background: rgba(255,0,0,0.08);
+  border: 1px solid rgba(255,100,100,0.2);
+  border-radius: 4px;
   text-align: center;
-  font-size: 14px;
-  opacity: 0.8;
+  margin-top: -8px;
 }
 
 @media (max-width: 768px) {
   .edit-registration-content {
-    padding: 40px 24px;
+    padding: 28px 20px;
   }
 
   .edit-registration-content h1 {
-    font-size: 24px;
+    font-size: 28px;
   }
 }
 

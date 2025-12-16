@@ -26,7 +26,7 @@ const EditRegistration = () => {
       const response = await api.get(`/register/${registrationId.trim()}/`);
       setRegistration(response.data);
     } catch (err) {
-      setError(err.message || 'Registration not found. Please check your registration ID.');
+      setError('Registration not found. Please check your registration ID.');
       setRegistration(null);
     } finally {
       setLoading(false);
@@ -34,9 +34,11 @@ const EditRegistration = () => {
   };
 
   return (
-    <div className="edit-registration-container light-theme">
+    <div className="edit-registration-container">
       <div className="edit-registration-content pixel-border-simple">
-        <h1>Edit Registration</h1>
+        <div className="edit-header">
+          <h1>Edit Registration</h1>
+        </div>
         
         {!registration ? (
           <div className="search-section">
@@ -73,10 +75,6 @@ const EditRegistration = () => {
             </PixelatedButton>
           </div>
         )}
-        
-        <div className="edit-footer">
-          <p>Developer: Aryan Chauhan</p>
-        </div>
       </div>
     </div>
   );

@@ -31,9 +31,7 @@ const Home = () => {
           </div>
         </div>
         
-        <div className="home-footer">
-          <p>Developer: Aryan Chauhan</p>
-        </div>
+
       </div>
     </div>
   );

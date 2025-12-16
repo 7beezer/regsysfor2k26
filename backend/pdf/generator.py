@@ -30,7 +30,7 @@ def generate_registration_pdf(registration):
         'registration_id': registration.registration_id,
         'school_code': registration.school_code,
         'school_name': registration.school_name,
-        'school_email': registration.school_email,
+        'teacher_in_charge_email': registration.school_email,
         'teacher_name': registration.teacher_name,
         'teacher_mobile': registration.teacher_mobile,
         'created_at': registration.created_at.strftime('%Y-%m-%d %H:%M:%S'),
@@ -75,7 +75,7 @@ def generate_registration_pdf(registration):
         y -= 18
         c.drawString(x_margin, y, f'School Name: {registration.school_name}')
         y -= 18
-        c.drawString(x_margin, y, f'School Email: {registration.school_email}')
+        c.drawString(x_margin, y, f'Teacher In-Charge Email: {registration.school_email}')
         y -= 18
         c.drawString(x_margin, y, f'Teacher: {registration.teacher_name} ({registration.teacher_mobile})')
         y -= 26

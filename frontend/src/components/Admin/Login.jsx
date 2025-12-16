@@ -47,9 +47,6 @@ const AdminLogin = () => {
             {loading ? <LoadingSpinner size="small" /> : 'Login'}
           </PixelatedButton>
         </form>
-        <div className="login-footer">
-          <p>Developer: Aryan Chauhan</p>
-        </div>
       </div>
     </div>
   );

@@ -15,7 +15,7 @@ def get_or_create_worksheet(spreadsheet, worksheet_name='Registrations'):
         worksheet = spreadsheet.add_worksheet(title=worksheet_name, rows=1000, cols=20)
         # Add header row
         headers = [
-            'Registration ID', 'School Code', 'School Name', 'School Email',
+            'Registration ID', 'School Code', 'School Name', 'Teacher In-Charge Email',
             'Teacher Name', 'Teacher Mobile', 'Created At', 'Updated At',
             'Events', 'Participants'
         ]

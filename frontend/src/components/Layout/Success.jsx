@@ -67,9 +67,7 @@ const Success = () => {
           </PixelatedButton>
         </div>
         
-        <div className="success-footer">
-          <p>Developer: Aryan Chauhan</p>
-        </div>
+
       </div>
     </div>
   );

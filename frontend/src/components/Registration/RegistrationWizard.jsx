@@ -48,7 +48,7 @@ const RegistrationWizard = () => {
       newErrors.school_name = 'School name is required';
     }
     if (!schoolInfo.school_email?.trim()) {
-      newErrors.school_email = 'School email is required';
+      newErrors.school_email = 'Teacher in-charge email is required';
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(schoolInfo.school_email)) {
       newErrors.school_email = 'Invalid email format';
     }
@@ -69,7 +69,7 @@ const RegistrationWizard = () => {
     for (const event of selectedEvents) {
       const eventParticipants = participants[event.id] || [];
       if (eventParticipants.length === 0) {
-        setSubmitError(`Please enter at least one participant for ${event.name}`);
+        setSubmitError('Please enter at least 1 participant');
         return false;
       }
     }
@@ -85,12 +85,22 @@ const RegistrationWizard = () => {
       setCurrentStep(2);
     } else if (currentStep === 2) {
       if (selectedEvents.length === 0) {
-        setSubmitError('Please select at least one event');
+        setSubmitError('Please select at least one event to continue.');
         return;
       }
       setSubmitError('');
       setCurrentStep(3);
     } else if (currentStep < totalSteps) {
+      // Validate current participant step before moving to next
+      if (currentStep >= 3) {
+        const currentEventIndex = currentStep - 3;
+        const currentEvent = selectedEvents[currentEventIndex];
+        const eventParticipants = participants[currentEvent.id] || [];
+        if (eventParticipants.length === 0) {
+          setSubmitError('Please enter at least 1 participant');
+          return;
+        }
+      }
       setSubmitError('');
       setCurrentStep(currentStep + 1);
     }
@@ -108,6 +118,12 @@ const RegistrationWizard = () => {
   };
 
   const handleSubmit = async () => {
+    // Validate that at least one event is selected
+    if (selectedEvents.length === 0) {
+      setSubmitError('Please select at least one event to continue.');
+      return;
+    }
+
     if (!validateParticipants()) {
       return;
     }
@@ -142,7 +158,8 @@ const RegistrationWizard = () => {
       // Navigate to success page with registration ID
       navigate(`/success?registration_id=${response.data.registration_id}`);
     } catch (error) {
-      setSubmitError(error.message || 'Registration failed. Please try again.');
+      const errorMsg = error.response?.data?.detail || error.response?.data?.error || error.message || 'Registration failed. Please try again.';
+      setSubmitError(errorMsg);
       setLoading(false);
     }
   };
@@ -199,7 +216,7 @@ const RegistrationWizard = () => {
   const getStepTitle = () => {
     if (currentStep === 1) return 'School Information';
     if (currentStep === 2) return 'Select Events';
-    if (currentStep > 2 && currentEvent) return `${currentEvent.name} Participants`;
+    if (currentStep > 2 && currentEvent) return `${currentEvent.name.toUpperCase()} CODE2K26`;
     return 'Registration';
   };
 
@@ -207,33 +224,14 @@ const RegistrationWizard = () => {
     <div className="registration-wizard">
       <div ref={containerRef} className="wizard-container pixel-border-simple vertical">
         <div className="wizard-header">
-          <h1>CODE 2K26 Registration</h1>
-          <h2>{getStepTitle()}</h2>
+          <h1>code2k26</h1>
         </div>
 
-        <div className={`progress-indicator ${progressExpanded ? 'expanded' : 'collapsed'}`}>
-          {Array.from({ length: totalSteps }).map((_, index) => {
-            const stepNum = index + 1;
-            const isActive = stepNum === currentStep;
-            const isCompleted = stepNum < currentStep;
-            const isExtra = stepNum > 2;
-
-            return (
-              <React.Fragment key={stepNum}>
-                <div
-                  className={`progress-step ${isActive ? 'active' : ''} ${isCompleted ? 'completed' : ''} ${isExtra ? 'extra-step' : ''} ${isExtra && !progressExpanded ? 'collapsed' : ''}`}
-                >
-                  {isCompleted ? '✓' : stepNum}
-                </div>
-                {stepNum < totalSteps && (
-                  <div className={`progress-line ${isCompleted ? 'completed' : ''} ${isExtra ? 'extra-line' : ''} ${isExtra && !progressExpanded ? 'collapsed' : ''}`} />
-                )}
-              </React.Fragment>
-            );
-          })}
-        </div>
-        <div className="progress-bar" aria-hidden>
-          <div className="progress-fill" style={{ width: `${progressPercent}%` }} />
+        <div className="progress-bar-container" aria-hidden>
+          <div className="progress-bar-bg">
+            <div className="progress-bar-fill" style={{ width: `${progressPercent}%` }} />
+          </div>
+          <div className="progress-text">{currentStep} / {totalSteps}</div>
         </div>
 
         <div className="wizard-content">
@@ -245,6 +243,11 @@ const RegistrationWizard = () => {
         )}
 
         <div className="wizard-actions">
+          {currentStep === 1 && (
+            <PixelatedButton variant="secondary" onClick={() => navigate('/')}>
+              Back
+            </PixelatedButton>
+          )}
           {currentStep > 1 && (
             <PixelatedButton onClick={handleBack} disabled={loading}>
               Back
@@ -253,11 +256,11 @@ const RegistrationWizard = () => {
           <div className="spacer" />
           {currentStep < totalSteps ? (
             <PixelatedButton onClick={handleNext} disabled={loading}>
-              Next →
+              Next
             </PixelatedButton>
           ) : (
             <PixelatedButton onClick={handleSubmit} disabled={loading}>
-              {loading ? <LoadingSpinner size="small" /> : 'Submit Registration'}
+              {loading ? <LoadingSpinner size="small" /> : 'Submit'}
             </PixelatedButton>
           )}
         </div>

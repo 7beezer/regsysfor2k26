@@ -31,7 +31,7 @@ class Registration(models.Model):
     registration_id = models.CharField(max_length=36, unique=True, db_index=True)
     school_code = models.CharField(max_length=10, unique=True, db_index=True)
     school_name = models.CharField(max_length=200)
-    school_email = models.EmailField(max_length=200, db_index=True, validators=[EmailValidator()])
+    school_email = models.EmailField(max_length=200, db_index=True, validators=[EmailValidator()], verbose_name='Teacher In-Charge Email')
     teacher_name = models.CharField(max_length=100)
     teacher_mobile = models.CharField(
         max_length=15,

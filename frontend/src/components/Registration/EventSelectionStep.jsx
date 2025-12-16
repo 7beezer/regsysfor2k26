@@ -61,28 +61,23 @@ const EventSelectionStep = ({ selectedEvents = [], onSelect }) => {
         {events.map((ev) => {
           const selected = (selectedEvents || []).some((s) => s.id === ev.id);
           return (
-            <div
-              key={ev.id}
-              className={`event-checkbox ${selected ? 'selected' : ''}`}
-              onClick={() => toggleEvent(ev)}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') toggleEvent(ev);
-              }}
-            >
-              <div className="checkbox-icon">{selected ? '■' : ''}</div>
+            <label key={ev.id} className={`event-radio-label ${selected ? 'selected' : ''}`}>
+              <input
+                type="checkbox"
+                className="event-radio-input"
+                checked={selected}
+                onChange={() => toggleEvent(ev)}
+              />
+              <div className="radio-custom-box">
+                <div className="radio-checkmark">{selected ? '✓' : ''}</div>
+              </div>
               <div className="event-info">
                 <div className="event-name">{ev.name}</div>
-                <div className="event-details">{ev.description}</div>
               </div>
-            </div>
+            </label>
           );
         })}
       </div>
-      {(!selectedEvents || selectedEvents.length === 0) && (
-        <p className="warning-text">Please select at least one event to continue.</p>
-      )}
     </div>
   );
 };

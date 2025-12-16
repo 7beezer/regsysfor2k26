@@ -1,53 +1,69 @@
 .events-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+  gap: 14px;
   margin-top: 24px;
 }
 
-.event-checkbox {
+.event-radio-label {
   display: flex;
   flex-direction: row;
   align-items: center;
-  padding: 16px;
-  border: 1px solid rgba(255,255,255,0.06);
-  background-color: rgba(0,0,0,0.6);
+  padding: 18px 20px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.02);
   color: #FFFFFF;
   cursor: pointer;
-  transition: transform 0.18s ease, box-shadow 0.18s ease, background 180ms ease;
-  gap: 16px;
+  transition: all 220ms cubic-bezier(0.22, 0.9, 0.2, 1);
+  gap: 14px;
   border-radius: 8px;
+  user-select: none;
 }
 
-.event-checkbox:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+.event-radio-label:hover {
+  background: rgba(255,255,255,0.04);
+  border-color: rgba(255,255,255,0.12);
+  transform: translateX(4px);
 }
 
-.event-checkbox.selected {
-  background-color: rgba(255,255,255,0.06);
-  color: #FFFFFF;
+.event-radio-label.selected {
+  background: rgba(255,255,255,0.06);
   border-color: rgba(255,255,255,0.14);
+  box-shadow: 0 0 20px rgba(255,255,255,0.04);
 }
 
-.checkbox-icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 6px;
+.event-radio-input {
+  display: none;
+}
+
+.radio-custom-box {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
   border: 2px solid rgba(255,255,255,0.12);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 16px;
-  font-weight: 700;
   flex-shrink: 0;
-  background: rgba(0,0,0,0.45);
+  background: rgba(0,0,0,0.3);
+  transition: all 200ms ease;
 }
 
-.event-checkbox.selected .checkbox-icon {
-  background-color: #FFFFFF;
-  color: #000000;
+.event-radio-label:hover .radio-custom-box {
+  border-color: rgba(255,255,255,0.24);
+}
+
+.event-radio-label.selected .radio-custom-box {
+  background: rgba(255,255,255,0.9);
   border-color: rgba(255,255,255,0.9);
+  box-shadow: 0 4px 12px rgba(255,255,255,0.08);
+}
+
+.radio-checkmark {
+  color: #000000;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
 }
 
 .event-info {
@@ -57,14 +73,9 @@
 
 .event-name {
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
-  margin-bottom: 6px;
-}
-
-.event-details {
-  font-size: 13px;
-  opacity: 0.8;
+  letter-spacing: 0.5px;
 }
 
 .warning-text {
