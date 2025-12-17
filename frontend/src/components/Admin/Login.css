@@ -35,6 +35,41 @@
   gap: 24px;
 }
 
+.cooldown-warning {
+  background: rgba(255, 69, 58, 0.1);
+  border: 1px solid rgba(255, 69, 58, 0.3);
+  border-radius: 6px;
+  padding: 16px;
+  margin-bottom: 24px;
+  text-align: center;
+  color: #ff453a;
+}
+
+.cooldown-warning p {
+  margin: 4px 0;
+  font-size: 14px;
+}
+
+.cooldown-warning p:first-child {
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.attempts-warning {
+  background: rgba(255, 159, 10, 0.1);
+  border: 1px solid rgba(255, 159, 10, 0.3);
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 16px;
+  text-align: center;
+  color: #ff9f0a;
+}
+
+.attempts-warning p {
+  margin: 2px 0;
+  font-size: 12px;
+}
+
 .login-footer {
   margin-top: 48px;
   padding-top: 24px;

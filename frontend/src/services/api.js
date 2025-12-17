@@ -48,9 +48,10 @@ api.interceptors.response.use(
           break;
         case 401:
           error.message = 'Authentication required. Please login.';
-          // Clear token and redirect to login
+          // Clear token and redirect to login (but not for login endpoint)
           localStorage.removeItem('admin_token');
-          if (window.location.pathname.startsWith('/admin')) {
+          const requestUrl = error.config?.url || '';
+          if (window.location.pathname.startsWith('/admin') && !requestUrl.includes('/admin/login/')) {
             window.location.href = '/admin/login';
           }
           break;
