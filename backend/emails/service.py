@@ -41,16 +41,48 @@ def send_registration_email(registration):
             html_message = render_to_string('registration_email.html', context)
         except Exception as e:
             logger.error(f"Failed to render registration email template: {str(e)}")
-            # Fallback to simple message
+            # Fallback to simple message with better structure
+            events_list = ""
+            for event_name, participants in events.items():
+                events_list += f"<strong>{event_name}:</strong> {', '.join(participants)}<br>"
+            
             html_message = f"""
             <html>
+            <head>
+                <meta charset="UTF-8">
+                <title>Registration Completed - CODE 2K26</title>
+                <style>
+                    body {{ font-family: Arial, sans-serif; line-height: 1.6; color: #333; }}
+                    .container {{ max-width: 600px; margin: 0 auto; padding: 20px; }}
+                    .header {{ text-align: center; margin-bottom: 30px; }}
+                    .info {{ background: #f9f9f9; padding: 15px; margin: 15px 0; border-radius: 5px; }}
+                </style>
+            </head>
             <body>
-                <h1>Registration Completed - CODE 2K26</h1>
-                <p>Thank you for registering for CODE 2K26!</p>
-                <p><strong>Registration ID:</strong> {registration.registration_id}</p>
-                <p><strong>School Code:</strong> {registration.school_code}</p>
-                <p><strong>School Name:</strong> {registration.school_name}</p>
-                <p>You will receive further details soon.</p>
+                <div class="container">
+                    <div class="header">
+                        <h1>CODE 2K26</h1>
+                        <h2>Registration Completed ✓</h2>
+                    </div>
+                    
+                    <p>Hello {registration.teacher_name},</p>
+                    <p>Thank you for registering for CODE 2K26!</p>
+                    
+                    <div class="info">
+                        <p><strong>Registration ID:</strong> {registration.registration_id}</p>
+                        <p><strong>School Code:</strong> {registration.school_code}</p>
+                        <p><strong>School Name:</strong> {registration.school_name}</p>
+                        <p><strong>Teacher:</strong> {registration.teacher_name}</p>
+                    </div>
+                    
+                    <div class="info">
+                        <h3>Registered Events:</h3>
+                        {events_list}
+                    </div>
+                    
+                    <p>You will receive further details soon.</p>
+                    <p>For any queries, please contact us.</p>
+                </div>
             </body>
             </html>
             """
@@ -100,16 +132,47 @@ def send_registration_update_email(registration):
             html_message = render_to_string('registration_update_email.html', context)
         except Exception as e:
             logger.error(f"Failed to render registration update email template: {str(e)}")
-            # Fallback to simple message
+            # Fallback to simple message with better structure
+            events_list = ""
+            for event_name, participants in events.items():
+                events_list += f"<strong>{event_name}:</strong> {', '.join(participants)}<br>"
+            
             html_message = f"""
             <html>
+            <head>
+                <meta charset="UTF-8">
+                <title>Registration Updated - CODE 2K26</title>
+                <style>
+                    body {{ font-family: Arial, sans-serif; line-height: 1.6; color: #333; }}
+                    .container {{ max-width: 600px; margin: 0 auto; padding: 20px; }}
+                    .header {{ text-align: center; margin-bottom: 30px; }}
+                    .info {{ background: #f9f9f9; padding: 15px; margin: 15px 0; border-radius: 5px; }}
+                </style>
+            </head>
             <body>
-                <h1>Registration Updated - CODE 2K26</h1>
-                <p>Your registration has been updated!</p>
-                <p><strong>Registration ID:</strong> {registration.registration_id}</p>
-                <p><strong>School Code:</strong> {registration.school_code}</p>
-                <p><strong>School Name:</strong> {registration.school_name}</p>
-                <p>If you have any questions, please contact us.</p>
+                <div class="container">
+                    <div class="header">
+                        <h1>CODE 2K26</h1>
+                        <h2>Registration Updated ✓</h2>
+                    </div>
+                    
+                    <p>Hello {registration.teacher_name},</p>
+                    <p>Your registration has been updated for CODE 2K26!</p>
+                    
+                    <div class="info">
+                        <p><strong>Registration ID:</strong> {registration.registration_id}</p>
+                        <p><strong>School Code:</strong> {registration.school_code}</p>
+                        <p><strong>School Name:</strong> {registration.school_name}</p>
+                        <p><strong>Teacher:</strong> {registration.teacher_name}</p>
+                    </div>
+                    
+                    <div class="info">
+                        <h3>Registered Events:</h3>
+                        {events_list}
+                    </div>
+                    
+                    <p>If you have any questions, please contact us.</p>
+                </div>
             </body>
             </html>
             """

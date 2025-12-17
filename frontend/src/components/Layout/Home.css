@@ -46,8 +46,9 @@
 }
 
 .consolas-bold {
-  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+  font-family: 'Poppins', sans-serif;
   font-weight: bold;
+  font-style: normal;
   text-transform: none !important;
 }
 

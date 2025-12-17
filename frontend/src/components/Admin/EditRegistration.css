@@ -54,17 +54,15 @@
   left: 20px;
   color: #888888;
   font-size: 14.5px;
-  font-family: 'Poppins', sans-serif;
-  font-weight: bold;
-  font-style: oblique;
+  font-family: 'Consolas', monospace;
+  font-weight: normal;
+  font-style: normal;
   z-index: 1000;
 }
 
 .poppins-bold-oblique {
-  font-family: 'Poppins', sans-serif;
-  font-weight: bold;
-  font-style: oblique;
+  font-family: 'Consolas', monospace;
+  font-weight: normal;
+  font-style: normal;
   text-transform: none !important;
 }
-
-

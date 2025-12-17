@@ -42,9 +42,9 @@
   margin-top: 5.5px;
   text-transform: lowercase;
   letter-spacing: 1px;
-  font-family: 'Consolas', monospace;
-  font-weight: normal;
-  font-style: normal;
+  font-family: 'Poppins', sans-serif;
+  font-weight: bold;
+  font-style: oblique;
 }
 
 .wizard-header h2 {

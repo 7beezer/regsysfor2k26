@@ -15,6 +15,7 @@ from .serializers import (
 )
 from .permissions import AdminOnly
 from sheets.sync import sync_registration_to_sheets, delete_registration_from_sheets
+from sheets.enhanced_sync import sync_registration_to_sheets as enhanced_sync_registration_to_sheets
 from emails.service import send_registration_email, send_registration_update_email
 # Lazy import for PDF generator (WeasyPrint may not be available)
 from pathlib import Path
@@ -69,7 +70,7 @@ class RegistrationViewSet(viewsets.ModelViewSet):
         
         # Sync to Google Sheets (non-blocking, log errors)
         try:
-            sync_registration_to_sheets(registration)
+            enhanced_sync_registration_to_sheets(registration)
         except Exception as e:
             logger.error(f"Failed to sync registration {registration.registration_id} to Sheets: {str(e)}")
         
@@ -149,9 +150,9 @@ class RegistrationViewSet(viewsets.ModelViewSet):
         
         registration = serializer.save()
         
-        # Sync to Google Sheets
+        # Sync to Google Sheets (enhanced sync for both main and event worksheets)
         try:
-            sync_registration_to_sheets(registration)
+            enhanced_sync_registration_to_sheets(registration)
         except Exception as e:
             logger.error(f"Failed to sync registration {registration.registration_id} to Sheets: {str(e)}")
         
