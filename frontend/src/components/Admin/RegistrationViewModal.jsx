@@ -25,7 +25,7 @@ const RegistrationViewModal = ({ registration, onClose }) => {
             {registration.participants && registration.participants.length ? (
               <ul>
                 {registration.participants.map((p) => (
-                  <li key={p.id}>{p.event_name}: {p.name}</li>
+                  <li key={p.id}>{p.event_name}: {p.name} (Grade {p.grade})</li>
                 ))}
               </ul>
             ) : (

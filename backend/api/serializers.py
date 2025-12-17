@@ -9,7 +9,7 @@ class EventSerializer(serializers.ModelSerializer):
     """Serializer for Event model."""
     class Meta:
         model = Event
-        fields = ['id', 'name', 'code', 'max_participants', 'is_active']
+        fields = ['id', 'name', 'code', 'max_participants', 'grade_min', 'grade_max', 'is_active']
 
 
 class ParticipantSerializer(serializers.ModelSerializer):
@@ -19,15 +19,29 @@ class ParticipantSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Participant
-        fields = ['id', 'event', 'event_name', 'event_code', 'name', 'order']
+        fields = ['id', 'event', 'event_name', 'event_code', 'name', 'grade', 'order']
 
 
 class ParticipantCreateSerializer(serializers.ModelSerializer):
     """Serializer for creating participants."""
     class Meta:
         model = Participant
-        fields = ['event', 'name']
+        fields = ['event', 'name', 'grade']
         # Note: 'order' is not included - it's set automatically in create()
+    
+    def validate(self, attrs):
+        """Validate grade is within event's range."""
+        event = attrs.get('event')
+        grade = attrs.get('grade')
+        
+        if event and grade:
+            if grade < event.grade_min or grade > event.grade_max:
+                raise serializers.ValidationError(
+                    f"Grade {grade} is not valid for event {event.name}. "
+                    f"Valid grades are {event.grade_min}-{event.grade_max}."
+                )
+        
+        return attrs
 
 
 class RegistrationSerializer(serializers.ModelSerializer):
@@ -83,7 +97,7 @@ class RegistrationCreateSerializer(serializers.ModelSerializer):
                 event = Event.objects.get(id=event_id, is_active=True)
                 if count > event.max_participants:
                     raise serializers.ValidationError(
-                        f"Event {event.name} allows maximum {event.max_participants} participant(s), "
+                        f"Event {event.name} allows maximum {event.max_participants} participant(s) per school, "
                         f"but {count} provided."
                     )
             except Event.DoesNotExist:
@@ -145,7 +159,7 @@ class RegistrationUpdateSerializer(serializers.ModelSerializer):
                 event = Event.objects.get(id=event_id, is_active=True)
                 if count > event.max_participants:
                     raise serializers.ValidationError(
-                        f"Event {event.name} allows maximum {event.max_participants} participant(s), "
+                        f"Event {event.name} allows maximum {event.max_participants} participant(s) per school, "
                         f"but {count} provided."
                     )
             except Event.DoesNotExist:

@@ -14,7 +14,7 @@ const RegistrationWizard = () => {
   const [currentStep, setCurrentStep] = useState(1);
   const [schoolInfo, setSchoolInfo] = useState({});
   const [selectedEvents, setSelectedEvents] = useState([]);
-  const [participants, setParticipants] = useState({}); // { eventId: [names] }
+  const [participants, setParticipants] = useState({}); // { eventId: [participants with name and grade] }
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
   const [submitError, setSubmitError] = useState('');
@@ -30,16 +30,6 @@ const RegistrationWizard = () => {
     return Math.round(((currentStep - 1) / (totalSteps - 1)) * 100);
   }, [currentStep, totalSteps]);
 
-  const [progressExpanded, setProgressExpanded] = useState(false);
-
-  // Expand compressed progress display when user proceeds past event selection
-  useEffect(() => {
-    if (selectedEvents.length > 0 && currentStep > 2) {
-      setProgressExpanded(true);
-    } else if (selectedEvents.length === 0) {
-      setProgressExpanded(false);
-    }
-  }, [selectedEvents.length, currentStep]);
 
   // Validate school info step
   const validateSchoolInfo = () => {
@@ -64,12 +54,44 @@ const RegistrationWizard = () => {
     return Object.keys(newErrors).length === 0;
   };
 
+  // Analyze participant data for current step only
+  const analyzeParticipantErrors = (eventParticipants) => {
+    const participantsWithNames = eventParticipants.filter(p => p.name?.trim());
+    const participantsWithGrades = eventParticipants.filter(p => p.grade !== '' && p.grade !== null);
+
+    // Case 1: No participant names entered at all
+    if (participantsWithNames.length === 0) {
+      return 'Please add at least one participant to continue';
+    }
+
+    // Case 2: Names entered but grades missing
+    if (participantsWithGrades.length === 0) {
+      return 'Please select grades for your participants';
+    }
+
+    // Case 3: Some participants missing grades
+    const participantsMissingGrades = participantsWithNames.filter(p => !p.grade || p.grade === '');
+    if (participantsMissingGrades.length > 0) {
+      const names = participantsMissingGrades.map(p => p.name).join(', ');
+      return `Please select grades for: ${names}`;
+    }
+
+    // Case 4: Some participants missing names (grades entered but no names)
+    const participantsMissingNames = participantsWithGrades.filter(p => !p.name?.trim());
+    if (participantsMissingNames.length > 0) {
+      return 'Please enter names for your participants';
+    }
+
+    return null; // No errors
+  };
+
   // Validate participant steps
   const validateParticipants = () => {
-    for (const event of selectedEvents) {
-      const eventParticipants = participants[event.id] || [];
-      if (eventParticipants.length === 0) {
-        setSubmitError('Please enter at least 1 participant');
+    for (let i = 0; i < selectedEvents.length; i++) {
+      const eventParticipants = participants[selectedEvents[i].id] || [];
+      const errorMessage = analyzeParticipantErrors(eventParticipants);
+      if (errorMessage) {
+        setSubmitError(errorMessage);
         return false;
       }
     }
@@ -85,7 +107,7 @@ const RegistrationWizard = () => {
       setCurrentStep(2);
     } else if (currentStep === 2) {
       if (selectedEvents.length === 0) {
-        setSubmitError('Please select at least one event to continue.');
+        setSubmitError('Please select at least one event to continue');
         return;
       }
       setSubmitError('');
@@ -96,8 +118,10 @@ const RegistrationWizard = () => {
         const currentEventIndex = currentStep - 3;
         const currentEvent = selectedEvents[currentEventIndex];
         const eventParticipants = participants[currentEvent.id] || [];
-        if (eventParticipants.length === 0) {
-          setSubmitError('Please enter at least 1 participant');
+        
+        const errorMessage = analyzeParticipantErrors(eventParticipants);
+        if (errorMessage) {
+          setSubmitError(errorMessage);
           return;
         }
       }
@@ -113,14 +137,15 @@ const RegistrationWizard = () => {
     }
   };
 
-  const handleParticipantChange = (eventId, names) => {
-    setParticipants({ ...participants, [eventId]: names });
+  const handleParticipantChange = (eventId, participantList) => {
+    // Store all participants including those without names to preserve grade selections
+    setParticipants({ ...participants, [eventId]: participantList });
   };
 
   const handleSubmit = async () => {
     // Validate that at least one event is selected
     if (selectedEvents.length === 0) {
-      setSubmitError('Please select at least one event to continue.');
+      setSubmitError('Please select at least one event to continue');
       return;
     }
 
@@ -132,16 +157,20 @@ const RegistrationWizard = () => {
     setSubmitError('');
 
     try {
-      // Prepare participants data
+      // Prepare participants data - only include complete participants
       const participantsData = [];
       selectedEvents.forEach((event) => {
         const eventParticipants = participants[event.id] || [];
-        eventParticipants.forEach((name, index) => {
-          participantsData.push({
-            event: event.id,
-            name: name.trim(),
-            order: index + 1,
-          });
+        eventParticipants.forEach((participant, index) => {
+          // Only include participants with both name and grade
+          if (participant.name?.trim() && participant.grade !== '' && participant.grade !== null) {
+            participantsData.push({
+              event: event.id,
+              name: participant.name.trim(),
+              grade: parseInt(participant.grade),
+              order: index + 1,
+            });
+          }
         });
       });
 
@@ -213,13 +242,6 @@ const RegistrationWizard = () => {
     return null;
   };
 
-  const getStepTitle = () => {
-    if (currentStep === 1) return 'School Information';
-    if (currentStep === 2) return 'Select Events';
-    if (currentStep > 2 && currentEvent) return `${currentEvent.name.toUpperCase()} CODE2K26`;
-    return 'Registration';
-  };
-
   return (
     <div className="registration-wizard">
       <div ref={containerRef} className="wizard-container pixel-border-simple vertical">
@@ -229,7 +251,10 @@ const RegistrationWizard = () => {
 
         <div className="progress-bar-container" aria-hidden>
           <div className="progress-bar-bg">
-            <div className="progress-bar-fill" style={{ width: `${progressPercent}%` }} />
+            <div
+              className={`progress-bar-fill ${currentStep > 1 ? 'active' : ''}`}
+              style={{ width: `${progressPercent}%` }}
+            />
           </div>
           <div className="progress-text">{currentStep} / {totalSteps}</div>
         </div>
@@ -270,5 +295,3 @@ const RegistrationWizard = () => {
 };
 
 export default RegistrationWizard;
-
-

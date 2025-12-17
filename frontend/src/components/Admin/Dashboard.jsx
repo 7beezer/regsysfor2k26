@@ -103,8 +103,14 @@ const Dashboard = () => {
   return (
     <div className="admin-dashboard">
       <div className="dashboard-header pixel-border-simple">
-        <h1>Registrations ({registrations.length})</h1>
+        <h1>Admin Dashboard</h1>
         <div className="dashboard-actions">
+          <PixelatedButton
+            variant="primary"
+            onClick={() => navigate('/admin/event-participants')}
+          >
+            EVENT SPECIFIC REGS
+          </PixelatedButton>
           <PixelatedButton
             variant="secondary"
             onClick={async () => { setRefreshing(true); await fetchRegistrations(); setRefreshing(false); }}
@@ -146,6 +152,9 @@ const Dashboard = () => {
             )}
           </>
         )}
+      </div>
+      <div className="branding">
+        <span className="poppins-bold-oblique">code2k26</span>
       </div>
     </div>
   );

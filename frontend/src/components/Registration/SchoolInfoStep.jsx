@@ -1,7 +1,7 @@
 import React from 'react';
 import PixelatedInput from '../UI/PixelatedInput';
 
-const SchoolInfoStep = ({ data, onChange, errors }) => {
+const SchoolInfoStep = ({ data, onChange, errors = {} }) => {
   const handleChange = (field, value) => {
     onChange({ ...data, [field]: value });
   };
@@ -9,6 +9,7 @@ const SchoolInfoStep = ({ data, onChange, errors }) => {
   return (
     <div className="registration-step fade-in">
       <h2>School Information</h2>
+      <p className="step-description">Please provide your school details</p>
       <PixelatedInput
         label="School Name"
         value={data.school_name || ''}

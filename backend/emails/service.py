@@ -7,13 +7,15 @@ from django.conf import settings
 
 
 def prepare_event_data(registration):
-    """Prepare event data for email template."""
+    """Prepare event data for email template with grades."""
     events = {}
     for participant in registration.participants.select_related('event').all():
         event_name = participant.event.name
         if event_name not in events:
             events[event_name] = []
-        events[event_name].append(participant.name)
+        # Include grade with participant name
+        participant_str = f"{participant.name} (Grade {participant.grade})"
+        events[event_name].append(participant_str)
     return events
 
 

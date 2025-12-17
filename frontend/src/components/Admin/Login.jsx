@@ -48,6 +48,9 @@ const AdminLogin = () => {
           </PixelatedButton>
         </form>
       </div>
+      <div className="branding">
+        <span className="poppins-bold-oblique">code2k26</span>
+      </div>
     </div>
   );
 };

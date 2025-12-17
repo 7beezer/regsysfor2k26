@@ -10,7 +10,7 @@ const Home = () => {
     <div className="home-container">
       <div className="home-content pixel-border-simple">
         <div className="home-header">
-          <h1 className="poppins-font">welcome to registrations</h1>
+          <h1 className="consolas-bold">welcome to registrations</h1>
         </div>
          
         <div className="home-actions">
@@ -18,7 +18,7 @@ const Home = () => {
             <h2>Register</h2>
             <p>Start a new registration</p>
             <PixelatedButton onClick={() => navigate('/register')}>
-              Register
+              Start
             </PixelatedButton>
           </div>
            

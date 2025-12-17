@@ -2,16 +2,18 @@
 Models for CODE2K26 Registration System.
 """
 from django.db import models
-from django.core.validators import EmailValidator, RegexValidator
+from django.core.validators import EmailValidator, RegexValidator, MinValueValidator, MaxValueValidator
 from utils.id_generator import generate_registration_id
 from utils.code_generator import generate_school_code
 
 
 class Event(models.Model):
-    """Configurable events with participant limits."""
+    """Configurable events with participant limits and grade requirements."""
     name = models.CharField(max_length=100, unique=True)
     code = models.CharField(max_length=50, unique=True)
     max_participants = models.PositiveIntegerField(default=1)
+    grade_min = models.PositiveIntegerField(default=1, help_text="Minimum grade (1-12)")
+    grade_max = models.PositiveIntegerField(default=12, help_text="Maximum grade (1-12)")
     is_active = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -64,10 +66,18 @@ class Registration(models.Model):
 
 
 class Participant(models.Model):
-    """Event participants."""
+    """Event participants with grade information."""
     registration = models.ForeignKey(Registration, on_delete=models.CASCADE, related_name='participants')
     event = models.ForeignKey(Event, on_delete=models.CASCADE, related_name='participants')
     name = models.CharField(max_length=100)
+    grade = models.PositiveIntegerField(
+        default=6,
+        validators=[
+            MinValueValidator(1),
+            MaxValueValidator(12)
+        ],
+        help_text="Grade of the participant (1-12)"
+    )
     order = models.PositiveIntegerField(default=1)
 
     class Meta:
@@ -78,6 +88,6 @@ class Participant(models.Model):
         ]
 
     def __str__(self):
-        return f"{self.name} - {self.event.name}"
+        return f"{self.name} (Grade {self.grade}) - {self.event.name}"
 
 

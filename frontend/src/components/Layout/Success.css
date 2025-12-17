@@ -96,3 +96,22 @@
   }
 }
 
+.branding {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  color: #888888;
+  font-size: 14.5px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: bold;
+  font-style: oblique;
+  z-index: 1000;
+}
+
+.poppins-bold-oblique {
+  font-family: 'Poppins', sans-serif;
+  font-weight: bold;
+  font-style: oblique;
+  text-transform: none !important;
+}
+

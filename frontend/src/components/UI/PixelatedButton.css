@@ -48,6 +48,9 @@
 .pixelated-button:hover:not(.disabled) {
   transform: translateY(-3px) scale(1.02);
   box-shadow: 0 14px 40px rgba(0,0,0,0.6), 0 0 20px rgba(255,255,255,0.12);
+  background-color: #ffffff;
+  color: #00bcd4;
+  border-color: #00bcd4;
 }
 
 .pixelated-button:hover .btn-text {
@@ -79,7 +82,9 @@
 }
 
 .pixelated-button-primary:hover:not(.disabled) {
-  background-color: rgba(255,255,255,0.06);
+  background-color: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
 }
 
 .pixelated-button-secondary {
@@ -89,7 +94,9 @@
 }
 
 .pixelated-button-secondary:hover:not(.disabled) {
-  background-color: rgba(255,255,255,0.04);
+  background-color: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
 }
 
 /* subtle moving glow using pseudo element */

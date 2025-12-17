@@ -1,0 +1,70 @@
+.pixelated-select-container {
+  margin-bottom: 16px;
+}
+
+.pixelated-select-label {
+  display: block;
+  margin-bottom: 8px;
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #FFFFFF;
+}
+
+.pixelated-select-label .required {
+  color: #FFFFFF;
+  margin-left: 4px;
+}
+
+.pixelated-select {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  background-color: rgba(0, 0, 0, 0.48);
+  color: rgba(255,255,255,0.5);
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.12s ease-in-out;
+  appearance: none;
+  border-radius: 6px;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 20px;
+  padding-right: 40px;
+}
+
+.pixelated-select:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.08);
+  transform: translateY(-1px);
+}
+
+.pixelated-select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pixelated-select.error {
+  border-color: #FFFFFF;
+  box-shadow: 0 0 0 1px #FFFFFF;
+}
+
+.pixelated-select option {
+  background-color: #1a1a1a;
+  color: #FFFFFF;
+  padding: 8px;
+  border: none;
+}
+
+.pixelated-select option:first-child {
+  color: rgba(255,255,255,0.5);
+}
+
+.pixelated-select option:checked {
+  background: linear-gradient(#000000, #000000);
+  background-color: #000000;
+  color: #FFFFFF;
+}

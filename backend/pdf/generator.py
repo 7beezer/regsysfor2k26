@@ -9,13 +9,15 @@ import os
 
 
 def prepare_event_data(registration):
-    """Prepare event data for PDF template."""
+    """Prepare event data for PDF template with grades."""
     events = {}
     for participant in registration.participants.select_related('event').order_by('event__name', 'order').all():
         event_name = participant.event.name
         if event_name not in events:
             events[event_name] = []
-        events[event_name].append(participant.name)
+        # Include grade with participant name
+        participant_str = f"{participant.name} (Grade {participant.grade})"
+        events[event_name].append(participant_str)
     return events
 
 
@@ -162,3 +164,139 @@ def ensure_registration_pdf(registration):
         import logging
         logger = logging.getLogger(__name__)
         logger.error(f"Pre-generate PDF failed for {registration.registration_id}: {e}", exc_info=True)
+
+
+def generate_event_participants_pdf(event):
+    """
+    Generate a PDF for all participants in an event using FPDF.
+    Saves to MEDIA_ROOT/pdfs and returns FileResponse.
+    """
+    # Get all participants for this event
+    participants = event.participants.select_related('registration').order_by(
+        'registration__school_name', 'order'
+    )
+    
+    # Ensure pdf directory exists
+    media_root = getattr(settings, 'MEDIA_ROOT', None) or getattr(settings, 'STATIC_ROOT', None) or Path(settings.BASE_DIR)
+    pdf_dir = Path(media_root) / 'pdfs'
+    os.makedirs(pdf_dir, exist_ok=True)
+    pdf_path = pdf_dir / f"CODE2K26_Event_{event.code}_Participants.pdf"
+
+    try:
+        from fpdf import FPDF
+
+        pdf = FPDF()
+        pdf.add_page()
+        pdf.set_font("Arial", size=12)
+        
+        # Set margins to ensure content fits within page
+        pdf.set_left_margin(10)
+        pdf.set_right_margin(10)
+        pdf.set_auto_page_break(True, margin=15)
+
+        # Header
+        pdf.set_font("Arial", 'B', 16)
+        pdf.cell(200, 10, txt=f"{event.name} - Participant List", ln=True, align='C')
+        pdf.ln(10)
+
+        # Event Information
+        pdf.set_font("Arial", 'B', 12)
+        pdf.cell(200, 10, txt="Event Information", ln=True)
+        pdf.set_font("Arial", size=12)
+        
+        # Create a grid-like layout for event information
+        col_width_label = 50
+        col_width_value = 130
+        row_height = 8
+        
+        # Draw grid headers
+        pdf.set_fill_color(200, 200, 200)
+        pdf.cell(col_width_label, row_height, txt="Field", border=1, fill=True)
+        pdf.cell(col_width_value, row_height, txt="Value", border=1, fill=True, ln=True)
+        
+        # Reset fill color
+        pdf.set_fill_color(255, 255, 255)
+        
+        # Event Name
+        pdf.cell(col_width_label, row_height, txt="Event Name:", border=1)
+        pdf.cell(col_width_value, row_height, txt=event.name, border=1, ln=True)
+        
+        # Event Code
+        pdf.cell(col_width_label, row_height, txt="Event Code:", border=1)
+        pdf.cell(col_width_value, row_height, txt=event.code, border=1, ln=True)
+        
+        # Grade Range
+        pdf.cell(col_width_label, row_height, txt="Grade Range:", border=1)
+        pdf.cell(col_width_value, row_height, txt=f"Grade {event.grade_min} - {event.grade_max}", border=1, ln=True)
+        
+        # Max Participants
+        pdf.cell(col_width_label, row_height, txt="Max Per School:", border=1)
+        pdf.cell(col_width_value, row_height, txt=str(event.max_participants), border=1, ln=True)
+        
+        # Total Participants
+        pdf.cell(col_width_label, row_height, txt="Total Participants:", border=1)
+        pdf.cell(col_width_value, row_height, txt=str(participants.count()), border=1, ln=True)
+        
+        pdf.ln(10)
+
+        # Participants List with Grid Layout
+        pdf.set_font("Arial", 'B', 12)
+        pdf.cell(200, 10, txt="Participants List", ln=True)
+        pdf.set_font("Arial", size=12)
+        
+        # Create a grid for participants
+        col_width_school = 60
+        col_width_participant = 50
+        col_width_grade = 30
+        col_width_teacher = 40
+        row_height = 8
+        
+        # Draw grid headers
+        pdf.set_fill_color(200, 200, 200)
+        pdf.cell(col_width_school, row_height, txt="School Name", border=1, fill=True)
+        pdf.cell(col_width_participant, row_height, txt="Participant", border=1, fill=True)
+        pdf.cell(col_width_grade, row_height, txt="Grade", border=1, fill=True)
+        pdf.cell(col_width_teacher, row_height, txt="Teacher", border=1, fill=True, ln=True)
+        
+        # Reset fill color
+        pdf.set_fill_color(255, 255, 255)
+        
+        # Populate grid with participant data
+        for participant in participants:
+            # School name
+            school_name = participant.registration.school_name[:25]  # Truncate if too long
+            pdf.cell(col_width_school, row_height, txt=school_name, border=1)
+            
+            # Participant name and grade
+            participant_name = participant.name[:20]  # Truncate if too long
+            pdf.cell(col_width_participant, row_height, txt=participant_name, border=1)
+            
+            # Grade
+            pdf.cell(col_width_grade, row_height, txt=str(participant.grade), border=1, align='C')
+            
+            # Teacher name
+            teacher_name = participant.registration.teacher_name[:15]  # Truncate if too long
+            pdf.cell(col_width_teacher, row_height, txt=teacher_name, border=1, ln=True)
+        
+        pdf.ln(10)
+
+        # Footer
+        pdf.set_font("Arial", size=10)
+        pdf.cell(200, 10, txt=f"Generated on {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}", ln=True, align='C')
+        pdf.cell(200, 5, txt=f"Total Participants: {participants.count()}", ln=True, align='C')
+
+        # Output to file
+        pdf.output(str(pdf_path))
+
+        # Return FileResponse
+        f = open(pdf_path, 'rb')
+        response = FileResponse(f, content_type='application/pdf')
+        filename = f"CODE2K26_Event_{event.code}_Participants.pdf"
+        response['Content-Disposition'] = f'attachment; filename="{filename}"'
+        return response
+
+    except Exception as e:
+        import logging
+        logger = logging.getLogger(__name__)
+        logger.error(f"Failed to generate PDF for event {event.name}: {str(e)}", exc_info=True)
+        raise ImportError('FPDF generation failed') from e

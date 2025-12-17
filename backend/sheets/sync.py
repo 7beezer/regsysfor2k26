@@ -17,20 +17,22 @@ def get_or_create_worksheet(spreadsheet, worksheet_name='Registrations'):
         headers = [
             'Registration ID', 'School Code', 'School Name', 'Teacher In-Charge Email',
             'Teacher Name', 'Teacher Mobile', 'Created At', 'Updated At',
-            'Events', 'Participants'
+            'Events', 'Participants with Grades'
         ]
         worksheet.append_row(headers)
         return worksheet
 
 
 def format_participants(registration):
-    """Format participants data for spreadsheet."""
+    """Format participants data for spreadsheet with grades."""
     events_data = {}
     for participant in registration.participants.select_related('event').all():
         event_name = participant.event.name
         if event_name not in events_data:
             events_data[event_name] = []
-        events_data[event_name].append(participant.name)
+        # Include grade information with participant name
+        participant_str = f"{participant.name} (Grade {participant.grade})"
+        events_data[event_name].append(participant_str)
     
     events_str = ', '.join(events_data.keys())
     participants_str = '; '.join([

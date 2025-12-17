@@ -45,6 +45,12 @@
   text-transform: none !important;
 }
 
+.consolas-bold {
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+  font-weight: bold;
+  text-transform: none !important;
+}
+
 .poppins-bold-oblique {
   font-family: 'Poppins', sans-serif;
   font-weight: bold;

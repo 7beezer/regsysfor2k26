@@ -8,7 +8,7 @@ from rest_framework import viewsets, status
 from rest_framework.decorators import action, api_view, permission_classes
 from rest_framework.response import Response
 from rest_framework.permissions import AllowAny
-from .models import Event, Registration
+from .models import Event, Registration, Participant
 from .serializers import (
     EventSerializer, RegistrationSerializer, RegistrationCreateSerializer,
     RegistrationUpdateSerializer
@@ -288,6 +288,101 @@ def download_pdf(request, pk):
         import logging
         logger = logging.getLogger(__name__)
         logger.error(f"Failed to generate PDF for registration {registration.registration_id}: {str(e)}", exc_info=True)
+        return Response(
+            {'error': f'Failed to generate PDF: {str(e)}'},
+            status=status.HTTP_500_INTERNAL_SERVER_ERROR
+        )
+
+
+@api_view(['GET'])
+@permission_classes([AdminOnly])
+def admin_events_with_counts(request):
+    """Get all events with participant counts."""
+    events = Event.objects.filter(is_active=True).annotate(
+        participant_count=dj_models.Count('participants')
+    ).order_by('name')
+    
+    events_data = []
+    for event in events:
+        events_data.append({
+            'id': event.id,
+            'name': event.name,
+            'code': event.code,
+            'max_participants': event.max_participants,
+            'grade_min': event.grade_min,
+            'grade_max': event.grade_max,
+            'participant_count': event.participant_count,
+            'created_at': event.created_at,
+        })
+    
+    return Response(events_data)
+
+
+@api_view(['GET'])
+@permission_classes([AdminOnly])
+def admin_event_participants(request, event_id):
+    """Get all participants for a specific event."""
+    try:
+        event = Event.objects.get(id=event_id, is_active=True)
+    except Event.DoesNotExist:
+        return Response({'error': 'Event not found'}, status=status.HTTP_404_NOT_FOUND)
+    
+    participants = Participant.objects.filter(
+        event=event
+    ).select_related('registration').order_by(
+        'registration__school_name', 'order'
+    )
+    
+    participants_data = []
+    for participant in participants:
+        participants_data.append({
+            'id': participant.id,
+            'name': participant.name,
+            'grade': participant.grade,
+            'order': participant.order,
+            'registration': {
+                'id': participant.registration.id,
+                'registration_id': participant.registration.registration_id,
+                'school_code': participant.registration.school_code,
+                'school_name': participant.registration.school_name,
+                'school_email': participant.registration.school_email,
+                'teacher_name': participant.registration.teacher_name,
+                'teacher_mobile': participant.registration.teacher_mobile,
+            }
+        })
+    
+    return Response({
+        'event': {
+            'id': event.id,
+            'name': event.name,
+            'code': event.code,
+            'max_participants': event.max_participants,
+            'grade_min': event.grade_min,
+            'grade_max': event.grade_max,
+        },
+        'participants': participants_data,
+        'total_participants': len(participants_data)
+    })
+
+
+@api_view(['GET'])
+@permission_classes([AdminOnly])
+def admin_event_pdf(request, event_id):
+    """Generate and download PDF for all participants in an event."""
+    try:
+        event = Event.objects.get(id=event_id, is_active=True)
+    except Event.DoesNotExist:
+        return Response({'error': 'Event not found'}, status=status.HTTP_404_NOT_FOUND)
+    
+    try:
+        # Lazy import to avoid issues if FPDF is not properly installed
+        from pdf.generator import generate_event_participants_pdf
+        pdf_response = generate_event_participants_pdf(event)
+        return pdf_response
+    except Exception as e:
+        import logging
+        logger = logging.getLogger(__name__)
+        logger.error(f"Failed to generate PDF for event {event.name}: {str(e)}", exc_info=True)
         return Response(
             {'error': f'Failed to generate PDF: {str(e)}'},
             status=status.HTTP_500_INTERNAL_SERVER_ERROR

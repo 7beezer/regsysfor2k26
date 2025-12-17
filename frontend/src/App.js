@@ -14,6 +14,7 @@ const Success = React.lazy(() => import('./components/Layout/Success'));
 const AdminLogin = React.lazy(() => import('./components/Admin/Login'));
 const Dashboard = React.lazy(() => import('./components/Admin/Dashboard'));
 const AdminEditRegistration = React.lazy(() => import('./components/Admin/EditRegistration'));
+const EventParticipantsWizard = React.lazy(() => import('./components/Admin/EventParticipantsWizard'));
 
 function AppWrapper() {
   // wrapper to access location inside Router
@@ -44,6 +45,7 @@ function AppWrapper() {
             <Route path="/admin/login" element={<AdminLogin />} />
             <Route path="/admin/dashboard" element={<Dashboard />} />
             <Route path="/admin/edit/:id" element={<AdminEditRegistration />} />
+            <Route path="/admin/event-participants" element={<EventParticipantsWizard />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>
