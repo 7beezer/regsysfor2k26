@@ -1,5 +1,5 @@
 """
-API views for CODE2K26 Registration System.
+API views for CODE2K26 Registration System with optimized deletion and crash prevention.
 """
 from django.conf import settings
 from django.db import transaction
@@ -19,9 +19,10 @@ from emails.service import send_registration_email, send_registration_update_ema
 # Lazy import for PDF generator (WeasyPrint may not be available)
 from pathlib import Path
 import os
-from threading import Thread
-from pathlib import Path
-import os
+import threading
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 class EventViewSet(viewsets.ReadOnlyModelViewSet):
@@ -62,8 +63,6 @@ class RegistrationViewSet(viewsets.ModelViewSet):
             registration = serializer.save()
         except Exception as e:
             # Log the actual error for debugging
-            import logging
-            logger = logging.getLogger(__name__)
             logger.error(f"Registration creation error: {str(e)}", exc_info=True)
             # Re-raise to return proper error response
             raise
@@ -72,17 +71,12 @@ class RegistrationViewSet(viewsets.ModelViewSet):
         try:
             sync_registration_to_sheets(registration)
         except Exception as e:
-            # Log error but don't fail registration
-            import logging
-            logger = logging.getLogger(__name__)
             logger.error(f"Failed to sync registration {registration.registration_id} to Sheets: {str(e)}")
         
         # Send email (non-blocking, log errors)
         try:
             send_registration_email(registration)
         except Exception as e:
-            import logging
-            logger = logging.getLogger(__name__)
             logger.error(f"Failed to send email for registration {registration.registration_id}: {str(e)}")
         
         response_serializer = RegistrationSerializer(registration)
@@ -159,16 +153,12 @@ class RegistrationViewSet(viewsets.ModelViewSet):
         try:
             sync_registration_to_sheets(registration)
         except Exception as e:
-            import logging
-            logger = logging.getLogger(__name__)
             logger.error(f"Failed to sync registration {registration.registration_id} to Sheets: {str(e)}")
         
         # Send update email
         try:
             send_registration_update_email(registration)
         except Exception as e:
-            import logging
-            logger = logging.getLogger(__name__)
             logger.error(f"Failed to send update email for registration {registration.registration_id}: {str(e)}")
         
         response_serializer = RegistrationSerializer(registration)
@@ -177,35 +167,74 @@ class RegistrationViewSet(viewsets.ModelViewSet):
     
     @transaction.atomic
     def destroy(self, request, *args, **kwargs):
-        """Delete a registration."""
+        """
+        Optimized deletion of a registration.
+        Fast response by doing cleanup asynchronously.
+        """
         instance = self.get_object()
         registration_id = instance.registration_id
         
-        # Delete the PDF file if it exists
+        # Store registration data before deletion for cleanup
+        registration_data = {
+            'registration_id': registration_id,
+            'school_email': instance.school_email,
+            'school_name': instance.school_name,
+        }
+        
+        # Delete the database record first (fast)
+        instance.delete()
+        
+        # Start background cleanup (non-blocking)
+        cleanup_thread = threading.Thread(
+            target=self._background_cleanup,
+            args=(registration_data,),
+            daemon=True
+        )
+        cleanup_thread.start()
+        
+        return Response(status=status.HTTP_204_NO_CONTENT)
+    
+    def _background_cleanup(self, registration_data):
+        """
+        Background cleanup of PDF files and Google Sheets sync.
+        Runs in a separate thread to not block the main request.
+        """
+        registration_id = registration_data['registration_id']
+        
+        try:
+            # Delete the PDF file if it exists (non-blocking)
+            self._delete_pdf_file(registration_id)
+        except Exception as e:
+            logger.error(f"Failed to delete PDF file for registration {registration_id}: {str(e)}")
+        
+        try:
+            # Delete from Google Sheets (non-blocking)
+            # Create a minimal registration object for sheets deletion
+            temp_registration = type('TempRegistration', (), {
+                'registration_id': registration_id,
+                'school_email': registration_data.get('school_email', ''),
+                'school_name': registration_data.get('school_name', ''),
+            })()
+            delete_registration_from_sheets(temp_registration)
+        except Exception as e:
+            logger.error(f"Failed to delete registration {registration_id} from Sheets: {str(e)}")
+    
+    def _delete_pdf_file(self, registration_id):
+        """Helper method to delete PDF file with proper error handling."""
         try:
             media_root = getattr(settings, 'MEDIA_ROOT', None) or getattr(settings, 'STATIC_ROOT', None) or Path(settings.BASE_DIR)
             pdf_path = Path(media_root) / 'pdfs' / f"CODE2K26_Registration_{registration_id}.pdf"
             if pdf_path.exists():
                 os.remove(pdf_path)
-        except Exception:
-            pass
-
-        # Delete from Google Sheets
-        try:
-            delete_registration_from_sheets(instance)
+                logger.info(f"Successfully deleted PDF file for registration {registration_id}")
         except Exception as e:
-            import logging
-            logger = logging.getLogger(__name__)
-            logger.error(f"Failed to delete registration {registration_id} from Sheets: {str(e)}")
-        
-        instance.delete()
-        return Response(status=status.HTTP_204_NO_CONTENT)
+            logger.error(f"Error deleting PDF file for registration {registration_id}: {str(e)}")
 
 
 @api_view(['POST'])
 @permission_classes([AllowAny])
 def admin_login(request):
-    """Simple password-based admin login."""
+    """Simple password-based admin login (brute force protection via frontend cooldown)."""
     password = request.data.get('password')
     
     if password == settings.ADMIN_PASSWORD:
@@ -280,13 +309,11 @@ def download_pdf(request, pk):
         return Response({'error': 'Registration not found'}, status=status.HTTP_404_NOT_FOUND)
     
     try:
-        # Lazy import to avoid issues if WeasyPrint is not properly installed
+        # Lazy import to avoid issues if FPDF is not properly installed
         from pdf.generator import generate_registration_pdf
         pdf_response = generate_registration_pdf(registration)
         return pdf_response
     except Exception as e:
-        import logging
-        logger = logging.getLogger(__name__)
         logger.error(f"Failed to generate PDF for registration {registration.registration_id}: {str(e)}", exc_info=True)
         return Response(
             {'error': f'Failed to generate PDF: {str(e)}'},
@@ -380,11 +407,8 @@ def admin_event_pdf(request, event_id):
         pdf_response = generate_event_participants_pdf(event)
         return pdf_response
     except Exception as e:
-        import logging
-        logger = logging.getLogger(__name__)
         logger.error(f"Failed to generate PDF for event {event.name}: {str(e)}", exc_info=True)
         return Response(
             {'error': f'Failed to generate PDF: {str(e)}'},
             status=status.HTTP_500_INTERNAL_SERVER_ERROR
         )
-

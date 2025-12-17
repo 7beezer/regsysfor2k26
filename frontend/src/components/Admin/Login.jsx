@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../../services/api';
-import PixelatedInput from '../UI/PixelatedInput';
+import PasswordInput from '../UI/PasswordInput';
 import PixelatedButton from '../UI/PixelatedButton';
 import LoadingSpinner from '../UI/LoadingSpinner';
 import './Login.css';
@@ -142,9 +142,8 @@ const AdminLogin = () => {
         )}
         
         <form onSubmit={handleSubmit}>
-          <PixelatedInput
+          <PasswordInput
             label="Password"
-            type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="Enter admin password"
@@ -167,5 +166,3 @@ const AdminLogin = () => {
 };
 
 export default AdminLogin;
-
-
