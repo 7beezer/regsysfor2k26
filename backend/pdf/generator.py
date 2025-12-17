@@ -111,22 +111,49 @@ def generate_registration_pdf(registration):
         col_width_participant = 90
         row_height = 8
         
-        # Draw grid headers
-        pdf.set_fill_color(200, 200, 200)
-        pdf.cell(col_width_event, row_height, txt="Event Name", border=1, fill=True)
-        pdf.cell(col_width_participant, row_height, txt="Participants", border=1, fill=True, ln=True)
+        # Function to draw table headers
+        def draw_event_headers():
+            pdf.set_fill_color(200, 200, 200)
+            pdf.cell(col_width_event, row_height, txt="Event Name", border=1, fill=True)
+            pdf.cell(col_width_participant, row_height, txt="Participants", border=1, fill=True, ln=True)
+            pdf.set_fill_color(255, 255, 255)
         
-        # Reset fill color
-        pdf.set_fill_color(255, 255, 255)
+        # Draw initial headers
+        draw_event_headers()
         
         # Populate grid with event data
         for event_name, participants in events.items():
-            # Event name cell
-            pdf.cell(col_width_event, row_height, txt=event_name, border=1)
+            num_participants = len(participants)
             
-            # Participants cell (comma-separated)
-            participants_text = ", ".join(participants)
-            pdf.cell(col_width_participant, row_height, txt=participants_text, border=1, ln=True)
+            # Calculate total height for this event
+            total_height = num_participants * row_height
+            
+            # Check if event fits on current page (leave 20mm margin for footer)
+            page_height = 297  # A4 height in mm
+            bottom_margin = 20
+            current_y = pdf.get_y()
+            
+            if current_y + total_height > page_height - bottom_margin:
+                # Event doesn't fit, start new page
+                pdf.add_page()
+                pdf.set_font("Arial", size=12)
+                draw_event_headers()
+            
+            # Draw event name cell with rowspan effect
+            x_start = pdf.get_x()
+            y_start = pdf.get_y()
+            
+            # Draw the event name cell (single cell spanning multiple rows)
+            pdf.cell(col_width_event, total_height, txt=event_name, border=1, align='C')
+            
+            # Now draw participant cells
+            for i, participant_name in enumerate(participants):
+                # Set position for each participant row
+                pdf.set_xy(x_start + col_width_event, y_start + (i * row_height))
+                pdf.cell(col_width_participant, row_height, txt=participant_name, border=1)
+            
+            # Move to next event (new row)
+            pdf.set_xy(x_start, y_start + total_height)
         
         pdf.ln(10)
 
