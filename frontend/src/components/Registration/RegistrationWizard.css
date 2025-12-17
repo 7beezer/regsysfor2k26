@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap');
+/* Removed Poppins font import - using Consolas instead */
 
 .registration-wizard {
   min-height: 100vh;
@@ -42,9 +42,9 @@
   margin-top: 5.5px;
   text-transform: lowercase;
   letter-spacing: 1px;
-  font-family: 'Poppins', sans-serif;
-  font-weight: 700;
-  font-style: oblique;
+  font-family: 'Consolas', monospace;
+  font-weight: normal;
+  font-style: normal;
 }
 
 .wizard-header h2 {
