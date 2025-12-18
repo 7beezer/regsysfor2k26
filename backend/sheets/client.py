@@ -11,20 +11,34 @@ def get_sheets_client():
     """
     Get authenticated Google Sheets client.
     Returns None if credentials are not configured.
+    Supports both file path and JSON string from environment variable.
     """
     credentials_path = settings.GOOGLE_SHEETS_CREDENTIALS_PATH
-    
-    if not credentials_path or not os.path.exists(credentials_path):
-        return None
+    credentials_json = settings.GOOGLE_SHEETS_CREDENTIALS_JSON
     
     try:
         scope = [
             'https://spreadsheets.google.com/feeds',
             'https://www.googleapis.com/auth/drive'
         ]
-        creds = Credentials.from_service_account_file(credentials_path, scopes=scope)
-        client = gspread.authorize(creds)
-        return client
+        
+        # Try JSON credentials first (for Railway deployment)
+        if credentials_json:
+            import json
+            credentials_dict = json.loads(credentials_json)
+            creds = Credentials.from_service_account_info(credentials_dict, scopes=scope)
+            client = gspread.authorize(creds)
+            return client
+        
+        # Fall back to file path (for local development)
+        if credentials_path and os.path.exists(credentials_path):
+            creds = Credentials.from_service_account_file(credentials_path, scopes=scope)
+            client = gspread.authorize(creds)
+            return client
+        
+        # No credentials configured
+        return None
+        
     except Exception as e:
         import logging
         logger = logging.getLogger(__name__)
