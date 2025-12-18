@@ -1,0 +1,11 @@
+# Railway Configuration
+# This file tells Railway to deploy ONLY the backend
+
+# Set the root directory to backend
+[build]
+  builder = "nixpacks"
+
+[deploy]
+  startCommand = "gunicorn config.wsgi --bind 0.0.0.0:$PORT"
+  restartPolicyType = "ON_FAILURE"
+  restartPolicyMaxRetries = 10

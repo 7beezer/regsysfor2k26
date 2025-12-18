@@ -22,11 +22,7 @@ npm start
 
 ## Documentation
 
-📚 **Complete documentation is available in [`backend/docs/`](./backend/docs/)**
-
-### Getting Started
-- **[Setup Guide](./backend/docs/SETUP_GUIDE.md)** - Complete installation and configuration
-- **[User Manual](./backend/docs/USER_MANUAL.md)** - End-user registration guide
+📚 **[Deployment Guide](./DEPLOY.md)** - Complete step-by-step deployment to Railway & Vercel
 
 ### Administration
 - **[Admin Guide](./backend/docs/ADMIN_GUIDE.md)** - Comprehensive admin manual
