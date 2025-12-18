@@ -71,15 +71,33 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # Use PostgreSQL in production (Railway), SQLite in development
 DATABASE_URL = os.getenv('DATABASE_URL')
 
-if DATABASE_URL:
-    # Production: Use PostgreSQL from Railway
-    DATABASES = {
-        'default': dj_database_url.config(
-            default=DATABASE_URL,
-            conn_max_age=600,
-            conn_health_checks=True,
-        )
-    }
+# Check if DATABASE_URL is valid (not a placeholder)
+if DATABASE_URL and DATABASE_URL.startswith('postgresql://'):
+    try:
+        # Production: Use PostgreSQL from Railway
+        DATABASES = {
+            'default': dj_database_url.config(
+                default=DATABASE_URL,
+                conn_max_age=600,
+                conn_health_checks=True,
+            )
+        }
+    except (ValueError, KeyError) as e:
+        # If DATABASE_URL is invalid, fall back to SQLite
+        print(f"Warning: Invalid DATABASE_URL, falling back to SQLite: {e}")
+        DATABASES = {
+            'default': {
+                'ENGINE': 'django.db.backends.sqlite3',
+                'NAME': BASE_DIR / 'db.sqlite3',
+                'OPTIONS': {
+                    'timeout': 20,
+                    'check_same_thread': False,
+                },
+                'TEST': {
+                    'NAME': BASE_DIR / 'test_db.sqlite3',
+                },
+            }
+        }
 else:
     # Development: Use SQLite
     DATABASES = {
