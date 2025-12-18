@@ -1,0 +1,1001 @@
+2025-12-18T10:00:05.432820203Z [err]      return import_module("%s.base" % backend_name)
+2025-12-18T10:00:05.432826960Z [err]    File "/mise/installs/python/3.13.11/lib/python3.13/importlib/__init__.py", line 88, in import_module
+2025-12-18T10:00:05.432832865Z [err]      return _bootstrap._gcd_import(name[level:], package, level)
+2025-12-18T10:00:05.432837737Z [err]             ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:05.432842048Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/backends/postgresql/base.py", line 29, in <module>
+2025-12-18T10:00:05.432848096Z [err]      raise ImproperlyConfigured("Error loading psycopg2 or psycopg module")
+2025-12-18T10:00:05.434657660Z [err]  django.core.exceptions.ImproperlyConfigured: Error loading psycopg2 or psycopg module
+2025-12-18T10:00:05.434663587Z [err]  [2025-12-18 10:00:05 +0000] [2] [INFO] Worker exiting (pid: 2)
+2025-12-18T10:00:05.434668969Z [err]  [2025-12-18 10:00:05 +0000] [1] [ERROR] Worker (pid:2) exited with code 3
+2025-12-18T10:00:05.434675242Z [err]  [2025-12-18 10:00:05 +0000] [1] [ERROR] Shutting down: Master
+2025-12-18T10:00:05.434681921Z [err]  [2025-12-18 10:00:05 +0000] [1] [ERROR] Reason: Worker failed to boot.
+2025-12-18T10:00:06.841490067Z [err]  [2025-12-18 10:00:06 +0000] [1] [INFO] Starting gunicorn 21.2.0
+2025-12-18T10:00:06.841496230Z [err]  [2025-12-18 10:00:06 +0000] [1] [INFO] Listening at: http://0.0.0.0:8080 (1)
+2025-12-18T10:00:06.841502263Z [err]  [2025-12-18 10:00:06 +0000] [1] [INFO] Using worker: sync
+2025-12-18T10:00:06.847957244Z [err]  [2025-12-18 10:00:06 +0000] [2] [INFO] Booting worker with pid: 2
+2025-12-18T10:00:07.404053123Z [err]  Traceback (most recent call last):
+2025-12-18T10:00:07.404067344Z [err]  ModuleNotFoundError: No module named 'psycopg'
+2025-12-18T10:00:07.404067629Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+2025-12-18T10:00:07.404076033Z [err]      worker.init_process()
+2025-12-18T10:00:07.404078471Z [err]  
+2025-12-18T10:00:07.404084354Z [err]  During handling of the above exception, another exception occurred:
+2025-12-18T10:00:07.404090348Z [err]  
+2025-12-18T10:00:07.404096478Z [err]  Traceback (most recent call last):
+2025-12-18T10:00:07.404102422Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/backends/postgresql/base.py", line 27, in <module>
+2025-12-18T10:00:07.404108321Z [err]      import psycopg2 as Database
+2025-12-18T10:00:07.404113104Z [err]    File "/app/.venv/lib/python3.13/site-packages/psycopg2/__init__.py", line 51, in <module>
+2025-12-18T10:00:07.404118725Z [err]      from psycopg2._psycopg import (                     # noqa
+2025-12-18T10:00:07.404124313Z [err]      ...<10 lines>...
+2025-12-18T10:00:07.404132499Z [err]      )
+2025-12-18T10:00:07.404138981Z [err]  ImportError: /app/.venv/lib/python3.13/site-packages/psycopg2/_psycopg.cpython-313-x86_64-linux-gnu.so: undefined symbol: _PyInterpreterState_Get
+2025-12-18T10:00:07.404144527Z [err]  
+2025-12-18T10:00:07.404150458Z [err]  During handling of the above exception, another exception occurred:
+2025-12-18T10:00:07.404155061Z [err]  
+2025-12-18T10:00:07.404197316Z [err]  [2025-12-18 10:00:07 +0000] [2] [ERROR] Exception in worker process
+2025-12-18T10:00:07.404203291Z [err]  Traceback (most recent call last):
+2025-12-18T10:00:07.404209641Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/backends/postgresql/base.py", line 25, in <module>
+2025-12-18T10:00:07.404215831Z [err]      import psycopg as Database
+2025-12-18T10:00:07.406565235Z [err]      self.callable = self.load()
+2025-12-18T10:00:07.406582729Z [err]                      ~~~~~~~~~^^
+2025-12-18T10:00:07.406589085Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+2025-12-18T10:00:07.406598140Z [err]      return self.load_wsgiapp()
+2025-12-18T10:00:07.406605582Z [err]             ~~~~~~~~~~~~~~~~~^^
+2025-12-18T10:00:07.406613496Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+2025-12-18T10:00:07.406619514Z [err]      return util.import_app(self.app_uri)
+2025-12-18T10:00:07.406625410Z [err]             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+2025-12-18T10:00:07.406631163Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/util.py", line 371, in import_app
+2025-12-18T10:00:07.406636757Z [err]      mod = importlib.import_module(module)
+2025-12-18T10:00:07.406642001Z [err]    File "/mise/installs/python/3.13.11/lib/python3.13/importlib/__init__.py", line 88, in import_module
+2025-12-18T10:00:07.406649476Z [err]      return _bootstrap._gcd_import(name[level:], package, level)
+2025-12-18T10:00:07.406656058Z [err]             ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:07.406673939Z [err]      ~~~~~~~~~~~~~~~~~~~^^
+2025-12-18T10:00:07.406678436Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/workers/base.py", line 134, in init_process
+2025-12-18T10:00:07.406683007Z [err]      self.load_wsgi()
+2025-12-18T10:00:07.406687611Z [err]      ~~~~~~~~~~~~~~^^
+2025-12-18T10:00:07.406692198Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+2025-12-18T10:00:07.406697532Z [err]      self.wsgi = self.app.wsgi()
+2025-12-18T10:00:07.406701681Z [err]                  ~~~~~~~~~~~~~^^
+2025-12-18T10:00:07.406706147Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/app/base.py", line 67, in wsgi
+2025-12-18T10:00:07.408599140Z [err]      self.models_module = import_module(models_module_name)
+2025-12-18T10:00:07.408611021Z [err]                           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:07.408642737Z [err]    File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+2025-12-18T10:00:07.408651479Z [err]    File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+2025-12-18T10:00:07.408661162Z [err]    File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+2025-12-18T10:00:07.408670257Z [err]    File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+2025-12-18T10:00:07.408678646Z [err]    File "<frozen importlib._bootstrap_external>", line 1023, in exec_module
+2025-12-18T10:00:07.408688064Z [err]    File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+2025-12-18T10:00:07.408696525Z [err]    File "/app/config/wsgi.py", line 10, in <module>
+2025-12-18T10:00:07.408706877Z [err]      application = get_wsgi_application()
+2025-12-18T10:00:07.408717801Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/core/wsgi.py", line 12, in get_wsgi_application
+2025-12-18T10:00:07.408732262Z [err]      django.setup(set_prefix=False)
+2025-12-18T10:00:07.408743054Z [err]      ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:07.408750432Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/__init__.py", line 24, in setup
+2025-12-18T10:00:07.408758656Z [err]      apps.populate(settings.INSTALLED_APPS)
+2025-12-18T10:00:07.408765176Z [err]      ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:07.408773109Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/apps/registry.py", line 116, in populate
+2025-12-18T10:00:07.408783088Z [err]      app_config.import_models()
+2025-12-18T10:00:07.408791223Z [err]      ~~~~~~~~~~~~~~~~~~~~~~~~^^
+2025-12-18T10:00:07.408799300Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/apps/config.py", line 269, in import_models
+2025-12-18T10:00:07.410908230Z [err]      from django.contrib.auth.base_user import AbstractBaseUser, BaseUserManager
+2025-12-18T10:00:07.410939525Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/contrib/auth/base_user.py", line 57, in <module>
+2025-12-18T10:00:07.410951091Z [err]      class AbstractBaseUser(models.Model):
+2025-12-18T10:00:07.410960055Z [err]      ...<109 lines>...
+2025-12-18T10:00:07.410970667Z [err]    File "/mise/installs/python/3.13.11/lib/python3.13/importlib/__init__.py", line 88, in import_module
+2025-12-18T10:00:07.410973078Z [err]              )
+2025-12-18T10:00:07.410982782Z [err]      return _bootstrap._gcd_import(name[level:], package, level)
+2025-12-18T10:00:07.410985565Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/models/base.py", line 143, in __new__
+2025-12-18T10:00:07.410995829Z [err]      new_class.add_to_class("_meta", Options(meta, app_label))
+2025-12-18T10:00:07.411005342Z [err]             ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:07.411011546Z [err]      ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:07.411017243Z [err]    File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+2025-12-18T10:00:07.411026198Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/models/base.py", line 371, in add_to_class
+2025-12-18T10:00:07.411028427Z [err]    File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+2025-12-18T10:00:07.411051017Z [err]    File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+2025-12-18T10:00:07.411059027Z [err]    File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+2025-12-18T10:00:07.411066726Z [err]    File "<frozen importlib._bootstrap_external>", line 1023, in exec_module
+2025-12-18T10:00:07.411075130Z [err]    File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+2025-12-18T10:00:07.411082875Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/contrib/auth/models.py", line 3, in <module>
+2025-12-18T10:00:07.412974607Z [err]      value.contribute_to_class(cls, name)
+2025-12-18T10:00:07.412977070Z [err]    File "/mise/installs/python/3.13.11/lib/python3.13/importlib/__init__.py", line 88, in import_module
+2025-12-18T10:00:07.412985761Z [err]      ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+2025-12-18T10:00:07.412989358Z [err]      return _bootstrap._gcd_import(name[level:], package, level)
+2025-12-18T10:00:07.412994703Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/models/options.py", line 243, in contribute_to_class
+2025-12-18T10:00:07.412997803Z [err]             ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:07.413004410Z [err]      self.db_table, connection.ops.max_name_length()
+2025-12-18T10:00:07.413004748Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/backends/postgresql/base.py", line 29, in <module>
+2025-12-18T10:00:07.413012541Z [err]      raise ImproperlyConfigured("Error loading psycopg2 or psycopg module")
+2025-12-18T10:00:07.413014024Z [err]                     ^^^^^^^^^^^^^^
+2025-12-18T10:00:07.413022990Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/utils/connection.py", line 15, in __getattr__
+2025-12-18T10:00:07.413030183Z [err]      return getattr(self._connections[self._alias], item)
+2025-12-18T10:00:07.413036652Z [err]                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+2025-12-18T10:00:07.413044559Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/utils/connection.py", line 62, in __getitem__
+2025-12-18T10:00:07.413049398Z [err]      conn = self.create_connection(alias)
+2025-12-18T10:00:07.413053898Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/utils.py", line 193, in create_connection
+2025-12-18T10:00:07.413058426Z [err]      backend = load_backend(db["ENGINE"])
+2025-12-18T10:00:07.413062248Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/utils.py", line 113, in load_backend
+2025-12-18T10:00:07.413067375Z [err]      return import_module("%s.base" % backend_name)
+2025-12-18T10:00:07.415267865Z [err]  [2025-12-18 10:00:07 +0000] [1] [ERROR] Worker (pid:2) exited with code 3
+2025-12-18T10:00:07.415276690Z [err]  [2025-12-18 10:00:07 +0000] [1] [ERROR] Shutting down: Master
+2025-12-18T10:00:07.415283284Z [err]  [2025-12-18 10:00:07 +0000] [1] [ERROR] Reason: Worker failed to boot.
+2025-12-18T10:00:07.415397269Z [err]  django.core.exceptions.ImproperlyConfigured: Error loading psycopg2 or psycopg module
+2025-12-18T10:00:07.415403081Z [err]  [2025-12-18 10:00:07 +0000] [2] [INFO] Worker exiting (pid: 2)
+2025-12-18T10:00:08.818790791Z [err]  [2025-12-18 10:00:08 +0000] [1] [INFO] Starting gunicorn 21.2.0
+2025-12-18T10:00:08.818798303Z [err]  [2025-12-18 10:00:08 +0000] [1] [INFO] Listening at: http://0.0.0.0:8080 (1)
+2025-12-18T10:00:08.818805018Z [err]  [2025-12-18 10:00:08 +0000] [1] [INFO] Using worker: sync
+2025-12-18T10:00:08.823112274Z [err]  [2025-12-18 10:00:08 +0000] [2] [INFO] Booting worker with pid: 2
+2025-12-18T10:00:09.402636977Z [err]  
+2025-12-18T10:00:09.402644742Z [err]      from psycopg2._psycopg import (                     # noqa
+2025-12-18T10:00:09.402653187Z [err]  During handling of the above exception, another exception occurred:
+2025-12-18T10:00:09.402655701Z [err]  Traceback (most recent call last):
+2025-12-18T10:00:09.402656518Z [err]      ...<10 lines>...
+2025-12-18T10:00:09.402666356Z [err]  
+2025-12-18T10:00:09.402666622Z [err]      )
+2025-12-18T10:00:09.402670051Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/backends/postgresql/base.py", line 27, in <module>
+2025-12-18T10:00:09.402677600Z [err]  Traceback (most recent call last):
+2025-12-18T10:00:09.402678117Z [err]  ImportError: /app/.venv/lib/python3.13/site-packages/psycopg2/_psycopg.cpython-313-x86_64-linux-gnu.so: undefined symbol: _PyInterpreterState_Get
+2025-12-18T10:00:09.402679500Z [err]      import psycopg2 as Database
+2025-12-18T10:00:09.402687070Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+2025-12-18T10:00:09.402688016Z [err]    File "/app/.venv/lib/python3.13/site-packages/psycopg2/__init__.py", line 51, in <module>
+2025-12-18T10:00:09.402695071Z [err]      worker.init_process()
+2025-12-18T10:00:09.402705117Z [err]  [2025-12-18 10:00:09 +0000] [2] [ERROR] Exception in worker process
+2025-12-18T10:00:09.402718250Z [err]  Traceback (most recent call last):
+2025-12-18T10:00:09.402731856Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/backends/postgresql/base.py", line 25, in <module>
+2025-12-18T10:00:09.402740819Z [err]      import psycopg as Database
+2025-12-18T10:00:09.402755187Z [err]  ModuleNotFoundError: No module named 'psycopg'
+2025-12-18T10:00:09.402775851Z [err]  
+2025-12-18T10:00:09.402784092Z [err]  During handling of the above exception, another exception occurred:
+2025-12-18T10:00:09.402791355Z [err]  
+2025-12-18T10:00:09.404596209Z [err]      ~~~~~~~~~~~~~~~~~~~^^
+2025-12-18T10:00:09.404601803Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/workers/base.py", line 134, in init_process
+2025-12-18T10:00:09.404607230Z [err]      self.load_wsgi()
+2025-12-18T10:00:09.404612752Z [err]      ~~~~~~~~~~~~~~^^
+2025-12-18T10:00:09.404619252Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+2025-12-18T10:00:09.404624981Z [err]      self.wsgi = self.app.wsgi()
+2025-12-18T10:00:09.404630725Z [err]                  ~~~~~~~~~~~~~^^
+2025-12-18T10:00:09.404636515Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/app/base.py", line 67, in wsgi
+2025-12-18T10:00:09.404642260Z [err]      self.callable = self.load()
+2025-12-18T10:00:09.404648054Z [err]                      ~~~~~~~~~^^
+2025-12-18T10:00:09.404654462Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+2025-12-18T10:00:09.404659857Z [err]      return self.load_wsgiapp()
+2025-12-18T10:00:09.404665242Z [err]             ~~~~~~~~~~~~~~~~~^^
+2025-12-18T10:00:09.404669912Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+2025-12-18T10:00:09.404674232Z [err]      return util.import_app(self.app_uri)
+2025-12-18T10:00:09.404678601Z [err]             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+2025-12-18T10:00:09.404682957Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/util.py", line 371, in import_app
+2025-12-18T10:00:09.404687906Z [err]      mod = importlib.import_module(module)
+2025-12-18T10:00:09.404697600Z [err]    File "/mise/installs/python/3.13.11/lib/python3.13/importlib/__init__.py", line 88, in import_module
+2025-12-18T10:00:09.404701875Z [err]      return _bootstrap._gcd_import(name[level:], package, level)
+2025-12-18T10:00:09.404706366Z [err]             ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:09.406795780Z [err]    File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+2025-12-18T10:00:09.406803762Z [err]    File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+2025-12-18T10:00:09.406810997Z [err]    File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+2025-12-18T10:00:09.406817274Z [err]    File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+2025-12-18T10:00:09.406823360Z [err]    File "<frozen importlib._bootstrap_external>", line 1023, in exec_module
+2025-12-18T10:00:09.406829474Z [err]    File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+2025-12-18T10:00:09.406835593Z [err]    File "/app/config/wsgi.py", line 10, in <module>
+2025-12-18T10:00:09.406836297Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/core/wsgi.py", line 12, in get_wsgi_application
+2025-12-18T10:00:09.406843176Z [err]      application = get_wsgi_application()
+2025-12-18T10:00:09.406852068Z [err]      django.setup(set_prefix=False)
+2025-12-18T10:00:09.406859923Z [err]      ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:09.406866288Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/__init__.py", line 24, in setup
+2025-12-18T10:00:09.407186014Z [err]      apps.populate(settings.INSTALLED_APPS)
+2025-12-18T10:00:09.407204205Z [err]      ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:09.407215378Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/apps/registry.py", line 116, in populate
+2025-12-18T10:00:09.407227775Z [err]      app_config.import_models()
+2025-12-18T10:00:09.407241473Z [err]      ~~~~~~~~~~~~~~~~~~~~~~~~^^
+2025-12-18T10:00:09.407251092Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/apps/config.py", line 269, in import_models
+2025-12-18T10:00:09.407258514Z [err]      self.models_module = import_module(models_module_name)
+2025-12-18T10:00:09.407265568Z [err]                           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:09.408981025Z [err]    File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+2025-12-18T10:00:09.408990675Z [err]    File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+2025-12-18T10:00:09.408997067Z [err]    File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+2025-12-18T10:00:09.409010598Z [err]             ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:09.409017171Z [err]    File "/mise/installs/python/3.13.11/lib/python3.13/importlib/__init__.py", line 88, in import_module
+2025-12-18T10:00:09.409027971Z [err]      return _bootstrap._gcd_import(name[level:], package, level)
+2025-12-18T10:00:09.411226758Z [err]    File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+2025-12-18T10:00:09.411235169Z [err]    File "<frozen importlib._bootstrap_external>", line 1023, in exec_module
+2025-12-18T10:00:09.411240706Z [err]    File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+2025-12-18T10:00:09.411245208Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/contrib/auth/models.py", line 3, in <module>
+2025-12-18T10:00:09.411249738Z [err]      from django.contrib.auth.base_user import AbstractBaseUser, BaseUserManager
+2025-12-18T10:00:09.411258817Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/contrib/auth/base_user.py", line 57, in <module>
+2025-12-18T10:00:09.411263482Z [err]      class AbstractBaseUser(models.Model):
+2025-12-18T10:00:09.411268432Z [err]      ...<109 lines>...
+2025-12-18T10:00:09.411273233Z [err]              )
+2025-12-18T10:00:09.411278214Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/models/base.py", line 143, in __new__
+2025-12-18T10:00:09.411283232Z [err]      new_class.add_to_class("_meta", Options(meta, app_label))
+2025-12-18T10:00:09.411288104Z [err]      ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:09.411293493Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/models/base.py", line 371, in add_to_class
+2025-12-18T10:00:09.412148676Z [err]      ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+2025-12-18T10:00:09.412152646Z [err]    File "/mise/installs/python/3.13.11/lib/python3.13/importlib/__init__.py", line 88, in import_module
+2025-12-18T10:00:09.412156335Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/models/options.py", line 243, in contribute_to_class
+2025-12-18T10:00:09.412161819Z [err]      self.db_table, connection.ops.max_name_length()
+2025-12-18T10:00:09.412164393Z [err]      return _bootstrap._gcd_import(name[level:], package, level)
+2025-12-18T10:00:09.412167826Z [err]                     ^^^^^^^^^^^^^^
+2025-12-18T10:00:09.412173257Z [err]             ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:09.412175552Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/utils/connection.py", line 15, in __getattr__
+2025-12-18T10:00:09.412181005Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/backends/postgresql/base.py", line 29, in <module>
+2025-12-18T10:00:09.412181514Z [err]      return getattr(self._connections[self._alias], item)
+2025-12-18T10:00:09.412187936Z [err]                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+2025-12-18T10:00:09.412189859Z [err]      raise ImproperlyConfigured("Error loading psycopg2 or psycopg module")
+2025-12-18T10:00:09.412192998Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/utils/connection.py", line 62, in __getitem__
+2025-12-18T10:00:09.412197612Z [err]      conn = self.create_connection(alias)
+2025-12-18T10:00:09.412206530Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/utils.py", line 193, in create_connection
+2025-12-18T10:00:09.412212837Z [err]      backend = load_backend(db["ENGINE"])
+2025-12-18T10:00:09.412217781Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/utils.py", line 113, in load_backend
+2025-12-18T10:00:09.412222201Z [err]      return import_module("%s.base" % backend_name)
+2025-12-18T10:00:09.412264466Z [err]      value.contribute_to_class(cls, name)
+2025-12-18T10:00:09.413774797Z [err]  django.core.exceptions.ImproperlyConfigured: Error loading psycopg2 or psycopg module
+2025-12-18T10:00:09.413779066Z [err]  [2025-12-18 10:00:09 +0000] [2] [INFO] Worker exiting (pid: 2)
+2025-12-18T10:00:09.413783280Z [err]  [2025-12-18 10:00:09 +0000] [1] [ERROR] Worker (pid:2) exited with code 3
+2025-12-18T10:00:09.413787758Z [err]  [2025-12-18 10:00:09 +0000] [1] [ERROR] Shutting down: Master
+2025-12-18T10:00:09.413791608Z [err]  [2025-12-18 10:00:09 +0000] [1] [ERROR] Reason: Worker failed to boot.
+2025-12-18T10:00:10.785697269Z [err]  [2025-12-18 10:00:10 +0000] [1] [INFO] Listening at: http://0.0.0.0:8080 (1)
+2025-12-18T10:00:10.785708968Z [err]  [2025-12-18 10:00:10 +0000] [1] [INFO] Using worker: sync
+2025-12-18T10:00:10.785726088Z [err]  [2025-12-18 10:00:10 +0000] [1] [INFO] Starting gunicorn 21.2.0
+2025-12-18T10:00:10.791974881Z [err]  [2025-12-18 10:00:10 +0000] [2] [INFO] Booting worker with pid: 2
+2025-12-18T10:00:11.570916270Z [err]  
+2025-12-18T10:00:11.571038528Z [err]  During handling of the above exception, another exception occurred:
+2025-12-18T10:00:11.571051167Z [err]  
+2025-12-18T10:00:11.571058852Z [err]  Traceback (most recent call last):
+2025-12-18T10:00:11.571068770Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/backends/postgresql/base.py", line 27, in <module>
+2025-12-18T10:00:11.571075642Z [err]      import psycopg2 as Database
+2025-12-18T10:00:11.571086112Z [err]    File "/app/.venv/lib/python3.13/site-packages/psycopg2/__init__.py", line 51, in <module>
+2025-12-18T10:00:11.571094175Z [err]      from psycopg2._psycopg import (                     # noqa
+2025-12-18T10:00:11.571175354Z [err]      ...<10 lines>...
+2025-12-18T10:00:11.571184300Z [err]      )
+2025-12-18T10:00:11.571259681Z [err]  [2025-12-18 10:00:11 +0000] [2] [ERROR] Exception in worker process
+2025-12-18T10:00:11.571266834Z [err]  Traceback (most recent call last):
+2025-12-18T10:00:11.571269814Z [err]  ImportError: /app/.venv/lib/python3.13/site-packages/psycopg2/_psycopg.cpython-313-x86_64-linux-gnu.so: undefined symbol: _PyInterpreterState_Get
+2025-12-18T10:00:11.571275343Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/backends/postgresql/base.py", line 25, in <module>
+2025-12-18T10:00:11.571282709Z [err]      import psycopg as Database
+2025-12-18T10:00:11.571292673Z [err]  
+2025-12-18T10:00:11.571293080Z [err]  ModuleNotFoundError: No module named 'psycopg'
+2025-12-18T10:00:11.571303076Z [err]  During handling of the above exception, another exception occurred:
+2025-12-18T10:00:11.571310324Z [err]  
+2025-12-18T10:00:11.571317676Z [err]  Traceback (most recent call last):
+2025-12-18T10:00:11.571324846Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+2025-12-18T10:00:11.571330960Z [err]      worker.init_process()
+2025-12-18T10:00:11.574053372Z [err]      ~~~~~~~~~~~~~~~~~~~^^
+2025-12-18T10:00:11.574057997Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/workers/base.py", line 134, in init_process
+2025-12-18T10:00:11.574063064Z [err]      self.load_wsgi()
+2025-12-18T10:00:11.574068649Z [err]      ~~~~~~~~~~~~~~^^
+2025-12-18T10:00:11.574073134Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+2025-12-18T10:00:11.574077553Z [err]      self.wsgi = self.app.wsgi()
+2025-12-18T10:00:11.574081693Z [err]                  ~~~~~~~~~~~~~^^
+2025-12-18T10:00:11.574086318Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/app/base.py", line 67, in wsgi
+2025-12-18T10:00:11.574091610Z [err]      self.callable = self.load()
+2025-12-18T10:00:11.574097194Z [err]                      ~~~~~~~~~^^
+2025-12-18T10:00:11.574102181Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+2025-12-18T10:00:11.574107817Z [err]      return self.load_wsgiapp()
+2025-12-18T10:00:11.574113612Z [err]             ~~~~~~~~~~~~~~~~~^^
+2025-12-18T10:00:11.574118010Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+2025-12-18T10:00:11.574123311Z [err]      return util.import_app(self.app_uri)
+2025-12-18T10:00:11.574127665Z [err]             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+2025-12-18T10:00:11.574132112Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/util.py", line 371, in import_app
+2025-12-18T10:00:11.574136473Z [err]      mod = importlib.import_module(module)
+2025-12-18T10:00:11.574143198Z [err]    File "/mise/installs/python/3.13.11/lib/python3.13/importlib/__init__.py", line 88, in import_module
+2025-12-18T10:00:11.574149373Z [err]      return _bootstrap._gcd_import(name[level:], package, level)
+2025-12-18T10:00:11.574155298Z [err]             ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:11.575196720Z [err]      apps.populate(settings.INSTALLED_APPS)
+2025-12-18T10:00:11.575205132Z [err]      ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:11.575212120Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/apps/registry.py", line 116, in populate
+2025-12-18T10:00:11.575218348Z [err]      app_config.import_models()
+2025-12-18T10:00:11.575224397Z [err]      ~~~~~~~~~~~~~~~~~~~~~~~~^^
+2025-12-18T10:00:11.575231217Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/apps/config.py", line 269, in import_models
+2025-12-18T10:00:11.575237045Z [err]      self.models_module = import_module(models_module_name)
+2025-12-18T10:00:11.575243239Z [err]                           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:11.575262386Z [err]    File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+2025-12-18T10:00:11.575267406Z [err]    File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+2025-12-18T10:00:11.575272162Z [err]    File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+2025-12-18T10:00:11.575277002Z [err]    File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+2025-12-18T10:00:11.575281825Z [err]    File "<frozen importlib._bootstrap_external>", line 1023, in exec_module
+2025-12-18T10:00:11.575285967Z [err]    File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+2025-12-18T10:00:11.575291387Z [err]    File "/app/config/wsgi.py", line 10, in <module>
+2025-12-18T10:00:11.575295786Z [err]      application = get_wsgi_application()
+2025-12-18T10:00:11.575301385Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/core/wsgi.py", line 12, in get_wsgi_application
+2025-12-18T10:00:11.575306152Z [err]      django.setup(set_prefix=False)
+2025-12-18T10:00:11.575311308Z [err]      ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:11.575317013Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/__init__.py", line 24, in setup
+2025-12-18T10:00:11.577318616Z [err]      return _bootstrap._gcd_import(name[level:], package, level)
+2025-12-18T10:00:11.577319116Z [err]      from django.contrib.auth.base_user import AbstractBaseUser, BaseUserManager
+2025-12-18T10:00:11.577323482Z [err]      ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:11.577328273Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/contrib/auth/base_user.py", line 57, in <module>
+2025-12-18T10:00:11.577330394Z [err]             ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:11.577332716Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/models/base.py", line 371, in add_to_class
+2025-12-18T10:00:11.577335143Z [err]      class AbstractBaseUser(models.Model):
+2025-12-18T10:00:11.577342637Z [err]    File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+2025-12-18T10:00:11.577342786Z [err]      ...<109 lines>...
+2025-12-18T10:00:11.577346020Z [err]              )
+2025-12-18T10:00:11.577352592Z [err]    File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+2025-12-18T10:00:11.577355544Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/models/base.py", line 143, in __new__
+2025-12-18T10:00:11.577356105Z [err]    File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+2025-12-18T10:00:11.577361904Z [err]    File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+2025-12-18T10:00:11.577366003Z [err]      new_class.add_to_class("_meta", Options(meta, app_label))
+2025-12-18T10:00:11.577368828Z [err]    File "<frozen importlib._bootstrap_external>", line 1023, in exec_module
+2025-12-18T10:00:11.577377727Z [err]    File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+2025-12-18T10:00:11.577385175Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/contrib/auth/models.py", line 3, in <module>
+2025-12-18T10:00:11.577388545Z [err]    File "/mise/installs/python/3.13.11/lib/python3.13/importlib/__init__.py", line 88, in import_module
+2025-12-18T10:00:11.579613245Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/utils.py", line 193, in create_connection
+2025-12-18T10:00:11.579624114Z [err]      backend = load_backend(db["ENGINE"])
+2025-12-18T10:00:11.579631383Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/utils.py", line 113, in load_backend
+2025-12-18T10:00:11.579637684Z [err]      return import_module("%s.base" % backend_name)
+2025-12-18T10:00:11.579644205Z [err]    File "/mise/installs/python/3.13.11/lib/python3.13/importlib/__init__.py", line 88, in import_module
+2025-12-18T10:00:11.579650439Z [err]      return _bootstrap._gcd_import(name[level:], package, level)
+2025-12-18T10:00:11.579657669Z [err]      value.contribute_to_class(cls, name)
+2025-12-18T10:00:11.579658549Z [err]             ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:11.579662925Z [err]      ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+2025-12-18T10:00:11.579666766Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/backends/postgresql/base.py", line 29, in <module>
+2025-12-18T10:00:11.579669145Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/models/options.py", line 243, in contribute_to_class
+2025-12-18T10:00:11.579675062Z [err]      raise ImproperlyConfigured("Error loading psycopg2 or psycopg module")
+2025-12-18T10:00:11.579677144Z [err]      self.db_table, connection.ops.max_name_length()
+2025-12-18T10:00:11.579682667Z [err]                     ^^^^^^^^^^^^^^
+2025-12-18T10:00:11.579688616Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/utils/connection.py", line 15, in __getattr__
+2025-12-18T10:00:11.579693796Z [err]      return getattr(self._connections[self._alias], item)
+2025-12-18T10:00:11.579698943Z [err]                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+2025-12-18T10:00:11.579706520Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/utils/connection.py", line 62, in __getitem__
+2025-12-18T10:00:11.579712442Z [err]      conn = self.create_connection(alias)
+2025-12-18T10:00:11.582636672Z [err]  django.core.exceptions.ImproperlyConfigured: Error loading psycopg2 or psycopg module
+2025-12-18T10:00:11.582642085Z [err]  [2025-12-18 10:00:11 +0000] [2] [INFO] Worker exiting (pid: 2)
+2025-12-18T10:00:11.582647386Z [err]  [2025-12-18 10:00:11 +0000] [1] [ERROR] Worker (pid:2) exited with code 3
+2025-12-18T10:00:11.582654017Z [err]  [2025-12-18 10:00:11 +0000] [1] [ERROR] Shutting down: Master
+2025-12-18T10:00:11.582659777Z [err]  [2025-12-18 10:00:11 +0000] [1] [ERROR] Reason: Worker failed to boot.
+2025-12-18T10:00:12.806608276Z [err]  [2025-12-18 10:00:12 +0000] [1] [INFO] Starting gunicorn 21.2.0
+2025-12-18T10:00:12.806616113Z [err]  [2025-12-18 10:00:12 +0000] [1] [INFO] Listening at: http://0.0.0.0:8080 (1)
+2025-12-18T10:00:12.806625519Z [err]  [2025-12-18 10:00:12 +0000] [1] [INFO] Using worker: sync
+2025-12-18T10:00:12.809644134Z [err]  [2025-12-18 10:00:12 +0000] [2] [INFO] Booting worker with pid: 2
+2025-12-18T10:00:13.377884052Z [err]  Traceback (most recent call last):
+2025-12-18T10:00:13.377896394Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/backends/postgresql/base.py", line 27, in <module>
+2025-12-18T10:00:13.377903425Z [err]      import psycopg2 as Database
+2025-12-18T10:00:13.377921445Z [err]  [2025-12-18 10:00:13 +0000] [2] [ERROR] Exception in worker process
+2025-12-18T10:00:13.377923647Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/backends/postgresql/base.py", line 25, in <module>
+2025-12-18T10:00:13.377929101Z [err]  Traceback (most recent call last):
+2025-12-18T10:00:13.377935852Z [err]      import psycopg as Database
+2025-12-18T10:00:13.377944762Z [err]  ModuleNotFoundError: No module named 'psycopg'
+2025-12-18T10:00:13.377954139Z [err]  
+2025-12-18T10:00:13.377961731Z [err]  During handling of the above exception, another exception occurred:
+2025-12-18T10:00:13.377969362Z [err]  
+2025-12-18T10:00:13.378642024Z [err]    File "/app/.venv/lib/python3.13/site-packages/psycopg2/__init__.py", line 51, in <module>
+2025-12-18T10:00:13.378647624Z [err]      from psycopg2._psycopg import (                     # noqa
+2025-12-18T10:00:13.378651515Z [err]      ...<10 lines>...
+2025-12-18T10:00:13.378655682Z [err]      )
+2025-12-18T10:00:13.378659731Z [err]  ImportError: /app/.venv/lib/python3.13/site-packages/psycopg2/_psycopg.cpython-313-x86_64-linux-gnu.so: undefined symbol: _PyInterpreterState_Get
+2025-12-18T10:00:13.378664681Z [err]  
+2025-12-18T10:00:13.378669709Z [err]  During handling of the above exception, another exception occurred:
+2025-12-18T10:00:13.378674947Z [err]  
+2025-12-18T10:00:13.378679515Z [err]  Traceback (most recent call last):
+2025-12-18T10:00:13.378684676Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+2025-12-18T10:00:13.378688889Z [err]      worker.init_process()
+2025-12-18T10:00:13.378802100Z [err]      ~~~~~~~~~~~~~~~~~~~^^
+2025-12-18T10:00:13.378806388Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/workers/base.py", line 134, in init_process
+2025-12-18T10:00:13.378810417Z [err]      self.load_wsgi()
+2025-12-18T10:00:13.378814577Z [err]      ~~~~~~~~~~~~~~^^
+2025-12-18T10:00:13.378818859Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+2025-12-18T10:00:13.378822807Z [err]      self.wsgi = self.app.wsgi()
+2025-12-18T10:00:13.378826436Z [err]                  ~~~~~~~~~~~~~^^
+2025-12-18T10:00:13.378831674Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/app/base.py", line 67, in wsgi
+2025-12-18T10:00:13.378835827Z [err]      self.callable = self.load()
+2025-12-18T10:00:13.378840006Z [err]                      ~~~~~~~~~^^
+2025-12-18T10:00:13.378844065Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+2025-12-18T10:00:13.378850391Z [err]      return self.load_wsgiapp()
+2025-12-18T10:00:13.378854099Z [err]             ~~~~~~~~~~~~~~~~~^^
+2025-12-18T10:00:13.378857854Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+2025-12-18T10:00:13.378861771Z [err]      return util.import_app(self.app_uri)
+2025-12-18T10:00:13.378865800Z [err]             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+2025-12-18T10:00:13.378869760Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/util.py", line 371, in import_app
+2025-12-18T10:00:13.378873657Z [err]      mod = importlib.import_module(module)
+2025-12-18T10:00:13.378877645Z [err]    File "/mise/installs/python/3.13.11/lib/python3.13/importlib/__init__.py", line 88, in import_module
+2025-12-18T10:00:13.378881607Z [err]      return _bootstrap._gcd_import(name[level:], package, level)
+2025-12-18T10:00:13.378885790Z [err]             ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:13.380105557Z [err]      ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:13.380117201Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/apps/registry.py", line 116, in populate
+2025-12-18T10:00:13.380126227Z [err]      app_config.import_models()
+2025-12-18T10:00:13.380134737Z [err]      ~~~~~~~~~~~~~~~~~~~~~~~~^^
+2025-12-18T10:00:13.380143723Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/apps/config.py", line 269, in import_models
+2025-12-18T10:00:13.380154172Z [err]      self.models_module = import_module(models_module_name)
+2025-12-18T10:00:13.380163325Z [err]                           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:13.380207446Z [err]    File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+2025-12-18T10:00:13.380213305Z [err]    File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+2025-12-18T10:00:13.380217876Z [err]    File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+2025-12-18T10:00:13.380223009Z [err]    File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+2025-12-18T10:00:13.380227646Z [err]    File "<frozen importlib._bootstrap_external>", line 1023, in exec_module
+2025-12-18T10:00:13.380237405Z [err]    File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+2025-12-18T10:00:13.380241745Z [err]    File "/app/config/wsgi.py", line 10, in <module>
+2025-12-18T10:00:13.380245870Z [err]      application = get_wsgi_application()
+2025-12-18T10:00:13.380251065Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/core/wsgi.py", line 12, in get_wsgi_application
+2025-12-18T10:00:13.380256774Z [err]      django.setup(set_prefix=False)
+2025-12-18T10:00:13.380263215Z [err]      ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:13.380269066Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/__init__.py", line 24, in setup
+2025-12-18T10:00:13.380275311Z [err]      apps.populate(settings.INSTALLED_APPS)
+2025-12-18T10:00:13.382317740Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/models/base.py", line 371, in add_to_class
+2025-12-18T10:00:13.382323605Z [err]              )
+2025-12-18T10:00:13.382333759Z [err]      from django.contrib.auth.base_user import AbstractBaseUser, BaseUserManager
+2025-12-18T10:00:13.382339161Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/models/base.py", line 143, in __new__
+2025-12-18T10:00:13.382349368Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/contrib/auth/base_user.py", line 57, in <module>
+2025-12-18T10:00:13.382352595Z [err]    File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+2025-12-18T10:00:13.382353040Z [err]      new_class.add_to_class("_meta", Options(meta, app_label))
+2025-12-18T10:00:13.382361536Z [err]      class AbstractBaseUser(models.Model):
+2025-12-18T10:00:13.382370469Z [err]    File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+2025-12-18T10:00:13.382371409Z [err]      ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:13.382373143Z [err]      ...<109 lines>...
+2025-12-18T10:00:13.382380810Z [err]    File "<frozen importlib._bootstrap_external>", line 1023, in exec_module
+2025-12-18T10:00:13.382387701Z [err]    File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+2025-12-18T10:00:13.382395773Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/contrib/auth/models.py", line 3, in <module>
+2025-12-18T10:00:13.382407095Z [err]    File "/mise/installs/python/3.13.11/lib/python3.13/importlib/__init__.py", line 88, in import_module
+2025-12-18T10:00:13.382414077Z [err]      return _bootstrap._gcd_import(name[level:], package, level)
+2025-12-18T10:00:13.382427369Z [err]             ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:13.382434132Z [err]    File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+2025-12-18T10:00:13.382440386Z [err]    File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+2025-12-18T10:00:13.384513317Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/backends/postgresql/base.py", line 29, in <module>
+2025-12-18T10:00:13.384521749Z [err]      raise ImproperlyConfigured("Error loading psycopg2 or psycopg module")
+2025-12-18T10:00:13.384541186Z [err]      value.contribute_to_class(cls, name)
+2025-12-18T10:00:13.384546710Z [err]      ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+2025-12-18T10:00:13.384552909Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/models/options.py", line 243, in contribute_to_class
+2025-12-18T10:00:13.384560177Z [err]      self.db_table, connection.ops.max_name_length()
+2025-12-18T10:00:13.384565146Z [err]      backend = load_backend(db["ENGINE"])
+2025-12-18T10:00:13.384567236Z [err]                     ^^^^^^^^^^^^^^
+2025-12-18T10:00:13.384572648Z [err]    File "/mise/installs/python/3.13.11/lib/python3.13/importlib/__init__.py", line 88, in import_module
+2025-12-18T10:00:13.384578713Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/utils.py", line 113, in load_backend
+2025-12-18T10:00:13.384578991Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/utils/connection.py", line 15, in __getattr__
+2025-12-18T10:00:13.384591726Z [err]      return getattr(self._connections[self._alias], item)
+2025-12-18T10:00:13.384592579Z [err]      return import_module("%s.base" % backend_name)
+2025-12-18T10:00:13.384597180Z [err]      return _bootstrap._gcd_import(name[level:], package, level)
+2025-12-18T10:00:13.384604375Z [err]                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+2025-12-18T10:00:13.384611402Z [err]             ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:13.384619575Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/utils/connection.py", line 62, in __getitem__
+2025-12-18T10:00:13.384629634Z [err]      conn = self.create_connection(alias)
+2025-12-18T10:00:13.384636485Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/utils.py", line 193, in create_connection
+2025-12-18T10:00:13.386429161Z [err]  django.core.exceptions.ImproperlyConfigured: Error loading psycopg2 or psycopg module
+2025-12-18T10:00:13.386435961Z [err]  [2025-12-18 10:00:13 +0000] [2] [INFO] Worker exiting (pid: 2)
+2025-12-18T10:00:13.455086021Z [err]  [2025-12-18 10:00:13 +0000] [1] [ERROR] Worker (pid:2) exited with code 3
+2025-12-18T10:00:13.455092164Z [err]  [2025-12-18 10:00:13 +0000] [1] [ERROR] Shutting down: Master
+2025-12-18T10:00:13.455098133Z [err]  [2025-12-18 10:00:13 +0000] [1] [ERROR] Reason: Worker failed to boot.
+2025-12-18T10:00:15.024958711Z [err]  [2025-12-18 10:00:15 +0000] [1] [INFO] Starting gunicorn 21.2.0
+2025-12-18T10:00:15.024965074Z [err]  [2025-12-18 10:00:15 +0000] [1] [INFO] Listening at: http://0.0.0.0:8080 (1)
+2025-12-18T10:00:15.024973261Z [err]  [2025-12-18 10:00:15 +0000] [1] [INFO] Using worker: sync
+2025-12-18T10:00:15.038432980Z [err]  [2025-12-18 10:00:15 +0000] [2] [INFO] Booting worker with pid: 2
+2025-12-18T10:00:15.484028707Z [err]  [2025-12-18 10:00:15 +0000] [2] [ERROR] Exception in worker process
+2025-12-18T10:00:15.484034059Z [err]  Traceback (most recent call last):
+2025-12-18T10:00:15.484041306Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/backends/postgresql/base.py", line 25, in <module>
+2025-12-18T10:00:15.484046235Z [err]      import psycopg as Database
+2025-12-18T10:00:15.484051594Z [err]  ModuleNotFoundError: No module named 'psycopg'
+2025-12-18T10:00:15.484058229Z [err]  
+2025-12-18T10:00:15.484064327Z [err]  During handling of the above exception, another exception occurred:
+2025-12-18T10:00:15.484069854Z [err]  
+2025-12-18T10:00:15.484075236Z [err]  Traceback (most recent call last):
+2025-12-18T10:00:15.484081594Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/backends/postgresql/base.py", line 27, in <module>
+2025-12-18T10:00:15.484087470Z [err]      import psycopg2 as Database
+2025-12-18T10:00:15.484093391Z [err]    File "/app/.venv/lib/python3.13/site-packages/psycopg2/__init__.py", line 51, in <module>
+2025-12-18T10:00:15.484099811Z [err]      from psycopg2._psycopg import (                     # noqa
+2025-12-18T10:00:15.484105941Z [err]      ...<10 lines>...
+2025-12-18T10:00:15.484112634Z [err]      )
+2025-12-18T10:00:15.484120673Z [err]  ImportError: /app/.venv/lib/python3.13/site-packages/psycopg2/_psycopg.cpython-313-x86_64-linux-gnu.so: undefined symbol: _PyInterpreterState_Get
+2025-12-18T10:00:15.484128139Z [err]  
+2025-12-18T10:00:15.484134247Z [err]  During handling of the above exception, another exception occurred:
+2025-12-18T10:00:15.484140787Z [err]  
+2025-12-18T10:00:15.484146574Z [err]  Traceback (most recent call last):
+2025-12-18T10:00:15.484152926Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+2025-12-18T10:00:15.484159216Z [err]      worker.init_process()
+2025-12-18T10:00:15.484816576Z [err]      ~~~~~~~~~~~~~~~~~~~^^
+2025-12-18T10:00:15.484824527Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/workers/base.py", line 134, in init_process
+2025-12-18T10:00:15.484830897Z [err]      self.load_wsgi()
+2025-12-18T10:00:15.484836641Z [err]      ~~~~~~~~~~~~~~^^
+2025-12-18T10:00:15.484842402Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+2025-12-18T10:00:15.484849581Z [err]      self.wsgi = self.app.wsgi()
+2025-12-18T10:00:15.484855304Z [err]                  ~~~~~~~~~~~~~^^
+2025-12-18T10:00:15.484863424Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/app/base.py", line 67, in wsgi
+2025-12-18T10:00:15.484869021Z [err]      self.callable = self.load()
+2025-12-18T10:00:15.484878564Z [err]                      ~~~~~~~~~^^
+2025-12-18T10:00:15.484884097Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+2025-12-18T10:00:15.484889751Z [err]      return self.load_wsgiapp()
+2025-12-18T10:00:15.484895599Z [err]             ~~~~~~~~~~~~~~~~~^^
+2025-12-18T10:00:15.484900616Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+2025-12-18T10:00:15.484908235Z [err]      return util.import_app(self.app_uri)
+2025-12-18T10:00:15.484914154Z [err]             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+2025-12-18T10:00:15.484919741Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/util.py", line 371, in import_app
+2025-12-18T10:00:15.484926301Z [err]      mod = importlib.import_module(module)
+2025-12-18T10:00:15.484932705Z [err]    File "/mise/installs/python/3.13.11/lib/python3.13/importlib/__init__.py", line 88, in import_module
+2025-12-18T10:00:15.484939551Z [err]      return _bootstrap._gcd_import(name[level:], package, level)
+2025-12-18T10:00:15.484944864Z [err]             ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:15.486837556Z [err]    File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+2025-12-18T10:00:15.486842827Z [err]    File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+2025-12-18T10:00:15.486848057Z [err]    File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+2025-12-18T10:00:15.486853146Z [err]    File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+2025-12-18T10:00:15.486857978Z [err]    File "<frozen importlib._bootstrap_external>", line 1023, in exec_module
+2025-12-18T10:00:15.486863585Z [err]    File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+2025-12-18T10:00:15.486869768Z [err]    File "/app/config/wsgi.py", line 10, in <module>
+2025-12-18T10:00:15.486875074Z [err]      application = get_wsgi_application()
+2025-12-18T10:00:15.486880329Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/core/wsgi.py", line 12, in get_wsgi_application
+2025-12-18T10:00:15.486885919Z [err]      django.setup(set_prefix=False)
+2025-12-18T10:00:15.486891263Z [err]      ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:15.486896312Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/__init__.py", line 24, in setup
+2025-12-18T10:00:15.486901469Z [err]      apps.populate(settings.INSTALLED_APPS)
+2025-12-18T10:00:15.486907937Z [err]      ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:15.486914802Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/apps/registry.py", line 116, in populate
+2025-12-18T10:00:15.486920703Z [err]      app_config.import_models()
+2025-12-18T10:00:15.486925792Z [err]      ~~~~~~~~~~~~~~~~~~~~~~~~^^
+2025-12-18T10:00:15.486930986Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/apps/config.py", line 269, in import_models
+2025-12-18T10:00:15.486936169Z [err]      self.models_module = import_module(models_module_name)
+2025-12-18T10:00:15.486941977Z [err]                           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:15.491127055Z [err]    File "/mise/installs/python/3.13.11/lib/python3.13/importlib/__init__.py", line 88, in import_module
+2025-12-18T10:00:15.491135160Z [err]      return _bootstrap._gcd_import(name[level:], package, level)
+2025-12-18T10:00:15.491142189Z [err]             ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:15.491149241Z [err]    File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+2025-12-18T10:00:15.491155775Z [err]    File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+2025-12-18T10:00:15.491162678Z [err]    File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+2025-12-18T10:00:15.491170454Z [err]    File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+2025-12-18T10:00:15.491179153Z [err]    File "<frozen importlib._bootstrap_external>", line 1023, in exec_module
+2025-12-18T10:00:15.491185372Z [err]    File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+2025-12-18T10:00:15.491192149Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/contrib/auth/models.py", line 3, in <module>
+2025-12-18T10:00:15.491198677Z [err]      from django.contrib.auth.base_user import AbstractBaseUser, BaseUserManager
+2025-12-18T10:00:15.491205669Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/contrib/auth/base_user.py", line 57, in <module>
+2025-12-18T10:00:15.491212652Z [err]      class AbstractBaseUser(models.Model):
+2025-12-18T10:00:15.491218623Z [err]      ...<109 lines>...
+2025-12-18T10:00:15.491225239Z [err]              )
+2025-12-18T10:00:15.491231656Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/models/base.py", line 143, in __new__
+2025-12-18T10:00:15.491238702Z [err]      new_class.add_to_class("_meta", Options(meta, app_label))
+2025-12-18T10:00:15.491249231Z [err]      ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:15.491256380Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/models/base.py", line 371, in add_to_class
+2025-12-18T10:00:15.492445109Z [err]      value.contribute_to_class(cls, name)
+2025-12-18T10:00:15.492451869Z [err]      ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+2025-12-18T10:00:15.492458901Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/models/options.py", line 243, in contribute_to_class
+2025-12-18T10:00:15.492465048Z [err]      self.db_table, connection.ops.max_name_length()
+2025-12-18T10:00:15.492471161Z [err]                     ^^^^^^^^^^^^^^
+2025-12-18T10:00:15.492477719Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/utils/connection.py", line 15, in __getattr__
+2025-12-18T10:00:15.492485617Z [err]      return getattr(self._connections[self._alias], item)
+2025-12-18T10:00:15.492497871Z [err]                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+2025-12-18T10:00:15.492504859Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/utils/connection.py", line 62, in __getitem__
+2025-12-18T10:00:15.492512183Z [err]      conn = self.create_connection(alias)
+2025-12-18T10:00:15.492520706Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/utils.py", line 193, in create_connection
+2025-12-18T10:00:15.492527329Z [err]      backend = load_backend(db["ENGINE"])
+2025-12-18T10:00:15.492534246Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/utils.py", line 113, in load_backend
+2025-12-18T10:00:15.492541115Z [err]      return import_module("%s.base" % backend_name)
+2025-12-18T10:00:15.492548048Z [err]    File "/mise/installs/python/3.13.11/lib/python3.13/importlib/__init__.py", line 88, in import_module
+2025-12-18T10:00:15.492554609Z [err]      return _bootstrap._gcd_import(name[level:], package, level)
+2025-12-18T10:00:15.492560464Z [err]             ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:15.492566947Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/backends/postgresql/base.py", line 29, in <module>
+2025-12-18T10:00:15.492575049Z [err]      raise ImproperlyConfigured("Error loading psycopg2 or psycopg module")
+2025-12-18T10:00:15.494929025Z [err]  django.core.exceptions.ImproperlyConfigured: Error loading psycopg2 or psycopg module
+2025-12-18T10:00:15.494935760Z [err]  [2025-12-18 10:00:15 +0000] [2] [INFO] Worker exiting (pid: 2)
+2025-12-18T10:00:15.589004232Z [err]  [2025-12-18 10:00:15 +0000] [1] [ERROR] Worker (pid:2) exited with code 3
+2025-12-18T10:00:15.589011758Z [err]  [2025-12-18 10:00:15 +0000] [1] [ERROR] Shutting down: Master
+2025-12-18T10:00:15.589018554Z [err]  [2025-12-18 10:00:15 +0000] [1] [ERROR] Reason: Worker failed to boot.
+2025-12-18T10:00:17.638071494Z [err]  [2025-12-18 10:00:17 +0000] [1] [INFO] Starting gunicorn 21.2.0
+2025-12-18T10:00:17.638078636Z [err]  [2025-12-18 10:00:17 +0000] [1] [INFO] Listening at: http://0.0.0.0:8080 (1)
+2025-12-18T10:00:17.638083428Z [err]  [2025-12-18 10:00:17 +0000] [1] [INFO] Using worker: sync
+2025-12-18T10:00:17.638089364Z [err]  [2025-12-18 10:00:17 +0000] [2] [INFO] Booting worker with pid: 2
+2025-12-18T10:00:18.063295170Z [err]  
+2025-12-18T10:00:18.063308411Z [err]  Traceback (most recent call last):
+2025-12-18T10:00:18.063316608Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/backends/postgresql/base.py", line 27, in <module>
+2025-12-18T10:00:18.063324208Z [err]      import psycopg2 as Database
+2025-12-18T10:00:18.063333434Z [err]    File "/app/.venv/lib/python3.13/site-packages/psycopg2/__init__.py", line 51, in <module>
+2025-12-18T10:00:18.063341283Z [err]      from psycopg2._psycopg import (                     # noqa
+2025-12-18T10:00:18.063347596Z [err]      ...<10 lines>...
+2025-12-18T10:00:18.063353453Z [err]      )
+2025-12-18T10:00:18.063361636Z [err]  ImportError: /app/.venv/lib/python3.13/site-packages/psycopg2/_psycopg.cpython-313-x86_64-linux-gnu.so: undefined symbol: _PyInterpreterState_Get
+2025-12-18T10:00:18.063368692Z [err]  
+2025-12-18T10:00:18.063375907Z [err]  During handling of the above exception, another exception occurred:
+2025-12-18T10:00:18.063382085Z [err]  
+2025-12-18T10:00:18.063386885Z [err]  [2025-12-18 10:00:18 +0000] [2] [ERROR] Exception in worker process
+2025-12-18T10:00:18.063390591Z [err]  Traceback (most recent call last):
+2025-12-18T10:00:18.063395282Z [err]  Traceback (most recent call last):
+2025-12-18T10:00:18.063398170Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+2025-12-18T10:00:18.063403770Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/backends/postgresql/base.py", line 25, in <module>
+2025-12-18T10:00:18.063406578Z [err]      worker.init_process()
+2025-12-18T10:00:18.063411338Z [err]      import psycopg as Database
+2025-12-18T10:00:18.063418356Z [err]  ModuleNotFoundError: No module named 'psycopg'
+2025-12-18T10:00:18.063424528Z [err]  
+2025-12-18T10:00:18.063430882Z [err]  During handling of the above exception, another exception occurred:
+2025-12-18T10:00:18.069982074Z [err]      return self.load_wsgiapp()
+2025-12-18T10:00:18.069984709Z [err]    File "/mise/installs/python/3.13.11/lib/python3.13/importlib/__init__.py", line 88, in import_module
+2025-12-18T10:00:18.069994741Z [err]             ~~~~~~~~~~~~~~~~~^^
+2025-12-18T10:00:18.070001427Z [err]      return _bootstrap._gcd_import(name[level:], package, level)
+2025-12-18T10:00:18.070008567Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+2025-12-18T10:00:18.070011125Z [err]             ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:18.070019459Z [err]      return util.import_app(self.app_uri)
+2025-12-18T10:00:18.070028803Z [err]             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+2025-12-18T10:00:18.070037453Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/util.py", line 371, in import_app
+2025-12-18T10:00:18.070039068Z [err]      ~~~~~~~~~~~~~~~~~~~^^
+2025-12-18T10:00:18.070045070Z [err]      mod = importlib.import_module(module)
+2025-12-18T10:00:18.070057917Z [err]                  ~~~~~~~~~~~~~^^
+2025-12-18T10:00:18.070065342Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/workers/base.py", line 134, in init_process
+2025-12-18T10:00:18.070065750Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/app/base.py", line 67, in wsgi
+2025-12-18T10:00:18.070076000Z [err]      self.callable = self.load()
+2025-12-18T10:00:18.070077107Z [err]      self.load_wsgi()
+2025-12-18T10:00:18.070084177Z [err]                      ~~~~~~~~~^^
+2025-12-18T10:00:18.070088330Z [err]      ~~~~~~~~~~~~~~^^
+2025-12-18T10:00:18.070091970Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+2025-12-18T10:00:18.070099033Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+2025-12-18T10:00:18.070106544Z [err]      self.wsgi = self.app.wsgi()
+2025-12-18T10:00:18.072369682Z [err]    File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+2025-12-18T10:00:18.072375999Z [err]    File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+2025-12-18T10:00:18.072381983Z [err]    File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+2025-12-18T10:00:18.072388597Z [err]    File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+2025-12-18T10:00:18.072396147Z [err]    File "<frozen importlib._bootstrap_external>", line 1023, in exec_module
+2025-12-18T10:00:18.072402047Z [err]    File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+2025-12-18T10:00:18.072407804Z [err]    File "/app/config/wsgi.py", line 10, in <module>
+2025-12-18T10:00:18.072414074Z [err]      application = get_wsgi_application()
+2025-12-18T10:00:18.072420156Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/core/wsgi.py", line 12, in get_wsgi_application
+2025-12-18T10:00:18.072426679Z [err]      django.setup(set_prefix=False)
+2025-12-18T10:00:18.072432282Z [err]      ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:18.072437611Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/__init__.py", line 24, in setup
+2025-12-18T10:00:18.072443336Z [err]      apps.populate(settings.INSTALLED_APPS)
+2025-12-18T10:00:18.072449213Z [err]      ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:18.072456592Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/apps/registry.py", line 116, in populate
+2025-12-18T10:00:18.072463205Z [err]      app_config.import_models()
+2025-12-18T10:00:18.072469205Z [err]      ~~~~~~~~~~~~~~~~~~~~~~~~^^
+2025-12-18T10:00:18.072474789Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/apps/config.py", line 269, in import_models
+2025-12-18T10:00:18.072481230Z [err]      self.models_module = import_module(models_module_name)
+2025-12-18T10:00:18.072487292Z [err]                           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:18.075052463Z [err]    File "/mise/installs/python/3.13.11/lib/python3.13/importlib/__init__.py", line 88, in import_module
+2025-12-18T10:00:18.075058765Z [err]      return _bootstrap._gcd_import(name[level:], package, level)
+2025-12-18T10:00:18.075065463Z [err]             ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:18.075072054Z [err]    File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+2025-12-18T10:00:18.075078890Z [err]    File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+2025-12-18T10:00:18.075086301Z [err]    File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+2025-12-18T10:00:18.075092738Z [err]    File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+2025-12-18T10:00:18.075098645Z [err]    File "<frozen importlib._bootstrap_external>", line 1023, in exec_module
+2025-12-18T10:00:18.075104402Z [err]    File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+2025-12-18T10:00:18.075110336Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/contrib/auth/models.py", line 3, in <module>
+2025-12-18T10:00:18.075117036Z [err]      from django.contrib.auth.base_user import AbstractBaseUser, BaseUserManager
+2025-12-18T10:00:18.075123192Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/contrib/auth/base_user.py", line 57, in <module>
+2025-12-18T10:00:18.075131148Z [err]      class AbstractBaseUser(models.Model):
+2025-12-18T10:00:18.075137488Z [err]      ...<109 lines>...
+2025-12-18T10:00:18.075143405Z [err]              )
+2025-12-18T10:00:18.075150501Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/models/base.py", line 143, in __new__
+2025-12-18T10:00:18.075156245Z [err]      new_class.add_to_class("_meta", Options(meta, app_label))
+2025-12-18T10:00:18.075162163Z [err]      ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:18.075170286Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/models/base.py", line 371, in add_to_class
+2025-12-18T10:00:18.077040212Z [err]      value.contribute_to_class(cls, name)
+2025-12-18T10:00:18.077043256Z [err]      return import_module("%s.base" % backend_name)
+2025-12-18T10:00:18.077049704Z [err]      ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+2025-12-18T10:00:18.077054551Z [err]    File "/mise/installs/python/3.13.11/lib/python3.13/importlib/__init__.py", line 88, in import_module
+2025-12-18T10:00:18.077057383Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/models/options.py", line 243, in contribute_to_class
+2025-12-18T10:00:18.077063072Z [err]      return _bootstrap._gcd_import(name[level:], package, level)
+2025-12-18T10:00:18.077070413Z [err]             ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:18.077071775Z [err]      self.db_table, connection.ops.max_name_length()
+2025-12-18T10:00:18.077078806Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/backends/postgresql/base.py", line 29, in <module>
+2025-12-18T10:00:18.077081637Z [err]                     ^^^^^^^^^^^^^^
+2025-12-18T10:00:18.077089641Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/utils/connection.py", line 15, in __getattr__
+2025-12-18T10:00:18.077091293Z [err]      raise ImproperlyConfigured("Error loading psycopg2 or psycopg module")
+2025-12-18T10:00:18.077096516Z [err]      return getattr(self._connections[self._alias], item)
+2025-12-18T10:00:18.077103368Z [err]                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+2025-12-18T10:00:18.077108854Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/utils/connection.py", line 62, in __getitem__
+2025-12-18T10:00:18.077119335Z [err]      conn = self.create_connection(alias)
+2025-12-18T10:00:18.077126223Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/utils.py", line 193, in create_connection
+2025-12-18T10:00:18.077135429Z [err]      backend = load_backend(db["ENGINE"])
+2025-12-18T10:00:18.077143009Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/utils.py", line 113, in load_backend
+2025-12-18T10:00:18.079222499Z [err]  [2025-12-18 10:00:18 +0000] [2] [INFO] Worker exiting (pid: 2)
+2025-12-18T10:00:18.079248198Z [err]  django.core.exceptions.ImproperlyConfigured: Error loading psycopg2 or psycopg module
+2025-12-18T10:00:18.586052812Z [err]  [2025-12-18 10:00:18 +0000] [1] [ERROR] Worker (pid:2) exited with code 3
+2025-12-18T10:00:18.586060117Z [err]  [2025-12-18 10:00:18 +0000] [1] [ERROR] Shutting down: Master
+2025-12-18T10:00:18.586066476Z [err]  [2025-12-18 10:00:18 +0000] [1] [ERROR] Reason: Worker failed to boot.
+2025-12-18T10:00:19.895893187Z [err]  [2025-12-18 10:00:19 +0000] [1] [INFO] Starting gunicorn 21.2.0
+2025-12-18T10:00:19.895904133Z [err]  [2025-12-18 10:00:19 +0000] [1] [INFO] Listening at: http://0.0.0.0:8080 (1)
+2025-12-18T10:00:19.895910771Z [err]  [2025-12-18 10:00:19 +0000] [1] [INFO] Using worker: sync
+2025-12-18T10:00:19.904634536Z [err]  [2025-12-18 10:00:19 +0000] [2] [INFO] Booting worker with pid: 2
+2025-12-18T10:00:20.597101452Z [err]  [2025-12-18 10:00:20 +0000] [2] [ERROR] Exception in worker process
+2025-12-18T10:00:20.597108398Z [err]  Traceback (most recent call last):
+2025-12-18T10:00:20.597116339Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/backends/postgresql/base.py", line 25, in <module>
+2025-12-18T10:00:20.597123125Z [err]      import psycopg as Database
+2025-12-18T10:00:20.597135506Z [err]  ModuleNotFoundError: No module named 'psycopg'
+2025-12-18T10:00:20.597141960Z [err]  
+2025-12-18T10:00:20.597152908Z [err]  During handling of the above exception, another exception occurred:
+2025-12-18T10:00:20.597157803Z [err]  
+2025-12-18T10:00:20.597163554Z [err]  Traceback (most recent call last):
+2025-12-18T10:00:20.597169792Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/backends/postgresql/base.py", line 27, in <module>
+2025-12-18T10:00:20.597179587Z [err]      import psycopg2 as Database
+2025-12-18T10:00:20.597186721Z [err]    File "/app/.venv/lib/python3.13/site-packages/psycopg2/__init__.py", line 51, in <module>
+2025-12-18T10:00:20.597194783Z [err]      from psycopg2._psycopg import (                     # noqa
+2025-12-18T10:00:20.597200378Z [err]      ...<10 lines>...
+2025-12-18T10:00:20.597207926Z [err]      )
+2025-12-18T10:00:20.597215671Z [err]  ImportError: /app/.venv/lib/python3.13/site-packages/psycopg2/_psycopg.cpython-313-x86_64-linux-gnu.so: undefined symbol: _PyInterpreterState_Get
+2025-12-18T10:00:20.597222198Z [err]  
+2025-12-18T10:00:20.597226638Z [err]  During handling of the above exception, another exception occurred:
+2025-12-18T10:00:20.597231490Z [err]  
+2025-12-18T10:00:20.597236025Z [err]  Traceback (most recent call last):
+2025-12-18T10:00:20.597242457Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+2025-12-18T10:00:20.597247084Z [err]      worker.init_process()
+2025-12-18T10:00:20.597896009Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+2025-12-18T10:00:20.597908050Z [err]      return self.load_wsgiapp()
+2025-12-18T10:00:20.597918255Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/workers/base.py", line 134, in init_process
+2025-12-18T10:00:20.597919293Z [err]             ~~~~~~~~~~~~~~~~~^^
+2025-12-18T10:00:20.597932008Z [err]      self.load_wsgi()
+2025-12-18T10:00:20.597932437Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+2025-12-18T10:00:20.597942724Z [err]      return util.import_app(self.app_uri)
+2025-12-18T10:00:20.597943673Z [err]      ~~~~~~~~~~~~~~^^
+2025-12-18T10:00:20.597951782Z [err]             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+2025-12-18T10:00:20.597954705Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+2025-12-18T10:00:20.597961919Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/util.py", line 371, in import_app
+2025-12-18T10:00:20.597964870Z [err]      self.wsgi = self.app.wsgi()
+2025-12-18T10:00:20.597974127Z [err]      mod = importlib.import_module(module)
+2025-12-18T10:00:20.597974628Z [err]                  ~~~~~~~~~~~~~^^
+2025-12-18T10:00:20.597981266Z [err]      ~~~~~~~~~~~~~~~~~~~^^
+2025-12-18T10:00:20.597987683Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/app/base.py", line 67, in wsgi
+2025-12-18T10:00:20.597990256Z [err]    File "/mise/installs/python/3.13.11/lib/python3.13/importlib/__init__.py", line 88, in import_module
+2025-12-18T10:00:20.597997342Z [err]      self.callable = self.load()
+2025-12-18T10:00:20.597999275Z [err]      return _bootstrap._gcd_import(name[level:], package, level)
+2025-12-18T10:00:20.598005643Z [err]                      ~~~~~~~~~^^
+2025-12-18T10:00:20.598008737Z [err]             ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:20.600094335Z [err]                           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:20.600096601Z [err]    File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+2025-12-18T10:00:20.600107770Z [err]    File "<frozen importlib._bootstrap_external>", line 1023, in exec_module
+2025-12-18T10:00:20.600113737Z [err]    File "/app/config/wsgi.py", line 10, in <module>
+2025-12-18T10:00:20.600124437Z [err]      application = get_wsgi_application()
+2025-12-18T10:00:20.600124709Z [err]      ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:20.600126089Z [err]    File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+2025-12-18T10:00:20.600133202Z [err]      django.setup(set_prefix=False)
+2025-12-18T10:00:20.600135306Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/core/wsgi.py", line 12, in get_wsgi_application
+2025-12-18T10:00:20.600136248Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/apps/registry.py", line 116, in populate
+2025-12-18T10:00:20.600138038Z [err]    File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+2025-12-18T10:00:20.600144026Z [err]      ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:20.600146743Z [err]      app_config.import_models()
+2025-12-18T10:00:20.600148871Z [err]    File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+2025-12-18T10:00:20.600158256Z [err]    File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+2025-12-18T10:00:20.600159429Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/__init__.py", line 24, in setup
+2025-12-18T10:00:20.600172477Z [err]      ~~~~~~~~~~~~~~~~~~~~~~~~^^
+2025-12-18T10:00:20.600172601Z [err]      apps.populate(settings.INSTALLED_APPS)
+2025-12-18T10:00:20.600189227Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/apps/config.py", line 269, in import_models
+2025-12-18T10:00:20.600199403Z [err]      self.models_module = import_module(models_module_name)
+2025-12-18T10:00:20.601026131Z [err]    File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+2025-12-18T10:00:20.601027021Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/models/base.py", line 371, in add_to_class
+2025-12-18T10:00:20.601036981Z [err]    File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+2025-12-18T10:00:20.601042518Z [err]    File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+2025-12-18T10:00:20.601052251Z [err]      return _bootstrap._gcd_import(name[level:], package, level)
+2025-12-18T10:00:20.601053034Z [err]    File "<frozen importlib._bootstrap_external>", line 1023, in exec_module
+2025-12-18T10:00:20.601057048Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/contrib/auth/models.py", line 3, in <module>
+2025-12-18T10:00:20.601064944Z [err]    File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+2025-12-18T10:00:20.601066164Z [err]             ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:20.601067037Z [err]      ...<109 lines>...
+2025-12-18T10:00:20.601068956Z [err]      from django.contrib.auth.base_user import AbstractBaseUser, BaseUserManager
+2025-12-18T10:00:20.601080926Z [err]    File "/mise/installs/python/3.13.11/lib/python3.13/importlib/__init__.py", line 88, in import_module
+2025-12-18T10:00:20.601081368Z [err]    File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+2025-12-18T10:00:20.601082491Z [err]              )
+2025-12-18T10:00:20.601082841Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/contrib/auth/base_user.py", line 57, in <module>
+2025-12-18T10:00:20.601086245Z [err]      new_class.add_to_class("_meta", Options(meta, app_label))
+2025-12-18T10:00:20.601094509Z [err]      class AbstractBaseUser(models.Model):
+2025-12-18T10:00:20.601096418Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/models/base.py", line 143, in __new__
+2025-12-18T10:00:20.601102789Z [err]      ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:20.601936484Z [err]      value.contribute_to_class(cls, name)
+2025-12-18T10:00:20.601940898Z [err]      self.db_table, connection.ops.max_name_length()
+2025-12-18T10:00:20.601954299Z [err]      ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+2025-12-18T10:00:20.601955072Z [err]                     ^^^^^^^^^^^^^^
+2025-12-18T10:00:20.601969770Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/models/options.py", line 243, in contribute_to_class
+2025-12-18T10:00:20.601972562Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/utils/connection.py", line 15, in __getattr__
+2025-12-18T10:00:20.601981111Z [err]      return getattr(self._connections[self._alias], item)
+2025-12-18T10:00:20.602170403Z [err]                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+2025-12-18T10:00:20.602181309Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/utils/connection.py", line 62, in __getitem__
+2025-12-18T10:00:20.602188168Z [err]      conn = self.create_connection(alias)
+2025-12-18T10:00:20.602195659Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/utils.py", line 193, in create_connection
+2025-12-18T10:00:20.602356721Z [err]      backend = load_backend(db["ENGINE"])
+2025-12-18T10:00:20.602367998Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/utils.py", line 113, in load_backend
+2025-12-18T10:00:20.602374827Z [err]      return import_module("%s.base" % backend_name)
+2025-12-18T10:00:20.602381252Z [err]    File "/mise/installs/python/3.13.11/lib/python3.13/importlib/__init__.py", line 88, in import_module
+2025-12-18T10:00:20.602387252Z [err]      return _bootstrap._gcd_import(name[level:], package, level)
+2025-12-18T10:00:20.602394604Z [err]             ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:20.602407253Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/backends/postgresql/base.py", line 29, in <module>
+2025-12-18T10:00:20.602412627Z [err]      raise ImproperlyConfigured("Error loading psycopg2 or psycopg module")
+2025-12-18T10:00:20.603710380Z [err]  django.core.exceptions.ImproperlyConfigured: Error loading psycopg2 or psycopg module
+2025-12-18T10:00:20.603715961Z [err]  [2025-12-18 10:00:20 +0000] [2] [INFO] Worker exiting (pid: 2)
+2025-12-18T10:00:20.603861890Z [err]  [2025-12-18 10:00:20 +0000] [1] [ERROR] Worker (pid:2) exited with code 3
+2025-12-18T10:00:20.605235527Z [err]  [2025-12-18 10:00:20 +0000] [1] [ERROR] Shutting down: Master
+2025-12-18T10:00:20.605241481Z [err]  [2025-12-18 10:00:20 +0000] [1] [ERROR] Reason: Worker failed to boot.
+2025-12-18T10:00:22.594288920Z [err]  [2025-12-18 10:00:22 +0000] [1] [INFO] Starting gunicorn 21.2.0
+2025-12-18T10:00:22.594294022Z [err]  [2025-12-18 10:00:22 +0000] [1] [INFO] Listening at: http://0.0.0.0:8080 (1)
+2025-12-18T10:00:22.594298837Z [err]  [2025-12-18 10:00:22 +0000] [1] [INFO] Using worker: sync
+2025-12-18T10:00:22.599569615Z [err]  [2025-12-18 10:00:22 +0000] [2] [INFO] Booting worker with pid: 2
+2025-12-18T10:00:23.072058919Z [err]  [2025-12-18 10:00:23 +0000] [2] [ERROR] Exception in worker process
+2025-12-18T10:00:23.072064933Z [err]  Traceback (most recent call last):
+2025-12-18T10:00:23.072071362Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/backends/postgresql/base.py", line 25, in <module>
+2025-12-18T10:00:23.072084152Z [err]      import psycopg as Database
+2025-12-18T10:00:23.072090223Z [err]  ModuleNotFoundError: No module named 'psycopg'
+2025-12-18T10:00:23.072096749Z [err]  
+2025-12-18T10:00:23.072102712Z [err]  Traceback (most recent call last):
+2025-12-18T10:00:23.072103716Z [err]  During handling of the above exception, another exception occurred:
+2025-12-18T10:00:23.072111137Z [err]  
+2025-12-18T10:00:23.072116677Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/backends/postgresql/base.py", line 27, in <module>
+2025-12-18T10:00:23.072124922Z [err]      import psycopg2 as Database
+2025-12-18T10:00:23.072133051Z [err]    File "/app/.venv/lib/python3.13/site-packages/psycopg2/__init__.py", line 51, in <module>
+2025-12-18T10:00:23.072140313Z [err]      from psycopg2._psycopg import (                     # noqa
+2025-12-18T10:00:23.072149297Z [err]      ...<10 lines>...
+2025-12-18T10:00:23.072155127Z [err]      )
+2025-12-18T10:00:23.072163497Z [err]  ImportError: /app/.venv/lib/python3.13/site-packages/psycopg2/_psycopg.cpython-313-x86_64-linux-gnu.so: undefined symbol: _PyInterpreterState_Get
+2025-12-18T10:00:23.072172104Z [err]  
+2025-12-18T10:00:23.072180442Z [err]  During handling of the above exception, another exception occurred:
+2025-12-18T10:00:23.072185473Z [err]  Traceback (most recent call last):
+2025-12-18T10:00:23.072189645Z [err]  
+2025-12-18T10:00:23.072200059Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+2025-12-18T10:00:23.072212433Z [err]      worker.init_process()
+2025-12-18T10:00:23.075028125Z [err]      ~~~~~~~~~~~~~~~~~~~^^
+2025-12-18T10:00:23.075034186Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/workers/base.py", line 134, in init_process
+2025-12-18T10:00:23.075040194Z [err]      self.load_wsgi()
+2025-12-18T10:00:23.075047427Z [err]      ~~~~~~~~~~~~~~^^
+2025-12-18T10:00:23.075053980Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+2025-12-18T10:00:23.075061092Z [err]      self.wsgi = self.app.wsgi()
+2025-12-18T10:00:23.075067839Z [err]                  ~~~~~~~~~~~~~^^
+2025-12-18T10:00:23.075073975Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/app/base.py", line 67, in wsgi
+2025-12-18T10:00:23.075080314Z [err]      self.callable = self.load()
+2025-12-18T10:00:23.075087562Z [err]                      ~~~~~~~~~^^
+2025-12-18T10:00:23.075093955Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+2025-12-18T10:00:23.075332037Z [err]      return self.load_wsgiapp()
+2025-12-18T10:00:23.075344995Z [err]             ~~~~~~~~~~~~~~~~~^^
+2025-12-18T10:00:23.075373368Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+2025-12-18T10:00:23.075382329Z [err]      return util.import_app(self.app_uri)
+2025-12-18T10:00:23.075395020Z [err]             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+2025-12-18T10:00:23.075402026Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/util.py", line 371, in import_app
+2025-12-18T10:00:23.075408521Z [err]      mod = importlib.import_module(module)
+2025-12-18T10:00:23.075418920Z [err]    File "/mise/installs/python/3.13.11/lib/python3.13/importlib/__init__.py", line 88, in import_module
+2025-12-18T10:00:23.075426118Z [err]      return _bootstrap._gcd_import(name[level:], package, level)
+2025-12-18T10:00:23.075433006Z [err]             ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:23.078361163Z [err]    File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+2025-12-18T10:00:23.078368150Z [err]    File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+2025-12-18T10:00:23.078369205Z [err]    File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+2025-12-18T10:00:23.078374934Z [err]    File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+2025-12-18T10:00:23.078380084Z [err]    File "/app/config/wsgi.py", line 10, in <module>
+2025-12-18T10:00:23.078383244Z [err]    File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+2025-12-18T10:00:23.078387708Z [err]      application = get_wsgi_application()
+2025-12-18T10:00:23.078392698Z [err]    File "<frozen importlib._bootstrap_external>", line 1023, in exec_module
+2025-12-18T10:00:23.078395120Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/core/wsgi.py", line 12, in get_wsgi_application
+2025-12-18T10:00:23.078400003Z [err]      django.setup(set_prefix=False)
+2025-12-18T10:00:23.078404489Z [err]      ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:23.078409467Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/__init__.py", line 24, in setup
+2025-12-18T10:00:23.078417121Z [err]      apps.populate(settings.INSTALLED_APPS)
+2025-12-18T10:00:23.078421723Z [err]      ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:23.078426596Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/apps/registry.py", line 116, in populate
+2025-12-18T10:00:23.078431047Z [err]      app_config.import_models()
+2025-12-18T10:00:23.078436958Z [err]      ~~~~~~~~~~~~~~~~~~~~~~~~^^
+2025-12-18T10:00:23.078443606Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/apps/config.py", line 269, in import_models
+2025-12-18T10:00:23.078449079Z [err]      self.models_module = import_module(models_module_name)
+2025-12-18T10:00:23.078453864Z [err]                           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:23.081883867Z [err]    File "/mise/installs/python/3.13.11/lib/python3.13/importlib/__init__.py", line 88, in import_module
+2025-12-18T10:00:23.081889413Z [err]      return _bootstrap._gcd_import(name[level:], package, level)
+2025-12-18T10:00:23.081896548Z [err]             ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:23.081901908Z [err]    File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+2025-12-18T10:00:23.081907729Z [err]    File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+2025-12-18T10:00:23.081913588Z [err]    File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+2025-12-18T10:00:23.081919055Z [err]    File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+2025-12-18T10:00:23.081950253Z [err]    File "<frozen importlib._bootstrap_external>", line 1023, in exec_module
+2025-12-18T10:00:23.081956400Z [err]    File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+2025-12-18T10:00:23.081961595Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/contrib/auth/models.py", line 3, in <module>
+2025-12-18T10:00:23.081968445Z [err]      from django.contrib.auth.base_user import AbstractBaseUser, BaseUserManager
+2025-12-18T10:00:23.081973612Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/contrib/auth/base_user.py", line 57, in <module>
+2025-12-18T10:00:23.081979391Z [err]      class AbstractBaseUser(models.Model):
+2025-12-18T10:00:23.081985607Z [err]      ...<109 lines>...
+2025-12-18T10:00:23.081990448Z [err]              )
+2025-12-18T10:00:23.081995730Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/models/base.py", line 143, in __new__
+2025-12-18T10:00:23.082002431Z [err]      new_class.add_to_class("_meta", Options(meta, app_label))
+2025-12-18T10:00:23.082008043Z [err]      ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:23.082013895Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/models/base.py", line 371, in add_to_class
+2025-12-18T10:00:23.083959317Z [err]      backend = load_backend(db["ENGINE"])
+2025-12-18T10:00:23.083972422Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/utils.py", line 113, in load_backend
+2025-12-18T10:00:23.083979871Z [err]      return import_module("%s.base" % backend_name)
+2025-12-18T10:00:23.083986561Z [err]    File "/mise/installs/python/3.13.11/lib/python3.13/importlib/__init__.py", line 88, in import_module
+2025-12-18T10:00:23.083992541Z [err]      return _bootstrap._gcd_import(name[level:], package, level)
+2025-12-18T10:00:23.083999662Z [err]             ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:23.084002995Z [err]      value.contribute_to_class(cls, name)
+2025-12-18T10:00:23.084007279Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/backends/postgresql/base.py", line 29, in <module>
+2025-12-18T10:00:23.084013746Z [err]      ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+2025-12-18T10:00:23.084015643Z [err]      raise ImproperlyConfigured("Error loading psycopg2 or psycopg module")
+2025-12-18T10:00:23.084023780Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/models/options.py", line 243, in contribute_to_class
+2025-12-18T10:00:23.084029857Z [err]      self.db_table, connection.ops.max_name_length()
+2025-12-18T10:00:23.084036399Z [err]                     ^^^^^^^^^^^^^^
+2025-12-18T10:00:23.084042673Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/utils/connection.py", line 15, in __getattr__
+2025-12-18T10:00:23.084049358Z [err]      return getattr(self._connections[self._alias], item)
+2025-12-18T10:00:23.084054934Z [err]                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+2025-12-18T10:00:23.084063332Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/utils/connection.py", line 62, in __getitem__
+2025-12-18T10:00:23.084068574Z [err]      conn = self.create_connection(alias)
+2025-12-18T10:00:23.084074509Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/utils.py", line 193, in create_connection
+2025-12-18T10:00:23.086174021Z [err]  django.core.exceptions.ImproperlyConfigured: Error loading psycopg2 or psycopg module
+2025-12-18T10:00:23.086180336Z [err]  [2025-12-18 10:00:23 +0000] [2] [INFO] Worker exiting (pid: 2)
+2025-12-18T10:00:23.551595719Z [err]  [2025-12-18 10:00:23 +0000] [1] [ERROR] Worker (pid:2) exited with code 3
+2025-12-18T10:00:23.551601701Z [err]  [2025-12-18 10:00:23 +0000] [1] [ERROR] Shutting down: Master
+2025-12-18T10:00:23.551607917Z [err]  [2025-12-18 10:00:23 +0000] [1] [ERROR] Reason: Worker failed to boot.
+2025-12-18T10:00:25.467900078Z [err]  [2025-12-18 10:00:25 +0000] [1] [INFO] Starting gunicorn 21.2.0
+2025-12-18T10:00:25.467906177Z [err]  [2025-12-18 10:00:25 +0000] [1] [INFO] Listening at: http://0.0.0.0:8080 (1)
+2025-12-18T10:00:25.467912805Z [err]  [2025-12-18 10:00:25 +0000] [1] [INFO] Using worker: sync
+2025-12-18T10:00:25.467919297Z [err]  [2025-12-18 10:00:25 +0000] [2] [INFO] Booting worker with pid: 2
+2025-12-18T10:00:25.606809493Z [err]  [2025-12-18 10:00:25 +0000] [2] [ERROR] Exception in worker process
+2025-12-18T10:00:25.606817275Z [err]  Traceback (most recent call last):
+2025-12-18T10:00:25.606825377Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/backends/postgresql/base.py", line 25, in <module>
+2025-12-18T10:00:25.606833457Z [err]      import psycopg as Database
+2025-12-18T10:00:25.606839710Z [err]  ModuleNotFoundError: No module named 'psycopg'
+2025-12-18T10:00:25.606848176Z [err]  
+2025-12-18T10:00:25.606856486Z [err]  During handling of the above exception, another exception occurred:
+2025-12-18T10:00:25.606864752Z [err]  
+2025-12-18T10:00:25.607074660Z [err]  Traceback (most recent call last):
+2025-12-18T10:00:25.607085102Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/backends/postgresql/base.py", line 27, in <module>
+2025-12-18T10:00:25.607092577Z [err]      import psycopg2 as Database
+2025-12-18T10:00:25.607102454Z [err]    File "/app/.venv/lib/python3.13/site-packages/psycopg2/__init__.py", line 51, in <module>
+2025-12-18T10:00:25.607108585Z [err]      from psycopg2._psycopg import (                     # noqa
+2025-12-18T10:00:25.607115651Z [err]      ...<10 lines>...
+2025-12-18T10:00:25.607122640Z [err]      )
+2025-12-18T10:00:25.607128361Z [err]  ImportError: /app/.venv/lib/python3.13/site-packages/psycopg2/_psycopg.cpython-313-x86_64-linux-gnu.so: undefined symbol: _PyInterpreterState_Get
+2025-12-18T10:00:25.607136498Z [err]  
+2025-12-18T10:00:25.607143563Z [err]  During handling of the above exception, another exception occurred:
+2025-12-18T10:00:25.607157242Z [err]  
+2025-12-18T10:00:25.607164217Z [err]  Traceback (most recent call last):
+2025-12-18T10:00:25.607172479Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+2025-12-18T10:00:25.607179102Z [err]      worker.init_process()
+2025-12-18T10:00:25.609564388Z [err]      return self.load_wsgiapp()
+2025-12-18T10:00:25.609568189Z [err]      ~~~~~~~~~~~~~~~~~~~^^
+2025-12-18T10:00:25.609573934Z [err]             ~~~~~~~~~~~~~~~~~^^
+2025-12-18T10:00:25.609575482Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/workers/base.py", line 134, in init_process
+2025-12-18T10:00:25.609581025Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+2025-12-18T10:00:25.609582663Z [err]      self.load_wsgi()
+2025-12-18T10:00:25.609589409Z [err]      ~~~~~~~~~~~~~~^^
+2025-12-18T10:00:25.609589413Z [err]      return util.import_app(self.app_uri)
+2025-12-18T10:00:25.609596247Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+2025-12-18T10:00:25.609598982Z [err]             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+2025-12-18T10:00:25.609602807Z [err]      self.wsgi = self.app.wsgi()
+2025-12-18T10:00:25.609606302Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/util.py", line 371, in import_app
+2025-12-18T10:00:25.609610985Z [err]                  ~~~~~~~~~~~~~^^
+2025-12-18T10:00:25.609612925Z [err]      mod = importlib.import_module(module)
+2025-12-18T10:00:25.609616882Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/app/base.py", line 67, in wsgi
+2025-12-18T10:00:25.609619483Z [err]    File "/mise/installs/python/3.13.11/lib/python3.13/importlib/__init__.py", line 88, in import_module
+2025-12-18T10:00:25.609622820Z [err]      self.callable = self.load()
+2025-12-18T10:00:25.609625913Z [err]      return _bootstrap._gcd_import(name[level:], package, level)
+2025-12-18T10:00:25.609628610Z [err]                      ~~~~~~~~~^^
+2025-12-18T10:00:25.609633101Z [err]             ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:25.609634183Z [err]    File "/app/.venv/lib/python3.13/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+2025-12-18T10:00:25.612020548Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/__init__.py", line 24, in setup
+2025-12-18T10:00:25.612027590Z [err]      apps.populate(settings.INSTALLED_APPS)
+2025-12-18T10:00:25.612032825Z [err]      ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:25.612037698Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/apps/registry.py", line 116, in populate
+2025-12-18T10:00:25.612045731Z [err]      app_config.import_models()
+2025-12-18T10:00:25.612048652Z [err]    File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+2025-12-18T10:00:25.612052436Z [err]      ~~~~~~~~~~~~~~~~~~~~~~~~^^
+2025-12-18T10:00:25.612057486Z [err]    File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+2025-12-18T10:00:25.612059070Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/apps/config.py", line 269, in import_models
+2025-12-18T10:00:25.612064668Z [err]      self.models_module = import_module(models_module_name)
+2025-12-18T10:00:25.612065759Z [err]    File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+2025-12-18T10:00:25.612071951Z [err]                           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:25.612074142Z [err]    File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+2025-12-18T10:00:25.612080177Z [err]    File "<frozen importlib._bootstrap_external>", line 1023, in exec_module
+2025-12-18T10:00:25.612088253Z [err]    File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+2025-12-18T10:00:25.612094349Z [err]    File "/app/config/wsgi.py", line 10, in <module>
+2025-12-18T10:00:25.612100087Z [err]      application = get_wsgi_application()
+2025-12-18T10:00:25.612106724Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/core/wsgi.py", line 12, in get_wsgi_application
+2025-12-18T10:00:25.612112455Z [err]      django.setup(set_prefix=False)
+2025-12-18T10:00:25.612117589Z [err]      ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:25.614425611Z [err]    File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+2025-12-18T10:00:25.614433195Z [err]    File "/mise/installs/python/3.13.11/lib/python3.13/importlib/__init__.py", line 88, in import_module
+2025-12-18T10:00:25.614436168Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/contrib/auth/models.py", line 3, in <module>
+2025-12-18T10:00:25.614441988Z [err]      return _bootstrap._gcd_import(name[level:], package, level)
+2025-12-18T10:00:25.614444614Z [err]      from django.contrib.auth.base_user import AbstractBaseUser, BaseUserManager
+2025-12-18T10:00:25.614450133Z [err]             ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:25.614455042Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/contrib/auth/base_user.py", line 57, in <module>
+2025-12-18T10:00:25.614458179Z [err]    File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+2025-12-18T10:00:25.614462336Z [err]      class AbstractBaseUser(models.Model):
+2025-12-18T10:00:25.614469096Z [err]      ...<109 lines>...
+2025-12-18T10:00:25.614475272Z [err]              )
+2025-12-18T10:00:25.614482172Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/models/base.py", line 143, in __new__
+2025-12-18T10:00:25.614485358Z [err]    File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+2025-12-18T10:00:25.614489769Z [err]      new_class.add_to_class("_meta", Options(meta, app_label))
+2025-12-18T10:00:25.614495010Z [err]    File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+2025-12-18T10:00:25.614495850Z [err]      ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:25.614501733Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/models/base.py", line 371, in add_to_class
+2025-12-18T10:00:25.614504453Z [err]    File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+2025-12-18T10:00:25.614510670Z [err]    File "<frozen importlib._bootstrap_external>", line 1023, in exec_module
+2025-12-18T10:00:25.616545515Z [err]      value.contribute_to_class(cls, name)
+2025-12-18T10:00:25.616553307Z [err]      ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+2025-12-18T10:00:25.616559961Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/models/options.py", line 243, in contribute_to_class
+2025-12-18T10:00:25.616566722Z [err]      self.db_table, connection.ops.max_name_length()
+2025-12-18T10:00:25.616568973Z [err]      return import_module("%s.base" % backend_name)
+2025-12-18T10:00:25.616575054Z [err]                     ^^^^^^^^^^^^^^
+2025-12-18T10:00:25.616581605Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/utils/connection.py", line 15, in __getattr__
+2025-12-18T10:00:25.616590146Z [err]    File "/mise/installs/python/3.13.11/lib/python3.13/importlib/__init__.py", line 88, in import_module
+2025-12-18T10:00:25.616591223Z [err]      return getattr(self._connections[self._alias], item)
+2025-12-18T10:00:25.616598904Z [err]      return _bootstrap._gcd_import(name[level:], package, level)
+2025-12-18T10:00:25.616601589Z [err]                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+2025-12-18T10:00:25.616604784Z [err]             ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-18T10:00:25.616610445Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/utils/connection.py", line 62, in __getitem__
+2025-12-18T10:00:25.616610805Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/backends/postgresql/base.py", line 29, in <module>
+2025-12-18T10:00:25.616618467Z [err]      conn = self.create_connection(alias)
+2025-12-18T10:00:25.616618864Z [err]      raise ImproperlyConfigured("Error loading psycopg2 or psycopg module")
+2025-12-18T10:00:25.616624650Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/utils.py", line 193, in create_connection
+2025-12-18T10:00:25.616629801Z [err]      backend = load_backend(db["ENGINE"])
+2025-12-18T10:00:25.616636541Z [err]    File "/app/.venv/lib/python3.13/site-packages/django/db/utils.py", line 113, in load_backend
+2025-12-18T10:00:25.618753830Z [err]  django.core.exceptions.ImproperlyConfigured: Error loading psycopg2 or psycopg module
+2025-12-18T10:00:25.618759792Z [err]  [2025-12-18 10:00:25 +0000] [2] [INFO] Worker exiting (pid: 2)
+2025-12-18T10:00:25.734297221Z [err]  [2025-12-18 10:00:25 +0000] [1] [ERROR] Worker (pid:2) exited with code 3
+2025-12-18T10:00:25.734305501Z [err]  [2025-12-18 10:00:25 +0000] [1] [ERROR] Shutting down: Master
+2025-12-18T10:00:25.734310603Z [err]  [2025-12-18 10:00:25 +0000] [1] [ERROR] Reason: Worker failed to boot.
