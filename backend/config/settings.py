@@ -71,8 +71,8 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # Use PostgreSQL in production (Railway), SQLite in development
 DATABASE_URL = os.getenv('DATABASE_URL')
 
-# Check if DATABASE_URL is valid (not a placeholder)
-if DATABASE_URL and DATABASE_URL.startswith('postgresql://'):
+# Check if DATABASE_URL is valid (Railway uses postgres:// or postgresql://)
+if DATABASE_URL and (DATABASE_URL.startswith('postgresql://') or DATABASE_URL.startswith('postgres://')):
     try:
         # Production: Use PostgreSQL from Railway
         DATABASES = {
