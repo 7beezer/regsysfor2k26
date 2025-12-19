@@ -20,6 +20,17 @@
   z-index: 1000;
 }
 
+.developer-tag {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  color: #888888;
+  font-size: 14px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: bold;
+  z-index: 1000;
+}
+
 .home-content {
   max-width: 640px;
   width: 100%;

@@ -36,6 +36,9 @@ const Home = () => {
       <div className="branding">
         <span className="poppins-bold-oblique">code2k26</span>
       </div>
+      <div className="developer-tag">
+        <span>by Aryan Chauhan</span>
+      </div>
     </div>
   );
 };
