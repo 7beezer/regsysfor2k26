@@ -75,7 +75,7 @@ def generate_registration_pdf(registration):
         logger.error(f"Failed to create PDF directory: {str(e)}")
         raise
     
-    pdf_path = pdf_dir / f"CODE2K26_Registration_{registration.registration_id}.pdf"
+    pdf_path = pdf_dir / f"CODE2K26_Registration_{registration.school_code}.pdf"
     file_handle = None
 
     try:
@@ -103,7 +103,7 @@ def generate_registration_pdf(registration):
 
             # Registration ID
             pdf.set_font("Arial", 'B', 14)
-            pdf.cell(200, 10, txt=f"Registration ID: {registration.registration_id}", ln=True, align='C')
+            pdf.cell(200, 10, txt=f"Registration ID: {registration.school_code}", ln=True, align='C')
             pdf.ln(10)
 
             # School Info with Grid Layout
@@ -234,7 +234,7 @@ def generate_registration_pdf(registration):
             try:
                 file_handle = open(pdf_path, 'rb')
                 response = FileResponse(file_handle, content_type='application/pdf')
-                filename = f"CODE2K26_Registration_{registration.registration_id}.pdf"
+                filename = f"CODE2K26_Registration_{registration.school_code}.pdf"
                 response['Content-Disposition'] = f'attachment; filename="{filename}"'
                 return response
             except Exception as e:
@@ -244,10 +244,10 @@ def generate_registration_pdf(registration):
         return timeout_operation(_generate_pdf)
 
     except PDFTimeoutError:
-        logger.error(f"PDF generation timed out for registration {registration.registration_id}")
+        logger.error(f"PDF generation timed out for registration {registration.school_code}")
         raise
     except Exception as e:
-        logger.error(f"Failed to generate PDF for registration {registration.registration_id}: {str(e)}", exc_info=True)
+        logger.error(f"Failed to generate PDF for registration {registration.school_code}: {str(e)}", exc_info=True)
         raise
     finally:
         # Ensure file handle is closed if there was an error
@@ -268,7 +268,7 @@ def ensure_registration_pdf(registration):
         # Call the main generator which writes file; ignore the returned response
         generate_registration_pdf(registration)
     except Exception as e:
-        logger.error(f"Pre-generate PDF failed for {registration.registration_id}: {str(e)}", exc_info=True)
+        logger.error(f"Pre-generate PDF failed for {registration.school_code}: {str(e)}", exc_info=True)
 
 
 def generate_event_participants_pdf(event):

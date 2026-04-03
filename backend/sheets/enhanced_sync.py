@@ -178,7 +178,7 @@ def format_participants(registration):
         
         return events_str, participants_str
     except Exception as e:
-        logger.error(f"Failed to format participants for registration {registration.registration_id}: {str(e)}")
+        logger.error(f"Failed to format participants for registration {registration.school_code}: {str(e)}")
         return '', ''
 
 
@@ -245,7 +245,7 @@ def remove_registration_from_event_sheets(registration):
             logger.warning("Google Sheets not configured, skipping event sheet cleanup")
             return
         
-        logger.info(f"Removing registration {registration.registration_id} from event worksheets before re-sync")
+        logger.info(f"Removing registration {registration.school_code} from event worksheets before re-sync")
         
         # Get all worksheets and find event worksheets
         worksheets = spreadsheet.worksheets()
@@ -265,7 +265,7 @@ def remove_registration_from_event_sheets(registration):
                 rows_to_delete = []
                 
                 for row_num, row in enumerate(all_values, 1):
-                    if len(row) > 0 and row[0] == registration.registration_id:
+                    if len(row) > 0 and row[0] == registration.school_code:
                         rows_to_delete.append(row_num)
                 
                 # Delete rows in reverse order to maintain correct indices
@@ -289,20 +289,20 @@ def remove_registration_from_event_sheets(registration):
                         logger.error(f"Failed to delete row {row_num} from {worksheet_title}: {str(e)}")
                 
                 if removed_from_worksheet > 0:
-                    logger.info(f"Removed {removed_from_worksheet} rows for registration {registration.registration_id} from {worksheet_title}")
+                    logger.info(f"Removed {removed_from_worksheet} rows for registration {registration.school_code} from {worksheet_title}")
                 elif len(rows_to_delete) > 0:
-                    logger.warning(f"Found {len(rows_to_delete)} rows for registration {registration.registration_id} in {worksheet_title} but failed to delete them")
+                    logger.warning(f"Found {len(rows_to_delete)} rows for registration {registration.school_code} in {worksheet_title} but failed to delete them")
                     
             except Exception as e:
-                logger.error(f"Failed to process worksheet {worksheet_title} for registration {registration.registration_id}: {str(e)}")
+                logger.error(f"Failed to process worksheet {worksheet_title} for registration {registration.school_code}: {str(e)}")
         
         if total_removed > 0:
-            logger.info(f"Successfully removed total of {total_removed} participant rows for registration {registration.registration_id} from event sheets")
+            logger.info(f"Successfully removed total of {total_removed} participant rows for registration {registration.school_code} from event sheets")
         else:
-            logger.info(f"No participant rows found for registration {registration.registration_id} in event sheets")
+            logger.info(f"No participant rows found for registration {registration.school_code} in event sheets")
         
     except Exception as e:
-        logger.error(f"Failed to remove registration {registration.registration_id} from event sheets: {str(e)}", exc_info=True)
+        logger.error(f"Failed to remove registration {registration.school_code} from event sheets: {str(e)}", exc_info=True)
 
 
 def sync_registration_to_main_sheet(registration):
@@ -327,7 +327,7 @@ def sync_registration_to_main_sheet(registration):
         events_str, participants_str = format_participants(registration)
         
         row_data = [
-            registration.registration_id,
+            registration.school_code,
             registration.school_code,
             registration.school_name,
             registration.school_email,
@@ -340,7 +340,7 @@ def sync_registration_to_main_sheet(registration):
         ]
         
         # Check if registration already exists
-        row_num = find_registration_row(worksheet, registration.registration_id)
+        row_num = find_registration_row(worksheet, registration.school_code)
         
         def _sync_main_operation():
             if row_num:
@@ -355,16 +355,16 @@ def sync_registration_to_main_sheet(registration):
             def _retry_sync_main():
                 return timeout_operation(_sync_main_operation)
             retry_with_backoff(_retry_sync_main)
-            logger.info(f"Successfully synced registration {registration.registration_id} to main sheet")
+            logger.info(f"Successfully synced registration {registration.school_code} to main sheet")
         except SheetRateLimitError as e:
-            logger.error(f"Rate limit exceeded for registration {registration.registration_id} to main sheet: {str(e)}")
+            logger.error(f"Rate limit exceeded for registration {registration.school_code} to main sheet: {str(e)}")
         except SheetTimeoutError:
-            logger.error(f"Timeout while syncing registration {registration.registration_id} to main sheet")
+            logger.error(f"Timeout while syncing registration {registration.school_code} to main sheet")
         except Exception as e:
-            logger.error(f"Failed to sync registration {registration.registration_id} to main sheet: {str(e)}")
+            logger.error(f"Failed to sync registration {registration.school_code} to main sheet: {str(e)}")
         
     except Exception as e:
-        logger.error(f"Failed to sync registration {registration.registration_id} to main sheet: {str(e)}", exc_info=True)
+        logger.error(f"Failed to sync registration {registration.school_code} to main sheet: {str(e)}", exc_info=True)
 
 
 def sync_registration_to_event_sheets(registration):
@@ -402,7 +402,7 @@ def sync_registration_to_event_sheets(registration):
                 
                 for participant in participants:
                     participant_row_data = [
-                        registration.registration_id,
+                        registration.school_code,
                         registration.school_code,
                         registration.school_name,
                         registration.school_email,
@@ -437,7 +437,7 @@ def sync_registration_to_event_sheets(registration):
                 logger.error(f"Failed to sync event {event_name}: {str(e)}")
         
     except Exception as e:
-        logger.error(f"Failed to sync registration {registration.registration_id} to event sheets: {str(e)}", exc_info=True)
+        logger.error(f"Failed to sync registration {registration.school_code} to event sheets: {str(e)}", exc_info=True)
 
 
 def sync_registration_to_sheets(registration):
@@ -452,10 +452,10 @@ def sync_registration_to_sheets(registration):
         # Sync to event-specific sheets
         sync_registration_to_event_sheets(registration)
         
-        logger.info(f"Successfully completed enhanced sync for registration {registration.registration_id}")
+        logger.info(f"Successfully completed enhanced sync for registration {registration.school_code}")
         
     except Exception as e:
-        logger.error(f"Failed to sync registration {registration.registration_id} with enhanced sync: {str(e)}", exc_info=True)
+        logger.error(f"Failed to sync registration {registration.school_code} with enhanced sync: {str(e)}", exc_info=True)
 
 
 def delete_registration_from_sheets(registration):
@@ -469,7 +469,7 @@ def delete_registration_from_sheets(registration):
         # Delete from main sheet
         try:
             main_worksheet = spreadsheet.worksheet('Registrations')
-            row_num = find_registration_row(main_worksheet, registration.registration_id)
+            row_num = find_registration_row(main_worksheet, registration.school_code)
             
             if row_num:
                 def _delete_main_operation():
@@ -478,11 +478,11 @@ def delete_registration_from_sheets(registration):
                 def _retry_delete_main():
                     return timeout_operation(_delete_main_operation)
                 retry_with_backoff(_retry_delete_main, backoff_factor=1.5)  # Slightly shorter backoff for deletes
-                logger.info(f"Successfully deleted registration {registration.registration_id} from main sheet")
+                logger.info(f"Successfully deleted registration {registration.school_code} from main sheet")
             else:
-                logger.info(f"Registration {registration.registration_id} not found in main sheet")
+                logger.info(f"Registration {registration.school_code} not found in main sheet")
         except Exception as e:
-            logger.error(f"Failed to delete registration {registration.registration_id} from main sheet: {str(e)}")
+            logger.error(f"Failed to delete registration {registration.school_code} from main sheet: {str(e)}")
         
         # Delete from event sheets
         try:
@@ -504,7 +504,7 @@ def delete_registration_from_sheets(registration):
                     rows_to_delete = []
                     
                     for row_num, row in enumerate(all_values, 1):
-                        if len(row) > 0 and row[0] == registration.registration_id:
+                        if len(row) > 0 and row[0] == registration.school_code:
                             rows_to_delete.append(row_num)
                     
                     # Delete rows in reverse order to maintain correct indices
@@ -528,23 +528,23 @@ def delete_registration_from_sheets(registration):
                             logger.error(f"Failed to delete row {row_num} from {worksheet_title}: {str(e)}")
                     
                     if deleted_from_worksheet > 0:
-                        logger.info(f"Successfully deleted {deleted_from_worksheet} rows for registration {registration.registration_id} from {worksheet_title}")
+                        logger.info(f"Successfully deleted {deleted_from_worksheet} rows for registration {registration.school_code} from {worksheet_title}")
                     elif len(rows_to_delete) > 0:
-                        logger.warning(f"Found {len(rows_to_delete)} rows for registration {registration.registration_id} in {worksheet_title} but failed to delete them")
+                        logger.warning(f"Found {len(rows_to_delete)} rows for registration {registration.school_code} in {worksheet_title} but failed to delete them")
                         
                 except Exception as e:
-                    logger.error(f"Failed to process worksheet {worksheet_title} for registration {registration.registration_id}: {str(e)}")
+                    logger.error(f"Failed to process worksheet {worksheet_title} for registration {registration.school_code}: {str(e)}")
             
             if total_deleted > 0:
-                logger.info(f"Successfully deleted total of {total_deleted} participant rows for registration {registration.registration_id} from event sheets")
+                logger.info(f"Successfully deleted total of {total_deleted} participant rows for registration {registration.school_code} from event sheets")
             else:
-                logger.info(f"No participant rows found for registration {registration.registration_id} in event sheets")
+                logger.info(f"No participant rows found for registration {registration.school_code} in event sheets")
         
         except Exception as e:
-            logger.error(f"Failed to delete registration {registration.registration_id} from event sheets: {str(e)}")
+            logger.error(f"Failed to delete registration {registration.school_code} from event sheets: {str(e)}")
         
     except Exception as e:
-        logger.error(f"Failed to delete registration {registration.registration_id} from enhanced sheets: {str(e)}", exc_info=True)
+        logger.error(f"Failed to delete registration {registration.school_code} from enhanced sheets: {str(e)}", exc_info=True)
 
 
 def sync_all_registrations_to_event_sheets():
@@ -563,7 +563,7 @@ def sync_all_registrations_to_event_sheets():
                 if i % 10 == 0:  # Log progress every 10 registrations
                     logger.info(f"Progress: {i}/{total_registrations} registrations synced to event sheets")
             except Exception as e:
-                logger.error(f"Failed to sync registration {registration.registration_id} during bulk sync: {str(e)}")
+                logger.error(f"Failed to sync registration {registration.school_code} during bulk sync: {str(e)}")
         
         logger.info(f"Completed bulk sync of {total_registrations} registrations to event sheets")
         

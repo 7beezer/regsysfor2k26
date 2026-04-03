@@ -28,7 +28,7 @@ def send_registration_email(registration):
         events = prepare_event_data(registration)
         
         context = {
-            'registration_id': registration.registration_id,
+            'registration_id': registration.school_code,
             'school_code': registration.school_code,
             'school_name': registration.school_name,
             'teacher_in_charge_email': registration.school_email,
@@ -69,7 +69,7 @@ def send_registration_email(registration):
                     <p>Thank you for registering for CODE 2K26!</p>
                     
                     <div class="info">
-                        <p><strong>Registration ID:</strong> {registration.registration_id}</p>
+                        <p><strong>Registration ID:</strong> {registration.school_code}</p>
                         <p><strong>School Code:</strong> {registration.school_code}</p>
                         <p><strong>School Name:</strong> {registration.school_name}</p>
                         <p><strong>Teacher:</strong> {registration.teacher_name}</p>
@@ -95,7 +95,7 @@ def send_registration_email(registration):
             return
             
         if not registration.school_email:
-            logger.error(f"No school email for registration {registration.registration_id}")
+            logger.error(f"No school email for registration {registration.school_code}")
             return
             
         send_mail(
@@ -107,10 +107,10 @@ def send_registration_email(registration):
             fail_silently=True,  # Don't crash if email fails
         )
         
-        logger.info(f"Registration email sent successfully for {registration.registration_id}")
+        logger.info(f"Registration email sent successfully for {registration.school_code}")
         
     except Exception as e:
-        logger.error(f"Failed to send registration email for {registration.registration_id}: {str(e)}", exc_info=True)
+        logger.error(f"Failed to send registration email for {registration.school_code}: {str(e)}", exc_info=True)
 
 
 def send_registration_update_email(registration):
@@ -119,7 +119,7 @@ def send_registration_update_email(registration):
         events = prepare_event_data(registration)
         
         context = {
-            'registration_id': registration.registration_id,
+            'registration_id': registration.school_code,
             'school_code': registration.school_code,
             'school_name': registration.school_name,
             'teacher_in_charge_email': registration.school_email,
@@ -160,7 +160,7 @@ def send_registration_update_email(registration):
                     <p>Your registration has been updated for CODE 2K26!</p>
                     
                     <div class="info">
-                        <p><strong>Registration ID:</strong> {registration.registration_id}</p>
+                        <p><strong>Registration ID:</strong> {registration.school_code}</p>
                         <p><strong>School Code:</strong> {registration.school_code}</p>
                         <p><strong>School Name:</strong> {registration.school_name}</p>
                         <p><strong>Teacher:</strong> {registration.teacher_name}</p>
@@ -185,7 +185,7 @@ def send_registration_update_email(registration):
             return
             
         if not registration.school_email:
-            logger.error(f"No school email for registration {registration.registration_id}")
+            logger.error(f"No school email for registration {registration.school_code}")
             return
             
         send_mail(
@@ -197,7 +197,7 @@ def send_registration_update_email(registration):
             fail_silently=True,  # Don't crash if email fails
         )
         
-        logger.info(f"Registration update email sent successfully for {registration.registration_id}")
+        logger.info(f"Registration update email sent successfully for {registration.school_code}")
         
     except Exception as e:
-        logger.error(f"Failed to send registration update email for {registration.registration_id}: {str(e)}", exc_info=True)
+        logger.error(f"Failed to send registration update email for {registration.school_code}: {str(e)}", exc_info=True)

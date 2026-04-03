@@ -2,8 +2,8 @@
 Models for CODE2K26 Registration System.
 """
 from django.db import models
+from django.contrib.auth.models import User
 from django.core.validators import EmailValidator, RegexValidator, MinValueValidator, MaxValueValidator
-from utils.id_generator import generate_registration_id
 from utils.code_generator import generate_school_code
 
 
@@ -29,8 +29,8 @@ class Event(models.Model):
 
 
 class Registration(models.Model):
-    """Main registration record."""
-    registration_id = models.CharField(max_length=36, unique=True, db_index=True)
+    """Main registration record linked to a Django User."""
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='registration')
     school_code = models.CharField(max_length=10, unique=True, db_index=True)
     school_name = models.CharField(max_length=200)
     school_email = models.EmailField(max_length=200, db_index=True, validators=[EmailValidator()], verbose_name='Teacher In-Charge Email')
@@ -39,7 +39,7 @@ class Registration(models.Model):
         max_length=15,
         validators=[RegexValidator(
             regex=r'^\+?1?\d{9,15}$',
-            message="Phone number must be entered in the format: '+999999999'. Up to 15 digits allowed."
+            message="Phone number must be in format: '+999999999'. Up to 15 digits."
         )]
     )
     created_at = models.DateTimeField(auto_now_add=True)
@@ -48,21 +48,18 @@ class Registration(models.Model):
     class Meta:
         ordering = ['-created_at']
         indexes = [
-            models.Index(fields=['registration_id']),
             models.Index(fields=['school_code']),
             models.Index(fields=['school_email']),
             models.Index(fields=['-created_at']),
         ]
 
     def save(self, *args, **kwargs):
-        if not self.registration_id:
-            self.registration_id = generate_registration_id()
         if not self.school_code:
             self.school_code = generate_school_code(Registration)
         super().save(*args, **kwargs)
 
     def __str__(self):
-        return f"{self.school_name} ({self.school_code}) - {self.registration_id}"
+        return f"{self.school_name} ({self.school_code}) - {self.user.username}"
 
 
 class Participant(models.Model):
@@ -89,5 +86,3 @@ class Participant(models.Model):
 
     def __str__(self):
         return f"{self.name} (Grade {self.grade}) - {self.event.name}"
-
-

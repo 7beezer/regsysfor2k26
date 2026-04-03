@@ -41,10 +41,8 @@ class ParticipantInline(admin.TabularInline):
 
 @admin.register(Registration)
 class RegistrationAdmin(admin.ModelAdmin):
-    list_display = ['school_name', 'school_code', 'registration_id', 'teacher_name', 'teacher_mobile', 'created_at']
+    list_display = ['user', 'school_code', 'school_name', 'school_email', 'teacher_name', 'teacher_mobile', 'created_at']
     list_filter = ['created_at']
-    search_fields = ['school_name', 'school_code', 'registration_id', 'school_email', 'teacher_name']
-    readonly_fields = ['registration_id', 'school_code', 'created_at', 'updated_at']
+    search_fields = ['school_name', 'school_code', 'school_email', 'teacher_name']
+    readonly_fields = ['school_code', 'created_at', 'updated_at']
     inlines = [ParticipantInline]
-
-
