@@ -82,7 +82,11 @@ export default function Login() {
           </button>
         </form>
 
-        <div className="auth-footer">
+        <div className="auth-footer" style={{ marginTop: '0.75rem' }}>
+          <Link to="/forgot-password">Forgot password?</Link>
+        </div>
+
+        <div className="auth-footer" style={{ marginTop: '0.5rem' }}>
           <span className="text-muted">Don't have an account? </span>
           <Link to="/signup">Register</Link>
         </div>

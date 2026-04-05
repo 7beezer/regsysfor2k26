@@ -1,273 +1,199 @@
-# CODE2K26 Deployment Guide
+# code2k26 — Production Deployment Guide
 
-Complete step-by-step guide to deploy your registration system to Railway (backend) and Vercel (frontend).
+> Vercel (frontend) + Render.com (backend) — **$0 cost**
+
+## Architecture
+
+```
+┌─────────────────────┐     ┌─────────────────────┐
+│  Vercel (free)       │────▶│  Render.com (free)   │
+│  React static + CDN │     │  Django + SQLite     │
+│  yourdomain.com     │     │  api.yourdomain.com  │
+└─────────────────────┘     └─────────────────────┘
+                                   │
+                ┌──────────────────┼──────────────────┐
+                │                  │                  │
+        ┌───────▼───────┐  ┌───────▼───────┐  ┌───────▼────────┐
+        │ Gmail SMTP    │  │ Google        │  │ UptimeRobot    │
+        │ (App Passwords│  │ Sheets API    │  │ (Prevents      │
+        │  for reset)   │  │ (Service Acc) │  │  spindowns)    │
+        └───────────────┘  └───────────────┘  └────────────────┘
+```
 
 ---
 
-## Prerequisites
+## Part 1: Backend Deployment (Render.com)
 
-- GitHub account with your code pushed
-- Railway account (free tier): [railway.app](https://railway.app)
-- Vercel account (free tier): [vercel.com](https://vercel.com)
+### Step 1: Create a Render account
+1. Go to [render.com](https://render.com) → Sign up (free)
+2. Connect your GitHub account.
 
----
-
-## Part 1: Deploy Backend to Railway
-
-### Step 1: Create Railway Project
-
-1. Go to [railway.app](https://railway.app) and sign in with GitHub
-2. Click **"New Project"**
-3. Select **"Deploy from GitHub repo"**
-4. Choose your `regsysfor2k26` repository
-5. Railway will detect it as a Python project
-
-### Step 2: Configure Backend Root Directory
-
-⚠️ **CRITICAL: Railway must deploy ONLY the backend**
-
-1. In Railway, go to **"Settings"** tab
-2. Find **"Root Directory"** under Service section
-3. Set it to: `backend`
-4. Click **"Save Changes"**
-
-### Step 3: Add PostgreSQL Database
-
-1. In your Railway project, click **"New"**
-2. Select **"Database"** → **"Add PostgreSQL"**
-3. Railway automatically creates the database
-4. `DATABASE_URL` environment variable is auto-set
-
-### Step 4: Set Environment Variables
-
-1. Click on your backend service
-2. Go to **"Variables"** tab
-3. Add these variables:
-
+### Step 2: Generate a SECRET_KEY
+Run this command locally in your terminal to get a random string:
 ```bash
-SECRET_KEY=<generate-random-50-char-string>
-DEBUG=False
-ALLOWED_HOSTS=*.railway.app
-CORS_ALLOWED_ORIGINS=http://localhost:3000
-ADMIN_PASSWORD=<your-secure-password>
+python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
 ```
 
-**To generate SECRET_KEY:**
-```python
-# Run in Python terminal
-import secrets
-print(secrets.token_urlsafe(50))
+### Step 3: Create a Web Service
+1. Click **New → Web Service**
+2. Connect your `regsysfor2k26` GitHub repo.
+3. Settings:
+   | Setting | Value |
+   |---------|-------|
+   | **Name** | `code2k26-api` |
+   | **Root Directory** | `backend` |
+   | **Runtime** | Python 3 |
+   | **Build Command** | `pip install -r requirements.txt && python manage.py migrate && python manage.py populate_events && python manage.py collectstatic --noinput` |
+   | **Start Command** | `gunicorn config.wsgi:application --bind 0.0.0.0:$PORT` |
+   | **Instance Type** | Free |
+
+4. Scroll down to **Environment Variables** and add these:
+
+   | Key | Value |
+   |-----|-------|
+   | `SECRET_KEY` | *(paste the key you generated in step 2)* |
+   | `DEBUG` | `False` |
+   | `ALLOWED_HOSTS` | `code2k26-api.onrender.com,api.yourdomain.com` |
+   | `CORS_ALLOWED_ORIGINS` | `https://yourdomain.com,https://www.yourdomain.com` |
+   | `FRONTEND_URL` | `https://yourdomain.com` |
+   | `ADMIN_PASSWORD` | *(use something strong to protect admin panel)* |
+   | `EMAIL_BACKEND` | `django.core.mail.backends.smtp.EmailBackend` |
+   | `EMAIL_HOST` | `smtp.gmail.com` |
+   | `EMAIL_PORT` | `587` |
+   | `EMAIL_USE_TLS` | `True` |
+   | `EMAIL_HOST_USER` | `your-club-email@gmail.com` |
+   | `EMAIL_HOST_PASSWORD` | *(Wait for Part 3 to get this)* |
+   | `DEFAULT_FROM_EMAIL` | `code2k26@yourdomain.com` |
+   | `GOOGLE_SHEETS_SPREADSHEET_ID`| *(Wait for Part 4 to get this)* |
+   | `GOOGLE_SHEETS_CREDENTIALS_JSON`| *(Wait for Part 4 to get this)* |
+
+5. Click **Create Web Service**. Let it deploy.
+
+---
+
+## Part 2: Prevent Render Free Tier Spindown (UptimeRobot)
+
+Render's free tier goes to sleep after 15 minutes of inactivity. To keep your API fast and responsive 24/7 during the registration month:
+
+1. Go to [uptimerobot.com](https://uptimerobot.com/) and sign up for a free account.
+2. Click **Add New Monitor**.
+3. Settings:
+   - **Monitor Type:** HTTP(s)
+   - **Friendly Name:** code2k26 API Keep-Alive
+   - **URL (or IP):** `https://code2k26-api.onrender.com/api/events/` (Or your custom API domain)
+   - **Monitoring Interval:** 14 minutes
+4. Click **Create Monitor**. 
+*Now UptimeRobot will ping your server every 14 minutes, completely preventing the 15-minute sleep timeout.*
+
+---
+
+## Part 3: Gmail SMTP Setup (For Password Resets)
+
+You need to allow the server to send password reset emails using your club's Gmail account.
+
+1. Go to [myaccount.google.com/security](https://myaccount.google.com/security) while logged into your club's Gmail.
+2. Scroll to "How you sign in to Google" and ensure **2-Step Verification** is ON.
+3. Use the search bar at the top of the Google Account page and type **"App passwords"**. Click on it.
+4. Give it a name like `code2k26-prod`.
+5. Click **Create/Generate**.
+6. Google will give you a **16-character password** (e.g., `abcd efgh ijkl mnop`).
+7. Go back to your Render Dashboard → Service → Environment Variables.
+8. Set `EMAIL_HOST_PASSWORD` to this 16-character string (without spaces: `abcdefghijklmnop`).
+
+---
+
+## Part 4: Google Sheets Setup (Highly Detailed)
+
+To let the backend modify a spreadsheet, you must generate a *Service Account* (a bot user).
+
+### Step 1: Create a Google Cloud Project & Enable APIs
+1. Go to the [Google Cloud Console](https://console.cloud.google.com/).
+2. In the top nav bar, click the project dropdown and click **New Project**.
+3. Name it `code2k26-reg` and click **Create**. Ensure it is selected at the top.
+4. Go to **APIs & Services** (left menu) → **Library**.
+5. Search for **Google Sheets API** → Click it → Click **Enable**.
+6. Go back to Library → Search for **Google Drive API** → Click it → Click **Enable**.
+
+### Step 2: Create the Service Account
+1. Go to **APIs & Services** → **Credentials**.
+2. Click **+ CREATE CREDENTIALS** at the top → select **Service account**.
+3. **Name:** `sheets-bot`. Click **Create and Continue**.
+4. Skip the role selection (you don't need one) and click **Done**.
+
+### Step 3: Get the JSON Key
+1. At the bottom of the Credentials page, under "Service Accounts", click the email address of the bot you just created (it will end in `...iam.gserviceaccount.com`).
+2. Go to the **KEYS** tab at the top.
+3. Click **ADD KEY** → **Create new key**.
+4. Choose **JSON** and click **Create**. A file will download to your computer.
+
+### Step 4: Share your Spreadsheet with the Bot
+1. Open the JSON file you downloaded in a text editor like Notepad or VS Code.
+2. Find the line that says `"client_email": "sheets-bot@code2k26...iam.gserviceaccount.com"`. Copy that email address.
+3. Open your actual Google Sheet where you want the data.
+4. Click the big green **Share** button top right.
+5. Paste the `client_email` into the box, make sure they are an **Editor**, and click Send.
+6. Look at the URL of your spreadsheet. It looks like:
+   `https://docs.google.com/spreadsheets/d/`**`1BxiMVs0X_abc123...`**`/edit#gid=0`
+7. Copy that middle part — that is your `GOOGLE_SHEETS_SPREADSHEET_ID`.
+
+### Step 5: Save to Render Variables
+1. Go to Render Dashboard → Environment Variables.
+2. Set `GOOGLE_SHEETS_SPREADSHEET_ID` to the ID from Step 4.6.
+3. To set `GOOGLE_SHEETS_CREDENTIALS_JSON`, you need the JSON file as **one continuous line** of text. Open a terminal where your downloaded JSON is and run:
+   ```bash
+   python -c "import json; print(json.dumps(json.load(open('DOWNLOADED_FILENAME.json'))))"
+   ```
+4. Copy the output and paste it as the value for `GOOGLE_SHEETS_CREDENTIALS_JSON` on Render.
+
+---
+
+## Part 5: Frontend Deployment (Vercel)
+
+### Step 1: Deploy to Vercel
+1. Go to [vercel.com](https://vercel.com) → Sign up with GitHub.
+2. Click **Add New → Project**.
+3. Import your `regsysfor2k26` repo.
+4. Expand the **"Build and Output Settings"** section just to verify:
+   - Framework Preset should be **Create React App**.
+   - Root Directory should be typed as `frontend`.
+5. Expand **Environment Variables**:
+   ```
+   REACT_APP_API_URL | https://code2k26-api.onrender.com/api
+   ```
+   *(If you set up a custom domain for your API in Part 6, use that instead)*
+6. Click **Deploy**. Vercel will build and host it securely.
+
+---
+
+## Part 6: Custom Domains (Optional but Recommended)
+
+### Frontend (User-facing)
+1. In Vercel, go to Project → **Settings → Domains**.
+2. Type `yourdomain.com` and hit Add. 
+3. Vercel will show you the exact DNS records (A Record: `76.76.21.21` or a CNAME) you need to paste into your domain provider (GoDaddy, Namecheap, Cloudflare, etc).
+
+### Backend (API)
+1. In Render, go to Web Service → **Settings → Custom Domains**.
+2. Type `api.yourdomain.com` and hit Add.
+3. Render will give you a CNAME record (e.g., `code2k26-api.onrender.com`). Add this CNAME record to your domain provider.
+4. **Important**: Go to Render Environment Variables and update `ALLOWED_HOSTS` to include `api.yourdomain.com` so Django accepts the traffic. Update Vercel's `REACT_APP_API_URL` to point to `https://api.yourdomain.com/api` as well.
+
+---
+
+## Part 7: Security Summary & Verification
+
+### Built-in Defenses
+- **Admin Password:** Protected by `ADMIN_PASSWORD` (not stored in database).
+- **Brute Force:** Login attempts are throttled at 10 requests per minute per IP.
+- **Tokens:** JWTs expire rapidly (30 min) and automatically rotate.
+- **SQL Injection/XSS:** Handled natively by Django ORM and React.
+
+### Zero-Day Checklist (Before Opening Registrations)
 ```
-
-**Optional - Google Sheets Integration:**
-```bash
-GOOGLE_SHEETS_CREDENTIALS_JSON=<paste-entire-json-from-file>
-GOOGLE_SHEETS_SPREADSHEET_ID=<your-spreadsheet-id>
+[ ] Render Environment Variables match this guide exactly.
+[ ] Your UptimeRobot monitor is green and tracking.
+[ ] You can do a full signup flow on the live Vercel URL.
+[ ] The signup flow successfully writes to the Google Sheet.
+[ ] You can access the Admin Dashboard using the strong ADMIN_PASSWORD.
+[ ] The 'Forgot Password' flow successfully delivers an email via Gmail SMTP.
 ```
-
-### Step 5: Deploy Backend
-
-1. Railway automatically deploys after you save settings
-2. Wait for deployment (check **"Deployments"** tab)
-3. Once complete, go to **"Settings"** → **"Networking"**
-4. Copy your Railway URL (e.g., `your-app-production-abc123.up.railway.app`)
-
-### Step 6: Test Backend
-
-1. Visit: `https://<your-railway-url>/api/events/`
-2. You should see JSON with list of events
-3. If not, check Railway logs for errors
-
----
-
-## Part 2: Deploy Frontend to Vercel
-
-### Step 1: Create Vercel Project
-
-1. Go to [vercel.com](https://vercel.com) and sign in with GitHub
-2. Click **"Add New"** → **"Project"**
-3. Import your `regsysfor2k26` repository
-4. Vercel will detect it as Create React App
-
-### Step 2: Configure Frontend Root Directory
-
-⚠️ **CRITICAL: Vercel must deploy ONLY the frontend**
-
-1. In project configuration, set:
-   - **Root Directory**: `frontend` ← **MUST SET THIS**
-   - **Framework Preset**: Create React App (auto-detected)
-   - **Build Command**: `npm run build` (auto-set)
-   - **Output Directory**: `build` (auto-set)
-
-### Step 3: Set Environment Variable
-
-1. In **"Environment Variables"** section, add:
-
-```bash
-REACT_APP_API_URL=https://<your-railway-url>/api
-```
-
-Replace `<your-railway-url>` with your actual Railway domain from Part 1, Step 5.
-
-### Step 4: Deploy Frontend
-
-1. Click **"Deploy"**
-2. Wait for build to complete (1-2 minutes)
-3. Copy your Vercel URL (e.g., `regsysfor2k26.vercel.app`)
-
-### Step 5: Update Backend CORS
-
-1. Go back to Railway
-2. Go to **"Variables"** tab
-3. Update `CORS_ALLOWED_ORIGINS`:
-
-```bash
-CORS_ALLOWED_ORIGINS=https://<your-vercel-url>,http://localhost:3000
-```
-
-4. Railway will auto-redeploy
-
----
-
-## Part 3: Test Everything
-
-### Test 1: Frontend Loads
-
-1. Visit your Vercel URL
-2. Home page should load
-3. Check browser console for errors
-
-### Test 2: Registration Flow
-
-1. Click **"Register Now"**
-2. Fill out school information
-3. Select events
-4. Add participant names
-5. Submit registration
-6. Should see success page with registration ID
-
-### Test 3: Admin Portal
-
-1. Go to `https://<your-vercel-url>/admin/login`
-2. Enter your admin password
-3. Dashboard should load with registrations
-4. Test search, edit, and PDF download
-
-### Test 4: Database
-
-1. In Railway, click PostgreSQL database
-2. Go to **"Data"** tab
-3. Verify tables exist: `api_event`, `api_registration`, `api_participant`
-4. Check data is being saved
-
----
-
-## Troubleshooting
-
-### Backend Issues
-
-**Problem: 500 Error**
-- Check Railway logs: Deployments → View Logs
-- Common causes: Missing env vars, migration errors
-
-**Problem: Events not showing**
-- Check Railway logs for `populate_events` command
-- Verify migrations ran successfully
-
-**Problem: Database connection error**
-- Verify PostgreSQL service is running
-- Check `DATABASE_URL` is set (should be automatic)
-
-### Frontend Issues
-
-**Problem: CORS errors**
-- Verify `CORS_ALLOWED_ORIGINS` in Railway includes Vercel URL
-- Check `REACT_APP_API_URL` in Vercel is correct
-- Ensure Railway backend is accessible
-
-**Problem: Blank page**
-- Verify `vercel.json` exists in `frontend` directory
-- Check Vercel build logs for errors
-- Ensure Root Directory is set to `frontend`
-
-**Problem: API not connecting**
-- Check `REACT_APP_API_URL` has `/api` at the end
-- Verify Railway backend is deployed and running
-- Check browser network tab for failed requests
-
-### Google Sheets Issues
-
-**Problem: Data not syncing**
-- Verify `GOOGLE_SHEETS_CREDENTIALS_JSON` is valid JSON
-- Check spreadsheet ID is correct
-- Review Railway logs for Google Sheets errors
-
----
-
-## Environment Variables Reference
-
-### Railway (Backend)
-
-| Variable | Required | Example |
-|----------|----------|---------|
-| `SECRET_KEY` | Yes | Random 50-char string |
-| `DEBUG` | Yes | `False` |
-| `ALLOWED_HOSTS` | Yes | `*.railway.app` |
-| `DATABASE_URL` | Auto | Auto-provided |
-| `CORS_ALLOWED_ORIGINS` | Yes | `https://your-app.vercel.app` |
-| `ADMIN_PASSWORD` | Yes | Your secure password |
-| `GOOGLE_SHEETS_CREDENTIALS_JSON` | Optional | Full JSON content |
-| `GOOGLE_SHEETS_SPREADSHEET_ID` | Optional | From Sheets URL |
-
-### Vercel (Frontend)
-
-| Variable | Required | Example |
-|----------|----------|---------|
-| `REACT_APP_API_URL` | Yes | `https://your-app.railway.app/api` |
-
----
-
-## Post-Deployment Checklist
-
-- [ ] Backend API returns events at `/api/events/`
-- [ ] Frontend loads without errors
-- [ ] Registration flow works end-to-end
-- [ ] Admin login works
-- [ ] Admin dashboard shows registrations
-- [ ] Search and edit work
-- [ ] PDF download works
-- [ ] Database saves data correctly
-- [ ] Google Sheets syncs (if configured)
-
----
-
-## Updating After Deployment
-
-**Backend Updates:**
-1. Push changes to GitHub
-2. Railway auto-redeploys
-3. Migrations run automatically
-
-**Frontend Updates:**
-1. Push changes to GitHub
-2. Vercel auto-redeploys
-3. Build runs automatically
-
----
-
-## Important Notes
-
-✅ **Railway deploys:** Django backend only (from `backend` directory)  
-✅ **Vercel deploys:** React frontend only (from `frontend` directory)  
-✅ **Database:** PostgreSQL on Railway (migrations run automatically)  
-✅ **Domains:** Use default Railway and Vercel domains (no custom domain needed)  
-✅ **Email:** Disabled by default (console backend)
-
----
-
-**Need Help?**
-- Railway Docs: [docs.railway.app](https://docs.railway.app)
-- Vercel Docs: [vercel.com/docs](https://vercel.com/docs)
-
-**Deployment Date:** December 18, 2024  
-**System:** CODE2K26 Registration System

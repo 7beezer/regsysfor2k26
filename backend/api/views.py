@@ -13,6 +13,7 @@ from .serializers import (
     RegistrationUpdateSerializer, SignUpSerializer
 )
 from .permissions import AdminOnly
+from .throttles import LoginThrottle
 from sheets.enhanced_sync import sync_registration_to_sheets as enhanced_sync_registration_to_sheets
 from sheets.sync import delete_registration_from_sheets
 from emails.service import send_registration_email, send_registration_update_email
@@ -137,6 +138,14 @@ class RegistrationViewSet(viewsets.ViewSet):
 @permission_classes([AllowAny])
 def admin_login(request):
     """Simple password-based admin login."""
+    # Use login throttle to prevent brute force
+    throttle = LoginThrottle()
+    if not throttle.allow_request(request, admin_login):
+        return Response(
+            {'error': 'Too many login attempts. Please wait.'},
+            status=status.HTTP_429_TOO_MANY_REQUESTS
+        )
+
     password = request.data.get('password')
 
     if password == settings.ADMIN_PASSWORD:
@@ -285,3 +294,132 @@ def admin_event_pdf(request, event_id):
             {'error': f'Failed to generate PDF: {str(e)}'},
             status=status.HTTP_500_INTERNAL_SERVER_ERROR
         )
+
+
+@api_view(['DELETE'])
+@permission_classes([AdminOnly])
+def admin_delete_registration(request, school_id):
+    """Admin: delete a registration and its linked user account."""
+    try:
+        registration = Registration.objects.get(id=school_id)
+    except Registration.DoesNotExist:
+        return Response({'error': 'Registration not found'}, status=status.HTTP_404_NOT_FOUND)
+
+    reg_data = {
+        'school_code': registration.school_code,
+        'school_email': registration.school_email,
+        'school_name': registration.school_name,
+    }
+
+    # Delete the user (CASCADE removes registration + participants)
+    registration.user.delete()
+
+    # Background cleanup for Google Sheets
+    def _cleanup():
+        try:
+            temp = type('Temp', (), reg_data)()
+            delete_registration_from_sheets(temp)
+        except Exception as e:
+            logger.error(f"Failed to cleanup sheets for {reg_data['school_code']}: {str(e)}")
+
+    t = threading.Thread(target=_cleanup, daemon=True)
+    t.start()
+
+    return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+@api_view(['GET', 'PUT'])
+@permission_classes([AdminOnly])
+def admin_edit_registration(request, school_id):
+    """Admin: get or update a specific registration."""
+    try:
+        registration = Registration.objects.prefetch_related('participants__event').get(id=school_id)
+    except Registration.DoesNotExist:
+        return Response({'error': 'Registration not found'}, status=status.HTTP_404_NOT_FOUND)
+
+    if request.method == 'GET':
+        serializer = RegistrationSerializer(registration)
+        return Response(serializer.data)
+
+    # PUT: update
+    from .serializers import RegistrationUpdateSerializer
+    serializer = RegistrationUpdateSerializer(registration, data=request.data)
+    serializer.is_valid(raise_exception=True)
+    registration = serializer.save()
+
+    # Sync to sheets in background
+    try:
+        enhanced_sync_registration_to_sheets(registration)
+    except Exception as e:
+        logger.error(f"Failed to sync registration {registration.school_code} to Sheets: {str(e)}")
+
+    response_serializer = RegistrationSerializer(registration)
+    return Response(response_serializer.data)
+
+
+# ---- PASSWORD RESET ----
+
+@api_view(['POST'])
+@permission_classes([AllowAny])
+def request_password_reset(request):
+    """Send a password reset email with a token link."""
+    from django.contrib.auth.models import User
+    from django.contrib.auth.tokens import default_token_generator
+    from django.utils.http import urlsafe_base64_encode
+    from django.utils.encoding import force_bytes
+    from django.core.mail import send_mail
+
+    email = request.data.get('email', '').strip().lower()
+    if not email:
+        return Response({'error': 'Email is required.'}, status=status.HTTP_400_BAD_REQUEST)
+
+    # Always return success to prevent email enumeration
+    try:
+        user = User.objects.get(username=email)
+        uid = urlsafe_base64_encode(force_bytes(user.pk))
+        token = default_token_generator.make_token(user)
+        frontend_url = settings.FRONTEND_URL.rstrip('/')
+        reset_link = f"{frontend_url}/reset-password/{uid}/{token}"
+
+        send_mail(
+            subject='code2k26 — Password Reset',
+            message=f'Click the link to reset your password: {reset_link}\n\nThis link expires in 24 hours. If you did not request this, ignore this email.',
+            from_email=settings.DEFAULT_FROM_EMAIL,
+            recipient_list=[email],
+            fail_silently=False,
+        )
+    except User.DoesNotExist:
+        pass  # Don't reveal whether email exists
+    except Exception as e:
+        logger.error(f"Failed to send password reset email to {email}: {str(e)}")
+
+    return Response({'message': 'If an account exists with that email, a reset link has been sent.'})
+
+
+@api_view(['POST'])
+@permission_classes([AllowAny])
+def confirm_password_reset(request, uidb64, token):
+    """Validate reset token and set new password."""
+    from django.contrib.auth.models import User
+    from django.contrib.auth.tokens import default_token_generator
+    from django.utils.http import urlsafe_base64_decode
+
+    password = request.data.get('password')
+    if not password or len(password) < 8:
+        return Response({'error': 'Password must be at least 8 characters.'}, status=status.HTTP_400_BAD_REQUEST)
+
+    try:
+        uid = urlsafe_base64_decode(uidb64).decode()
+        user = User.objects.get(pk=uid)
+    except (TypeError, ValueError, OverflowError, User.DoesNotExist):
+        return Response({'error': 'Invalid reset link.'}, status=status.HTTP_400_BAD_REQUEST)
+
+    if not default_token_generator.check_token(user, token):
+        return Response({'error': 'Reset link has expired or is invalid.'}, status=status.HTTP_400_BAD_REQUEST)
+
+    user.set_password(password)
+    user.save()
+
+    return Response({'message': 'Password has been reset successfully.'})
+
+

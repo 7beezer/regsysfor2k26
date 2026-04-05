@@ -7,6 +7,8 @@ import LoadingSpinner from './components/UI/LoadingSpinner';
 const Home = React.lazy(() => import('./components/Layout/Home'));
 const Login = React.lazy(() => import('./components/Auth/Login'));
 const SignUp = React.lazy(() => import('./components/Auth/SignUp'));
+const ForgotPassword = React.lazy(() => import('./components/Auth/ForgotPassword'));
+const ResetPassword = React.lazy(() => import('./components/Auth/ResetPassword'));
 const SchoolDashboard = React.lazy(() => import('./components/Dashboard/SchoolDashboard'));
 const AdminLogin = React.lazy(() => import('./components/Admin/AdminLogin'));
 const AdminDashboard = React.lazy(() => import('./components/Admin/AdminDashboard'));
@@ -39,6 +41,8 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/login" element={<Login />} />
             <Route path="/signup" element={<SignUp />} />
+            <Route path="/forgot-password" element={<ForgotPassword />} />
+            <Route path="/reset-password/:uid/:token" element={<ResetPassword />} />
             <Route
               path="/dashboard"
               element={

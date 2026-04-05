@@ -304,6 +304,9 @@ select.form-input {
   align-items: center;
   justify-content: center;
   padding: 2rem;
+  background-color: var(--bg-color);
+  background-image: radial-gradient(circle, #d4d4d0 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 .auth-header {
@@ -338,15 +341,54 @@ select.form-input {
 .auth-footer a:hover { text-decoration: underline; }
 
 /* ---- DASHBOARD ---- */
+@keyframes dotsOut {
+  0%   { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes gridIn {
+  0%   { opacity: 0; }
+  100% { opacity: 1; }
+}
+
 .dashboard-page {
   min-height: 100vh;
   background-color: var(--bg-color);
+  position: relative;
+}
+
+/* Dots layer — fades out */
+.dashboard-page::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle, #d4d4d0 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+  z-index: 0;
+  animation: dotsOut 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.2s forwards;
+}
+
+/* Grid layer — fades in */
+.dashboard-page::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(212, 212, 208, 0.5) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212, 212, 208, 0.5) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  animation: gridIn 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.5s forwards;
 }
 
 .dashboard-content {
   max-width: 1080px;
   margin: 0 auto;
   padding: 2rem 1.5rem;
+  position: relative;
+  z-index: 1;
 }
 
 .school-info {
@@ -524,6 +566,56 @@ select.form-input {
 
 .spinner-sm { width: 16px; height: 16px; }
 .spinner-lg { width: 32px; height: 32px; }
+
+/* ---- MODAL ---- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  animation: fadeIn 0.15s ease;
+  padding: 1.5rem;
+}
+
+.modal-content {
+  background: var(--surface-color);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.16);
+  padding: 2rem;
+  width: 100%;
+  max-width: 600px;
+  max-height: 85vh;
+  overflow-y: auto;
+  animation: fadeUp 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.modal-header h2 {
+  font-size: 1.25rem;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0.25rem;
+  line-height: 1;
+  transition: color 0.15s ease;
+}
+.modal-close:hover { color: var(--text-primary); }
 
 /* ---- RESPONSIVE ---- */
 @media (max-width: 640px) {
