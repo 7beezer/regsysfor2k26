@@ -167,7 +167,7 @@ export default function AdminDashboard() {
   };
 
   const handleLogout = () => {
-    localStorage.removeItem('admin_token');
+    sessionStorage.removeItem('admin_token');
     navigate('/admin/login');
   };
 
@@ -237,11 +237,11 @@ export default function AdminDashboard() {
                 ) : (
                   registrations.map((reg) => (
                     <tr key={reg.id}>
-                      <td style={{ fontWeight: 500 }}>{reg.school_name}</td>
-                      <td><span className="badge">{reg.school_code}</span></td>
-                      <td style={{ color: 'var(--text-secondary)' }}>{reg.school_email}</td>
-                      <td>{reg.participants?.length || 0}</td>
-                      <td>
+                      <td data-label="School" style={{ fontWeight: 500 }}>{reg.school_name}</td>
+                      <td data-label="Code"><span className="badge">{reg.school_code}</span></td>
+                      <td data-label="Email" style={{ color: 'var(--text-secondary)' }}>{reg.school_email}</td>
+                      <td data-label="Participants">{reg.participants?.length || 0}</td>
+                      <td data-label="Actions">
                         <div style={{ display: 'flex', gap: '0.25rem' }}>
                           <button className="btn btn-text" onClick={() => openEditModal(reg)}>
                             Edit

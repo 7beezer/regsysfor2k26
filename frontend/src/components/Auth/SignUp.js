@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import api from '../../services/api';
 
@@ -18,6 +18,11 @@ export default function SignUp() {
   const [generalError, setGeneralError] = useState('');
   const [loading, setLoading] = useState(false);
   const [isNavigating, setIsNavigating] = useState(false);
+
+  useEffect(() => {
+    localStorage.removeItem('access_token');
+    localStorage.removeItem('refresh_token');
+  }, []);
 
   const [showGuide, setShowGuide] = useState(false);
 
@@ -213,7 +218,7 @@ export default function SignUp() {
                   id="signup-email"
                   type="email"
                   className="form-input"
-                  placeholder="teacher@school.edu"
+                  placeholder="Email"
                   value={form.email}
                   onChange={handleChange('email')}
                   required

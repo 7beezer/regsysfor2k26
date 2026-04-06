@@ -18,7 +18,7 @@ export default function AdminLogin() {
     try {
       const res = await axios.post(`${API_BASE}/admin/login/`, { password });
       if (res.data.success) {
-        localStorage.setItem('admin_token', 'authenticated');
+        sessionStorage.setItem('admin_token', 'authenticated');
         navigate('/admin/dashboard');
       }
     } catch (err) {

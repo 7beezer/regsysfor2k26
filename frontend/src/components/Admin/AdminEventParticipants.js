@@ -70,7 +70,7 @@ export default function AdminEventParticipants() {
   };
 
   const handleLogout = () => {
-    localStorage.removeItem('admin_token');
+    sessionStorage.removeItem('admin_token');
     navigate('/admin/login');
   };
 
@@ -156,9 +156,9 @@ export default function AdminEventParticipants() {
                 ) : (
                   participants.map((p) => (
                     <tr key={p.id}>
-                      <td style={{ fontWeight: 500 }}>{p.registration?.school_name}</td>
-                      <td>{p.name}</td>
-                      <td>{p.grade}</td>
+                      <td data-label="School" style={{ fontWeight: 500 }}>{p.registration?.school_name}</td>
+                      <td data-label="Participant">{p.name}</td>
+                      <td data-label="Grade">{p.grade}</td>
                     </tr>
                   ))
                 )}

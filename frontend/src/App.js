@@ -21,7 +21,7 @@ function ProtectedRoute({ children }) {
 }
 
 function AdminProtectedRoute({ children }) {
-  const adminToken = localStorage.getItem('admin_token');
+  const adminToken = sessionStorage.getItem('admin_token');
   if (adminToken !== 'authenticated') return <Navigate to="/admin/login" replace />;
   return children;
 }
