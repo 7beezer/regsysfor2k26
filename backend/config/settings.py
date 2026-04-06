@@ -1,5 +1,6 @@
 """
 Django settings for CODE2K26 Registration System.
+Version: 1.0.4-prod
 """
 import os
 from pathlib import Path
