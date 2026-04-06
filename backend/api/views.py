@@ -405,11 +405,15 @@ def request_password_reset(request):
 
         def _send_reset_email():
             try:
+                from django.template.loader import render_to_string
+                html_message = render_to_string('password_reset_email.html', {'reset_link': reset_link})
+                
                 send_mail(
-                    subject='code2k26 — Password Reset',
-                    message=f'Click the link to reset your password: {reset_link}\n\nThis link expires in 24 hours. If you did not request this, ignore this email.',
+                    subject='code2k26 — Reset Your Password',
+                    message=f'Click the link to reset your password: {reset_link}',
                     from_email=settings.DEFAULT_FROM_EMAIL,
                     recipient_list=[email],
+                    html_message=html_message,
                     fail_silently=False,
                 )
             except Exception as e:
