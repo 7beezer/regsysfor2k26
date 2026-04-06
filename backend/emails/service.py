@@ -104,7 +104,7 @@ def send_registration_email(registration):
             from_email=settings.DEFAULT_FROM_EMAIL,
             recipient_list=[registration.school_email],
             html_message=html_message,
-            fail_silently=True,  # Don't crash if email fails
+            fail_silently=False,  # Surface errors to logs
         )
         
         logger.info(f"Registration email sent successfully for {registration.school_code}")
@@ -194,7 +194,7 @@ def send_registration_update_email(registration):
             from_email=settings.DEFAULT_FROM_EMAIL,
             recipient_list=[registration.school_email],
             html_message=html_message,
-            fail_silently=True,  # Don't crash if email fails
+            fail_silently=False,  # Surface errors to logs
         )
         
         logger.info(f"Registration update email sent successfully for {registration.school_code}")

@@ -13,10 +13,11 @@ from .serializers import (
     RegistrationUpdateSerializer, SignUpSerializer
 )
 from .permissions import AdminOnly
-from .throttles import LoginThrottle
+from .throttles import LoginThrottle, SignUpThrottle
 from sheets.enhanced_sync import sync_registration_to_sheets as enhanced_sync_registration_to_sheets
 from sheets.sync import delete_registration_from_sheets
 from emails.service import send_registration_email, send_registration_update_email
+from django.db import transaction
 import threading
 import logging
 
@@ -27,6 +28,20 @@ class SignUpView(generics.CreateAPIView):
     """Create a new school account (User + Registration)."""
     permission_classes = [AllowAny]
     serializer_class = SignUpSerializer
+
+    def perform_create(self, serializer):
+        registration = serializer.save()
+        
+        # Trigger background tasks for new registration
+        def _bg_tasks():
+            try:
+                enhanced_sync_registration_to_sheets(registration)
+                send_registration_email(registration)
+            except Exception as e:
+                logger.error(f"Sign-up background tasks failed: {str(e)}")
+        
+        threading.Thread(target=_bg_tasks).start()
+        return registration
 
     def create(self, request, *args, **kwargs):
         serializer = self.get_serializer(data=request.data)

@@ -356,7 +356,7 @@ def sync_registration_to_main_sheet(registration):
             def _retry_sync_main():
                 return timeout_operation(_sync_main_operation)
             retry_with_backoff(_retry_sync_main)
-            logger.info(f"Successfully synced registration {registration.school_code} to main sheet")
+            logger.debug(f"Successfully synced registration {registration.school_code} to main sheet")
         except SheetRateLimitError as e:
             logger.error(f"Rate limit exceeded for registration {registration.school_code} to main sheet: {str(e)}")
         except SheetTimeoutError:
@@ -453,7 +453,7 @@ def sync_registration_to_sheets(registration):
         # Sync to event-specific sheets
         sync_registration_to_event_sheets(registration)
         
-        logger.info(f"Successfully completed enhanced sync for registration {registration.school_code}")
+        logger.debug(f"Successfully completed enhanced sync for registration {registration.school_code}")
         
     except Exception as e:
         logger.error(f"Failed to sync registration {registration.school_code} with enhanced sync: {str(e)}", exc_info=True)
