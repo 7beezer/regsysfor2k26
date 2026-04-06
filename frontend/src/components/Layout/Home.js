@@ -13,7 +13,7 @@ export default function Home() {
           Register Your School
         </Link>
         <Link to="/login" className="btn btn-secondary" id="cta-login">
-          School Login
+          Login to Dashboard
         </Link>
       </div>
     </div>

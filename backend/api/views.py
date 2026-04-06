@@ -111,13 +111,14 @@ class RegistrationViewSet(viewsets.ViewSet):
                 logger.error(f"Failed to sync registration {registration.school_code} to Sheets: {str(e)}")
         threading.Thread(target=_sync_sheets).start()
 
-        # Send update email (non-blocking)
-        def _send_update():
-            try:
-                send_registration_update_email(registration)
-            except Exception as e:
-                logger.error(f"Failed to send update email for registration {registration.school_code}: {str(e)}")
-        threading.Thread(target=_send_update).start()
+        # No more update emails per request
+        pass
+        # def _send_update():
+        #     try:
+        #         send_registration_update_email(registration)
+        #     except Exception as e:
+        #         logger.error(f"Failed to send update email for registration {registration.school_code}: {str(e)}")
+        # threading.Thread(target=_send_update).start()
 
         response_serializer = RegistrationSerializer(registration)
         return Response(response_serializer.data)

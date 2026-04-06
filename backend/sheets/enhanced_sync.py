@@ -49,7 +49,7 @@ def rate_limited_operation(func, *args, **kwargs):
         
         if time_since_last < MIN_REQUESTS_INTERVAL:
             sleep_time = MIN_REQUESTS_INTERVAL - time_since_last
-            # logger.info(f"Rate limiting: sleeping for {sleep_time:.2f} seconds")
+            # logger.debug(f"Rate limiting: sleeping for {sleep_time:.2f} seconds")
             time.sleep(sleep_time)
         
         _last_request_time = time.time()
@@ -479,9 +479,9 @@ def delete_registration_from_sheets(registration):
                 def _retry_delete_main():
                     return timeout_operation(_delete_main_operation)
                 retry_with_backoff(_retry_delete_main, backoff_factor=1.5)  # Slightly shorter backoff for deletes
-                logger.info(f"Successfully deleted registration {registration.school_code} from main sheet")
+                logger.debug(f"Successfully deleted registration {registration.school_code} from main sheet")
             else:
-                logger.info(f"Registration {registration.school_code} not found in main sheet")
+                logger.debug(f"Registration {registration.school_code} not found in main sheet")
         except Exception as e:
             logger.error(f"Failed to delete registration {registration.school_code} from main sheet: {str(e)}")
         
@@ -529,7 +529,7 @@ def delete_registration_from_sheets(registration):
                             logger.error(f"Failed to delete row {row_num} from {worksheet_title}: {str(e)}")
                     
                     if deleted_from_worksheet > 0:
-                        logger.info(f"Successfully deleted {deleted_from_worksheet} rows for registration {registration.school_code} from {worksheet_title}")
+                        logger.debug(f"Successfully deleted {deleted_from_worksheet} rows for registration {registration.school_code} from {worksheet_title}")
                     elif len(rows_to_delete) > 0:
                         logger.warning(f"Found {len(rows_to_delete)} rows for registration {registration.school_code} in {worksheet_title} but failed to delete them")
                         
@@ -537,9 +537,9 @@ def delete_registration_from_sheets(registration):
                     logger.error(f"Failed to process worksheet {worksheet_title} for registration {registration.school_code}: {str(e)}")
             
             if total_deleted > 0:
-                logger.info(f"Successfully deleted total of {total_deleted} participant rows for registration {registration.school_code} from event sheets")
+                logger.debug(f"Successfully deleted total of {total_deleted} participant rows for registration {registration.school_code} from event sheets")
             else:
-                logger.info(f"No participant rows found for registration {registration.school_code} in event sheets")
+                logger.debug(f"No participant rows found for registration {registration.school_code} in event sheets")
         
         except Exception as e:
             logger.error(f"Failed to delete registration {registration.school_code} from event sheets: {str(e)}")
@@ -556,17 +556,17 @@ def sync_all_registrations_to_event_sheets():
         registrations = Registration.objects.all().prefetch_related('participants__event')
         total_registrations = registrations.count()
         
-        logger.info(f"Starting bulk sync of {total_registrations} registrations to event sheets")
+        logger.debug(f"Starting bulk sync of {total_registrations} registrations to event sheets")
         
         for i, registration in enumerate(registrations, 1):
             try:
                 sync_registration_to_event_sheets(registration)
                 if i % 10 == 0:  # Log progress every 10 registrations
-                    logger.info(f"Progress: {i}/{total_registrations} registrations synced to event sheets")
+                    logger.debug(f"Progress: {i}/{total_registrations} registrations synced to event sheets")
             except Exception as e:
                 logger.error(f"Failed to sync registration {registration.school_code} during bulk sync: {str(e)}")
         
-        logger.info(f"Completed bulk sync of {total_registrations} registrations to event sheets")
+        logger.debug(f"Completed bulk sync of {total_registrations} registrations to event sheets")
         
     except Exception as e:
         logger.error(f"Failed to perform bulk sync to event sheets: {str(e)}", exc_info=True)
@@ -580,7 +580,7 @@ def clean_google_sheet():
             logger.warning("Google Sheets not configured, skipping cleanup")
             return False
         
-        logger.info("Starting Google Sheet cleanup...")
+        logger.debug("Starting Google Sheet cleanup...")
         total_rows_deleted = 0
         worksheets_cleaned = 0
         
@@ -609,14 +609,14 @@ def clean_google_sheet():
                         
                         total_rows_deleted += data_rows
                         worksheets_cleaned += 1
-                        logger.info(f"Cleaned {data_rows} rows from '{worksheet_title}' worksheet")
+                        logger.debug(f"Cleaned {data_rows} rows from '{worksheet_title}' worksheet")
                 else:
-                    logger.info(f"'{worksheet_title}' worksheet is already empty (header only)")
+                    logger.debug(f"'{worksheet_title}' worksheet is already empty (header only)")
                     
             except Exception as e:
                 logger.error(f"Failed to clean worksheet '{worksheet_title}': {str(e)}")
         
-        logger.info(f"Google Sheet cleanup completed: {total_rows_deleted} rows deleted from {worksheets_cleaned} worksheets")
+        logger.debug(f"Google Sheet cleanup completed: {total_rows_deleted} rows deleted from {worksheets_cleaned} worksheets")
         return True
         
     except Exception as e:
@@ -631,7 +631,7 @@ def verify_sheet_structure():
         if not spreadsheet:
             return False
         
-        logger.info("Verifying worksheet structure...")
+        logger.debug("Verifying worksheet structure...")
         
         # Check main Registrations worksheet
         try:
@@ -647,14 +647,14 @@ def verify_sheet_structure():
                 logger.warning(f"Registrations worksheet headers mismatch. Expected: {expected_headers}, Got: {headers}")
                 return False
             else:
-                logger.info("✓ Registrations worksheet structure verified")
+                logger.debug("✓ Registrations worksheet structure verified")
                 
         except Exception as e:
             logger.error(f"Failed to verify Registrations worksheet: {str(e)}")
             return False
         
         # Check that we can create event worksheets (they will be created as needed)
-        logger.info("✓ Worksheet structure verification completed successfully")
+        logger.debug("✓ Worksheet structure verification completed successfully")
         return True
         
     except Exception as e:
