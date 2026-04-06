@@ -3,155 +3,127 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registration Confirmed - CODE 2K26</title>
+    <title>Welcome to CODE 2K26</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
         body {
-            font-family: 'Poppins', sans-serif;
-            background-color: #FFFFFF;
-            color: #000000;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: #f8f8f7;
+            color: #0f0f0e;
             margin: 0;
-            padding: 20px;
+            padding: 40px 20px;
             line-height: 1.6;
         }
         .container {
-            max-width: 600px;
+            max-width: 540px;
             margin: 0 auto;
-            background-color: #FFFFFF;
-            border: 2px solid #000000;
-            padding: 30px;
+            background-color: #ffffff;
+            border: 1px solid #e8e8e6;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
         }
         .header {
-            text-align: center;
-            margin-bottom: 30px;
+            text-align: left;
+            margin-bottom: 32px;
         }
-        .header h1 {
-            color: #000000;
-            margin: 0;
+        .brand {
+            font-weight: 700;
             font-size: 24px;
-            text-transform: uppercase;
+            letter-spacing: -0.03em;
+            margin-bottom: 8px;
         }
-        .success-icon {
-            text-align: center;
-            font-size: 48px;
-            margin: 20px 0;
+        .subtitle {
+            color: #706f6c;
+            font-size: 16px;
         }
         .content {
-            margin: 30px 0;
+            margin-bottom: 32px;
         }
-        .info-section {
-            margin: 20px 0;
-            padding: 15px;
-            border: 1px solid #000000;
-        }
-        .info-section h2 {
-            color: #000000;
+        .welcome-text {
             font-size: 18px;
-            margin-top: 0;
-            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #0f0f0e;
+        }
+        .info-box {
+            background-color: #fafaf9;
+            border: 1px solid #e8e8e6;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 24px 0;
         }
         .info-row {
-            margin: 10px 0;
-            padding: 5px 0;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 14px;
         }
         .info-label {
-            font-weight: bold;
-            display: inline-block;
-            width: 150px;
+            color: #706f6c;
+            font-weight: 500;
         }
         .info-value {
-            color: #000000;
+            color: #0f0f0e;
+            font-weight: 600;
         }
-        .registration-id {
-            background-color: #FFFFFF;
-            color: #000000;
-            padding: 10px;
-            text-align: center;
-            font-weight: bold;
-            font-size: 16px;
-            margin: 20px 0;
-            letter-spacing: 2px;
+        .school-code {
+            font-family: monospace;
+            background: #eee;
+            padding: 2px 6px;
+            border-radius: 4px;
         }
-        .events-list {
-            margin: 10px 0;
-        }
-        .event-item {
-            margin: 10px 0;
-            padding: 10px;
-            border: 1px solid #FFFFFF;
-        }
-        .event-name {
-            font-weight: bold;
-            text-transform: uppercase;
-        }
-        .participants {
-            margin-top: 5px;
-            padding-left: 20px;
+        .btn {
+            display: inline-block;
+            background: #1a1a1a;
+            color: #ffffff;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            margin-top: 16px;
         }
         .footer {
+            margin-top: 40px;
+            padding-top: 24px;
+            border-top: 1px solid #e8e8e6;
+            font-size: 13px;
+            color: #a8a29e;
             text-align: center;
-            margin-top: 30px;
-            padding-top: 20px;
-            border-top: 1px solid #000000;
-            font-size: 12px;
-            color: #000000;
-        }
-        .link {
-            color: #000000;
-            text-decoration: underline;
         }
     </style>
 </head>
 <body>
     <div class="container">
         <div class="header">
-            <h1>CODE 2K26</h1>
-            <div class="success-icon">✓</div>
-            <h2>Registration Confirmed!</h2>
+            <div class="brand">CODE 2K26</div>
+            <div class="subtitle">Official Team Dashboard Access</div>
         </div>
         
         <div class="content">
-            <p>Hello {{ teacher_name }},</p>
-            <p>Your registration is confirmed for CODE 2K26. Participants from Primary and Middle have to join WhatsApp group and participants from Senior have to join Discord Server. Below are your registration details:</p>
+            <div class="welcome-text">Welcome, {{ teacher_name }}!</div>
+            <p>Your school account has been successfully created. You can now access your dashboard to register participants and manage your events.</p>
             
-            <div class="registration-id">{{ school_code }}</div>
-            
-            <div class="info-section">
-                <h2>School Information</h2>
+            <div class="info-box">
                 <div class="info-row">
-                    <span class="info-label">School Name:</span>
+                    <span class="info-label">School:</span>
                     <span class="info-value">{{ school_name }}</span>
                 </div>
                 <div class="info-row">
                     <span class="info-label">School Code:</span>
-                    <span class="info-value">{{ school_code }}</span>
-                </div>
-                <div class="info-row">
-                    <span class="info-label">Registration ID:</span>
-                    <span class="info-value">{{ school_code }}</span>
+                    <span class="info-value school-code">{{ school_code }}</span>
                 </div>
             </div>
+
+            <p>Please log in to the dashboard to complete your student registrations for the Primary, Middle, and Senior categories.</p>
             
-            <div class="info-section">
-                <h2>Registered Events</h2>
-                <div class="events-list">
-                    {% for event_name, participants in events.items %}
-                    <div class="event-item">
-                        <div class="event-name">{{ event_name }}</div>
-                        <div class="participants">
-                            {% for participant in participants %}
-                            • {{ participant }}<br>
-                            {% endfor %}
-                        </div>
-                    </div>
-                    {% endfor %}
-                </div>
-            </div>
+            <a href="https://www.code2k26.xyz/login" class="btn">Go to Dashboard</a>
         </div>
         
         <div class="footer">
-            <p>Thank you for registering for CODE 2K26!</p>
-            <p>For any queries, please contact us.</p>
+            <p>Questions? Just reply to this email.</p>
+            <p>&copy; CODE 2K26 Organizing Committee</p>
         </div>
     </div>
 </body>

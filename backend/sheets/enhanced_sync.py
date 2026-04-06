@@ -49,7 +49,7 @@ def rate_limited_operation(func, *args, **kwargs):
         
         if time_since_last < MIN_REQUESTS_INTERVAL:
             sleep_time = MIN_REQUESTS_INTERVAL - time_since_last
-            logger.info(f"Rate limiting: sleeping for {sleep_time:.2f} seconds")
+            # logger.info(f"Rate limiting: sleeping for {sleep_time:.2f} seconds")
             time.sleep(sleep_time)
         
         _last_request_time = time.time()
