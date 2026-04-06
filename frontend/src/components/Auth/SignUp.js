@@ -14,6 +14,7 @@ export default function SignUp() {
   const [errors, setErrors] = useState({});
   const [generalError, setGeneralError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [isNavigating, setIsNavigating] = useState(false);
 
   const [showGuide, setShowGuide] = useState(false);
 
@@ -43,8 +44,10 @@ export default function SignUp() {
       });
       localStorage.setItem('access_token', loginRes.data.access);
       localStorage.setItem('refresh_token', loginRes.data.refresh);
+      setIsNavigating(true);
       navigate('/dashboard');
     } catch (err) {
+      setLoading(false);
       if (err.response && err.response.data) {
         const data = err.response.data;
         // DRF returns field-level errors as {field: [errors]}
@@ -83,25 +86,31 @@ export default function SignUp() {
           backdropFilter: 'blur(10px)', 
           border: '1px solid var(--border-color)', 
           padding: '6px 14px', 
-          borderRadius: '8px', 
+          borderRadius: '4px', 
           fontSize: '0.65rem', 
           fontWeight: 800, 
           letterSpacing: '0.08em', 
           cursor: 'pointer', 
-          boxShadow: '0 2px 0 var(--border-strong)', 
+          boxShadow: isNavigating ? 'none' : '0 2px 0 var(--border-strong)', 
           color: 'var(--text-primary)',
-          transition: 'transform 0.1s ease, box-shadow 0.1s ease',
-          userSelect: 'none'
+          transition: 'transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.1s ease, opacity 0.35s ease',
+          userSelect: 'none',
+          opacity: isNavigating ? 0.3 : 1,
+          pointerEvents: isNavigating ? 'none' : 'auto',
+          transform: isNavigating ? 'translateX(-12px)' : 'translateY(0)'
         }}
         onMouseDown={e => {
+          if (isNavigating) return;
           e.currentTarget.style.transform = 'translateY(1px)';
           e.currentTarget.style.boxShadow = '0 1px 0 var(--border-strong)';
         }}
         onMouseUp={e => {
+          if (isNavigating) return;
           e.currentTarget.style.transform = 'translateY(0)';
           e.currentTarget.style.boxShadow = '0 2px 0 var(--border-strong)';
         }}
         onMouseLeave={e => {
+          if (isNavigating) return;
           e.currentTarget.style.transform = 'translateY(0)';
           e.currentTarget.style.boxShadow = '0 2px 0 var(--border-strong)';
         }}
