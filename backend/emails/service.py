@@ -4,6 +4,7 @@ Email service for sending registration emails with improved error handling.
 from django.core.mail import send_mail
 from django.template.loader import render_to_string
 from django.conf import settings
+import resend
 import logging
 
 logger = logging.getLogger(__name__)
@@ -94,20 +95,28 @@ def send_registration_email(registration):
             logger.error("DEFAULT_FROM_EMAIL is not configured")
             return
             
-        if not registration.school_email:
-            logger.error(f"No school email for registration {registration.school_code}")
-            return
-            
-        send_mail(
-            subject=subject,
-            message='',  # Plain text version (empty, HTML only)
-            from_email=settings.DEFAULT_FROM_EMAIL,
-            recipient_list=[registration.school_email],
-            html_message=html_message,
-            fail_silently=False,  # Surface errors to logs
-        )
+        # Use Resend API instead of SMTP
+        resend.api_key = getattr(settings, "RESEND_API_KEY", "")
         
-        logger.info(f"Registration email sent successfully for {registration.school_code}")
+        try:
+            resend.Emails.send({
+                "from": settings.DEFAULT_FROM_EMAIL,
+                "to": [registration.school_email],
+                "subject": subject,
+                "html": html_message,
+            })
+            logger.info(f"Registration email sent via Resend for {registration.school_code}")
+        except Exception as e:
+            logger.error(f"Resend API error for {registration.school_code}: {str(e)}")
+            # Fallback to standard send_mail just in case
+            send_mail(
+                subject=subject,
+                message='',
+                from_email=settings.DEFAULT_FROM_EMAIL,
+                recipient_list=[registration.school_email],
+                html_message=html_message,
+                fail_silently=False,
+            )
         
     except Exception as e:
         logger.error(f"Failed to send registration email for {registration.school_code}: {str(e)}", exc_info=True)
@@ -184,20 +193,28 @@ def send_registration_update_email(registration):
             logger.error("DEFAULT_FROM_EMAIL is not configured")
             return
             
-        if not registration.school_email:
-            logger.error(f"No school email for registration {registration.school_code}")
-            return
-            
-        send_mail(
-            subject=subject,
-            message='',
-            from_email=settings.DEFAULT_FROM_EMAIL,
-            recipient_list=[registration.school_email],
-            html_message=html_message,
-            fail_silently=False,  # Surface errors to logs
-        )
-        
-        logger.info(f"Registration update email sent successfully for {registration.school_code}")
+        # Use Resend API instead of SMTP
+        resend.api_key = getattr(settings, "RESEND_API_KEY", "")
+
+        try:
+            resend.Emails.send({
+                "from": settings.DEFAULT_FROM_EMAIL,
+                "to": [registration.school_email],
+                "subject": subject,
+                "html": html_message,
+            })
+            logger.info(f"Registration update email sent via Resend for {registration.school_code}")
+        except Exception as e:
+            logger.error(f"Resend API error for updates {registration.school_code}: {str(e)}")
+            # Fallback to standard send_mail
+            send_mail(
+                subject=subject,
+                message='',
+                from_email=settings.DEFAULT_FROM_EMAIL,
+                recipient_list=[registration.school_email],
+                html_message=html_message,
+                fail_silently=False,
+            )
         
     except Exception as e:
         logger.error(f"Failed to send registration update email for {registration.school_code}: {str(e)}", exc_info=True)

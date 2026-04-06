@@ -188,15 +188,9 @@ from corsheaders.defaults import default_headers
 CORS_ALLOW_HEADERS = list(default_headers) + ['AdminToken']
 
 # Email configuration
-EMAIL_BACKEND = 'django_resend.ResendBackend'
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 RESEND_API_KEY = os.getenv('RESEND_API_KEY', '')
 DEFAULT_FROM_EMAIL = os.getenv('DEFAULT_FROM_EMAIL', 'no-reply@codeclub.co.in')
-# Resend SMTP Fallback
-EMAIL_HOST = 'smtp.resend.com'
-EMAIL_PORT = 587
-EMAIL_USE_TLS = True
-EMAIL_HOST_USER = 'resend'
-EMAIL_HOST_PASSWORD = os.getenv('RESEND_API_KEY', '')os.getenv('DEFAULT_FROM_EMAIL', 'no-reply@codeclub.co.in')
 
 # Google Sheets configuration
 # Support both file path and JSON string from environment
