@@ -4,12 +4,15 @@ import api from '../../services/api';
 
 export default function SignUp() {
   const navigate = useNavigate();
+  const [step, setStep] = useState(1);
+  const [showPassword, setShowPassword] = useState(false);
   const [form, setForm] = useState({
     school_name: '',
     teacher_name: '',
     teacher_mobile: '',
     email: '',
     password: '',
+    confirm_password: '',
   });
   const [errors, setErrors] = useState({});
   const [generalError, setGeneralError] = useState('');
@@ -27,20 +30,47 @@ export default function SignUp() {
     }
   };
 
+  const handleNextStep = (e) => {
+    e.preventDefault();
+    const newErrors = {};
+    if (!form.school_name) newErrors.school_name = 'Required';
+    if (!form.teacher_name) newErrors.teacher_name = 'Required';
+    if (!form.teacher_mobile) newErrors.teacher_mobile = 'Required';
+    if (!form.email) newErrors.email = 'Required';
+    
+    if (Object.keys(newErrors).length > 0) {
+      setErrors(newErrors);
+      return;
+    }
+    setStep(2);
+    setErrors({});
+  };
+
+  const handlePrevStep = () => setStep(1);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setErrors({});
     setGeneralError('');
+    
+    if (form.password !== form.confirm_password) {
+      setErrors({ confirm_password: 'Passwords do not match' });
+      return;
+    }
+
     setLoading(true);
 
     try {
+      const submitData = { ...form };
+      delete submitData.confirm_password;
+
       // Step 1: Sign up
-      await api.post('/auth/signup/', form);
+      await api.post('/auth/signup/', submitData);
 
       // Step 2: Auto-login
       const loginRes = await api.post('/auth/login/', {
-        username: form.email,
-        password: form.password,
+        username: submitData.email,
+        password: submitData.password,
       });
       localStorage.setItem('access_token', loginRes.data.access);
       localStorage.setItem('refresh_token', loginRes.data.refresh);
@@ -50,7 +80,6 @@ export default function SignUp() {
       setLoading(false);
       if (err.response && err.response.data) {
         const data = err.response.data;
-        // DRF returns field-level errors as {field: [errors]}
         const fieldErrors = {};
         let hasFieldErrors = false;
         for (const [key, value] of Object.entries(data)) {
@@ -61,6 +90,9 @@ export default function SignUp() {
         }
         if (hasFieldErrors) {
           setErrors(fieldErrors);
+          if (!fieldErrors.password && !fieldErrors.confirm_password) {
+            setStep(1); // Go back if error is in step 1 fields
+          }
         } else {
           setGeneralError(data.detail || data.error || 'Registration failed. Please try again.');
         }
@@ -74,109 +106,36 @@ export default function SignUp() {
 
   return (
     <div className="auth-page">
+      {/* Guide Button */}
       <button 
-        onClick={toggleGuide} 
-        className="guide-button-static"
-        style={{ 
-          position: 'fixed', 
-          top: '24px', 
-          left: '24px', 
-          zIndex: 100, 
-          background: 'rgba(255, 255, 255, 0.85)', 
-          backdropFilter: 'blur(10px)', 
-          border: '1px solid var(--border-color)', 
-          padding: '6px 14px', 
-          borderRadius: '4px', 
-          fontSize: '0.65rem', 
-          fontWeight: 800, 
-          letterSpacing: '0.08em', 
-          cursor: 'pointer', 
-          boxShadow: isNavigating ? 'none' : '0 2px 0 var(--border-strong)', 
-          color: 'var(--text-primary)',
-          transition: 'transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.1s ease, opacity 0.35s ease',
-          userSelect: 'none',
-          opacity: isNavigating ? 0.3 : 1,
-          pointerEvents: isNavigating ? 'none' : 'auto',
-          transform: isNavigating ? 'translateX(-12px)' : 'translateY(0)'
-        }}
-        onMouseDown={e => {
-          if (isNavigating) return;
-          e.currentTarget.style.transform = 'translateY(1px)';
-          e.currentTarget.style.boxShadow = '0 1px 0 var(--border-strong)';
-        }}
-        onMouseUp={e => {
-          if (isNavigating) return;
-          e.currentTarget.style.transform = 'translateY(0)';
-          e.currentTarget.style.boxShadow = '0 2px 0 var(--border-strong)';
-        }}
-        onMouseLeave={e => {
-          if (isNavigating) return;
-          e.currentTarget.style.transform = 'translateY(0)';
-          e.currentTarget.style.boxShadow = '0 2px 0 var(--border-strong)';
-        }}
+        onClick={toggleGuide}
+        className={`guide-btn${isNavigating ? ' navigating' : ''}`}
       >
         GUIDE
       </button>
 
-      {/* Translucent Guide Panel */}
+      {/* Guide Overlay */}
       {showGuide && (
-        <div 
-          onClick={toggleGuide}
-          style={{
-            position: 'fixed',
-            inset: 0,
-            zIndex: 1000,
-            background: 'rgba(248, 248, 247, 0.4)',
-            backdropFilter: 'blur(12px)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: '24px',
-            animation: 'fadeIn 0.2s ease'
-          }}
-        >
-          <div 
-            onClick={e => e.stopPropagation()}
-            className="card"
-            style={{
-              maxWidth: '480px',
-              border: '1px solid var(--border-strong)',
-              boxShadow: 'var(--shadow-md)',
-              position: 'relative'
-            }}
-          >
-            <button 
-              onClick={toggleGuide}
-              style={{
-                position: 'absolute',
-                top: '16px',
-                right: '16px',
-                background: 'none',
-                border: 'none',
-                fontSize: '1.2rem',
-                cursor: 'pointer',
-                color: 'var(--text-muted)'
-              }}
-            >
-              Ã—
-            </button>
-            <h2 style={{ marginBottom: '1.5rem', fontFamily: 'Space Grotesk' }}>Quick Guide</h2>
+        <div className="guide-overlay" onClick={toggleGuide}>
+          <div className="card guide-panel" onClick={e => e.stopPropagation()}>
+            <button className="guide-close" onClick={toggleGuide}>Ã—</button>
+            <h2 style={{ marginBottom: '1.5rem', fontFamily: '"Space Grotesk", sans-serif' }}>How it works</h2>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
               <div>
                 <h3 style={{ fontSize: '0.9375rem', marginBottom: '0.25rem' }}>1. Create an Account</h3>
-                <p>Register your school to get access to the Team Dashboard. This account is for the school's point of contact.</p>
+                <p>Register your school to get access to the Team Dashboard.</p>
               </div>
               <div>
-                <h3 style={{ fontSize: '0.9375rem', marginBottom: '0.25rem' }}>2. Individual Logins</h3>
-                <p>Once registered, you can log in to the dashboard any time to manage your school's entry.</p>
+                <h3 style={{ fontSize: '0.9375rem', marginBottom: '0.25rem' }}>2. Log In Anytime</h3>
+                <p>Use your credentials to access the dashboard and manage your entry.</p>
               </div>
               <div>
-                <h3 style={{ fontSize: '0.9375rem', marginBottom: '0.25rem' }}>3. Log Student Participants</h3>
-                <p>Use the dashboard to enter the names of students participating in any of the 17 events at CODE 2K26.</p>
+                <h3 style={{ fontSize: '0.9375rem', marginBottom: '0.25rem' }}>3. Add Participants</h3>
+                <p>Enter student names for any of the 17 events at CODE 2K26.</p>
               </div>
               <div>
-                <h3 style={{ fontSize: '0.9375rem', marginBottom: '0.25rem' }}>4. Automatic Sync</h3>
-                <p>Your entries are synced instantly to the main participation sheet. You can always edit them later.</p>
+                <h3 style={{ fontSize: '0.9375rem', marginBottom: '0.25rem' }}>4. Auto Sync</h3>
+                <p>Entries sync instantly. You can edit them anytime before the deadline.</p>
               </div>
             </div>
             <button 
@@ -202,87 +161,120 @@ export default function SignUp() {
           </div>
         )}
 
-        <form onSubmit={handleSubmit}>
-          <div className="form-group">
-            <label className="form-label" htmlFor="signup-school">School Name</label>
-            <input
-              id="signup-school"
-              type="text"
-              className="form-input"
-              placeholder="Enter your school name"
-              value={form.school_name}
-              onChange={handleChange('school_name')}
-              required
-              autoFocus
-            />
-            {errors.school_name && <div className="error-message">{errors.school_name}</div>}
-          </div>
+        <form onSubmit={step === 1 ? handleNextStep : handleSubmit}>
+          {step === 1 ? (
+            <>
+              <div className="form-group">
+                <label className="form-label" htmlFor="signup-school">School Name</label>
+                <input
+                  id="signup-school"
+                  type="text"
+                  className="form-input"
+                  placeholder="Enter your school name"
+                  value={form.school_name}
+                  onChange={handleChange('school_name')}
+                  required
+                  autoFocus
+                />
+                {errors.school_name && <div className="error-message">{errors.school_name}</div>}
+              </div>
 
-          <div className="form-group">
-            <label className="form-label" htmlFor="signup-teacher">Teacher Name</label>
-            <input
-              id="signup-teacher"
-              type="text"
-              className="form-input"
-              placeholder="Full name of Teacher In-Charge"
-              value={form.teacher_name}
-              onChange={handleChange('teacher_name')}
-              required
-            />
-            {errors.teacher_name && <div className="error-message">{errors.teacher_name}</div>}
-          </div>
+              <div className="form-group">
+                <label className="form-label" htmlFor="signup-teacher">Teacher Name</label>
+                <input
+                  id="signup-teacher"
+                  type="text"
+                  className="form-input"
+                  placeholder="Full name of Teacher In-Charge"
+                  value={form.teacher_name}
+                  onChange={handleChange('teacher_name')}
+                  required
+                />
+                {errors.teacher_name && <div className="error-message">{errors.teacher_name}</div>}
+              </div>
 
-          <div className="form-group">
-            <label className="form-label" htmlFor="signup-mobile">Teacher Mobile</label>
-            <input
-              id="signup-mobile"
-              type="text"
-              className="form-input"
-              placeholder="+919999999999"
-              value={form.teacher_mobile}
-              onChange={handleChange('teacher_mobile')}
-              required
-            />
-            {errors.teacher_mobile && <div className="error-message">{errors.teacher_mobile}</div>}
-          </div>
+              <div className="form-group">
+                <label className="form-label" htmlFor="signup-mobile">Teacher Mobile</label>
+                <input
+                  id="signup-mobile"
+                  type="text"
+                  className="form-input"
+                  placeholder="+919999999999"
+                  value={form.teacher_mobile}
+                  onChange={handleChange('teacher_mobile')}
+                  required
+                />
+                {errors.teacher_mobile && <div className="error-message">{errors.teacher_mobile}</div>}
+              </div>
 
-          <div className="form-group">
-            <label className="form-label" htmlFor="signup-email">Email</label>
-            <input
-              id="signup-email"
-              type="email"
-              className="form-input"
-              placeholder="teacher@school.edu"
-              value={form.email}
-              onChange={handleChange('email')}
-              required
-            />
-            {errors.email && <div className="error-message">{errors.email}</div>}
-          </div>
+              <div className="form-group">
+                <label className="form-label" htmlFor="signup-email">Email</label>
+                <input
+                  id="signup-email"
+                  type="email"
+                  className="form-input"
+                  placeholder="teacher@school.edu"
+                  value={form.email}
+                  onChange={handleChange('email')}
+                  required
+                />
+                {errors.email && <div className="error-message">{errors.email}</div>}
+              </div>
 
-          <div className="form-group">
-            <label className="form-label" htmlFor="signup-password">Password</label>
-            <input
-              id="signup-password"
-              type="password"
-              className="form-input"
-              placeholder="Minimum 8 characters"
-              value={form.password}
-              onChange={handleChange('password')}
-              required
-              minLength="8"
-            />
-            {errors.password && <div className="error-message">{errors.password}</div>}
-          </div>
+              <button type="submit" className="btn btn-primary btn-full" style={{ marginTop: '0.5rem' }}>
+                Continue →
+              </button>
+            </>
+          ) : (
+            <>
+              <div className="form-group">
+                <label className="form-label" htmlFor="signup-password">Password</label>
+                <div className="password-input-wrapper">
+                  <input
+                    id="signup-password"
+                    type={showPassword ? "text" : "password"}
+                    className="form-input"
+                    placeholder="Minimum 8 characters"
+                    value={form.password}
+                    onChange={handleChange('password')}
+                    required
+                    minLength="8"
+                    autoFocus
+                  />
+                  <button type="button" className="password-toggle" onClick={() => setShowPassword(!showPassword)}>
+                    {showPassword ? "Hide" : "Show"}
+                  </button>
+                </div>
+                {errors.password && <div className="error-message">{errors.password}</div>}
+              </div>
 
-          <button
-            type="submit"
-            className="btn btn-primary btn-full"
-            disabled={loading}
-            id="signup-submit"
-          >
-            {loading ? 'Creating account...' : 'Register School'}
-          </button>
+              <div className="form-group">
+                <label className="form-label" htmlFor="signup-confirm-password">Confirm Password</label>
+                <div className="password-input-wrapper">
+                  <input
+                    id="signup-confirm-password"
+                    type={showPassword ? "text" : "password"}
+                    className="form-input"
+                    placeholder="Repeat your password"
+                    value={form.confirm_password}
+                    onChange={handleChange('confirm_password')}
+                    required
+                    minLength="8"
+                  />
+                </div>
+                {errors.confirm_password && <div className="error-message">{errors.confirm_password}</div>}
+              </div>
+
+              <div style={{ display: 'flex', gap: '0.75rem', marginTop: '1.5rem' }}>
+                <button type="button" className="btn btn-secondary" onClick={handlePrevStep} disabled={loading}>
+                  ← Back
+                </button>
+                <button type="submit" className="btn btn-primary" style={{ flex: 1 }} disabled={loading} id="signup-submit">
+                  {loading ? 'Creating account...' : 'Register School'}
+                </button>
+              </div>
+            </>
+          )}
         </form>
 
         <div className="auth-footer">

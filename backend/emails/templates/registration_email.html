@@ -1,18 +1,30 @@
 <!DOCTYPE html>
-<html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="x-apple-disable-message-reformatting">
+    <meta name="format-detection" content="telephone=no,address=no,email=no,date=no,url=no">
     <title>Welcome to CODE 2K26</title>
+    <!--[if mso]>
+    <noscript><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript>
+    <![endif]-->
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@400;500;600;700&display=swap');
+        
+        * { box-sizing: border-box; }
+        
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             background-color: #f8f8f7;
             color: #0f0f0e;
             margin: 0;
             padding: 40px 20px;
             line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            -webkit-text-size-adjust: 100%;
         }
         .container {
             max-width: 540px;
@@ -21,21 +33,24 @@
             border: 1px solid #e8e8e6;
             border-radius: 12px;
             padding: 40px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04);
         }
         .header {
             text-align: left;
             margin-bottom: 32px;
         }
         .brand {
+            font-family: 'Space Grotesk', 'Arial Black', sans-serif;
             font-weight: 700;
-            font-size: 24px;
+            font-size: 22px;
             letter-spacing: -0.03em;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
+            color: #0f0f0e;
         }
         .subtitle {
             color: #706f6c;
-            font-size: 16px;
+            font-size: 14px;
+            font-weight: 400;
         }
         .content {
             margin-bottom: 32px;
@@ -43,8 +58,15 @@
         .welcome-text {
             font-size: 18px;
             font-weight: 600;
-            margin-bottom: 16px;
+            margin-bottom: 12px;
             color: #0f0f0e;
+            letter-spacing: -0.01em;
+        }
+        .content p {
+            color: #706f6c;
+            font-size: 14px;
+            line-height: 1.65;
+            margin: 0 0 16px 0;
         }
         .info-box {
             background-color: #fafaf9;
@@ -56,8 +78,12 @@
         .info-row {
             display: flex;
             justify-content: space-between;
+            align-items: center;
             margin-bottom: 8px;
             font-size: 14px;
+        }
+        .info-row:last-child {
+            margin-bottom: 0;
         }
         .info-label {
             color: #706f6c;
@@ -68,65 +94,91 @@
             font-weight: 600;
         }
         .school-code {
-            font-family: monospace;
-            background: #eee;
-            padding: 2px 6px;
+            font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+            background: #f0f0ef;
+            padding: 2px 8px;
             border-radius: 4px;
+            font-size: 13px;
+            letter-spacing: 0.02em;
         }
         .btn {
             display: inline-block;
             background: #1a1a1a;
-            color: #ffffff;
-            padding: 12px 24px;
+            color: #ffffff !important;
+            padding: 12px 28px;
             border-radius: 8px;
             text-decoration: none;
-            font-weight: 500;
-            font-size: 15px;
-            margin-top: 16px;
+            font-weight: 600;
+            font-size: 14px;
+            margin-top: 8px;
+            letter-spacing: -0.01em;
         }
         .footer {
             margin-top: 40px;
             padding-top: 24px;
             border-top: 1px solid #e8e8e6;
-            font-size: 13px;
+            font-size: 12px;
             color: #a8a29e;
             text-align: center;
+            line-height: 1.7;
+        }
+        .footer a {
+            color: #0f0f0e;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .footer p {
+            margin: 0 0 4px 0;
+            color: #a8a29e;
+            font-size: 12px;
+        }
+        
+        @media only screen and (max-width: 600px) {
+            body { padding: 16px 12px; }
+            .container { padding: 28px 20px; border-radius: 10px; }
+            .brand { font-size: 20px; }
+            .welcome-text { font-size: 16px; }
+            .info-box { padding: 16px; }
+            .info-row { font-size: 13px; }
+            .btn { padding: 12px 24px; font-size: 14px; width: 100%; text-align: center; }
+        }
+        
+        @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+            .container {
+                box-shadow: 0 4px 12px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.03);
+            }
         }
     </style>
 </head>
 <body>
     <div class="container">
         <div class="header">
-            <div class="brand">CODE 2K26</div>
-            <div class="subtitle">Official Team Dashboard Access</div>
+            <div class="brand">code2k26</div>
+            <div class="subtitle">Team Dashboard Access</div>
         </div>
         
         <div class="content">
             <div class="welcome-text">Welcome, {{ teacher_name }}!</div>
-            <p>Your school account has been successfully created. You can now access your dashboard to register participants and manage your events.</p>
+            <p>Your school has been registered for CODE 2K26. Log in to your dashboard to add participants across all 17 events.</p>
             
             <div class="info-box">
                 <div class="info-row">
-                    <span class="info-label">School:</span>
+                    <span class="info-label">School</span>
                     <span class="info-value">{{ school_name }}</span>
                 </div>
                 <div class="info-row">
-                    <span class="info-label">School Code:</span>
+                    <span class="info-label">School Code</span>
                     <span class="info-value school-code">{{ school_code }}</span>
                 </div>
             </div>
 
-            <p>Please log in to the dashboard to complete your student registrations for the Primary, Middle, and Senior categories.</p>
-            
             <a href="https://www.code2k26.xyz/login" class="btn">Go to Dashboard</a>
         </div>
         
         <div class="footer">
-            <p>For support, please write to <a href="mailto:registration.code2k26@gmail.com" style="color: #0f0f0e; font-weight: 600; text-decoration: none;">registration.code2k26@gmail.com</a></p>
+            <p>For support, write to <a href="mailto:registration.code2k26@gmail.com">registration.code2k26@gmail.com</a></p>
             <p>&copy; CODE 2K26 Organizing Committee</p>
         </div>
     </div>
 </body>
 </html>
-
-
