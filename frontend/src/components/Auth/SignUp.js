@@ -71,29 +71,39 @@ export default function SignUp() {
 
   return (
     <div className="auth-page">
-      {/* Guide Button Top Left */}
       <button 
         onClick={toggleGuide} 
+        className="guide-button-static"
         style={{ 
           position: 'fixed', 
           top: '24px', 
           left: '24px', 
           zIndex: 100, 
-          background: 'rgba(255, 255, 255, 0.8)', 
-          backdropFilter: 'blur(8px)', 
+          background: 'rgba(255, 255, 255, 0.85)', 
+          backdropFilter: 'blur(10px)', 
           border: '1px solid var(--border-color)', 
-          padding: '6px 12px', 
-          borderRadius: '4px', 
-          fontSize: '0.7rem', 
-          fontWeight: 700, 
-          letterSpacing: '0.05em', 
+          padding: '6px 14px', 
+          borderRadius: '8px', 
+          fontSize: '0.65rem', 
+          fontWeight: 800, 
+          letterSpacing: '0.08em', 
           cursor: 'pointer', 
-          boxShadow: 'var(--shadow-sm)', 
+          boxShadow: '0 2px 0 var(--border-strong)', 
           color: 'var(--text-primary)',
-          opacity: loading ? 0 : 1,
-          pointerEvents: loading ? 'none' : 'auto',
-          transition: 'opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), transform 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
-          transform: loading ? 'translateX(-20px)' : 'translateX(0)'
+          transition: 'transform 0.1s ease, box-shadow 0.1s ease',
+          userSelect: 'none'
+        }}
+        onMouseDown={e => {
+          e.currentTarget.style.transform = 'translateY(1px)';
+          e.currentTarget.style.boxShadow = '0 1px 0 var(--border-strong)';
+        }}
+        onMouseUp={e => {
+          e.currentTarget.style.transform = 'translateY(0)';
+          e.currentTarget.style.boxShadow = '0 2px 0 var(--border-strong)';
+        }}
+        onMouseLeave={e => {
+          e.currentTarget.style.transform = 'translateY(0)';
+          e.currentTarget.style.boxShadow = '0 2px 0 var(--border-strong)';
         }}
       >
         GUIDE
@@ -262,7 +272,7 @@ export default function SignUp() {
             disabled={loading}
             id="signup-submit"
           >
-            {loading ? 'Creating accountâ€¦' : 'Register School'}
+            {loading ? 'Creating account...' : 'Register School'}
           </button>
         </form>
 

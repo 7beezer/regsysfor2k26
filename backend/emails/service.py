@@ -51,7 +51,7 @@ def send_registration_email(registration):
             <html>
             <head>
                 <meta charset="UTF-8">
-                <title>Registration Completed - CODE 2K26</title>
+                <title>Welcome to CODE 2K26</title>
                 <style>
                     body {{ font-family: Arial, sans-serif; line-height: 1.6; color: #333; }}
                     .container {{ max-width: 600px; margin: 0 auto; padding: 20px; }}
@@ -81,14 +81,14 @@ def send_registration_email(registration):
                         {events_list}
                     </div>
                     
-                    <p>You will receive further details soon.</p>
-                    <p>For any queries, please contact us.</p>
+                    <p>Log in to your dashboard to manage your student registrations.</p>
+                    <p>For support, please write to registration.code2k26@gmail.com</p>
                 </div>
             </body>
             </html>
             """
         
-        subject = f'Registration Completed 🎉 - CODE 2K26'
+        subject = f'Welcome to CODE 2K26'
         
         # Validate email settings
         if not settings.DEFAULT_FROM_EMAIL:
