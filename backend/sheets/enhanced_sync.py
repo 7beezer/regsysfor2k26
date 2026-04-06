@@ -246,7 +246,7 @@ def remove_registration_from_event_sheets(registration):
             logger.warning("Google Sheets not configured, skipping event sheet cleanup")
             return
         
-        logger.info(f"Removing registration {registration.school_code} from event worksheets before re-sync")
+        logger.debug(f"Removing registration {registration.school_code} from event worksheets before re-sync")
         
         # Get all worksheets and find event worksheets
         worksheets = spreadsheet.worksheets()
@@ -290,7 +290,7 @@ def remove_registration_from_event_sheets(registration):
                         logger.error(f"Failed to delete row {row_num} from {worksheet_title}: {str(e)}")
                 
                 if removed_from_worksheet > 0:
-                    logger.info(f"Removed {removed_from_worksheet} rows for registration {registration.school_code} from {worksheet_title}")
+                    logger.debug(f"Removed {removed_from_worksheet} rows for registration {registration.school_code} from {worksheet_title}")
                 elif len(rows_to_delete) > 0:
                     logger.warning(f"Found {len(rows_to_delete)} rows for registration {registration.school_code} in {worksheet_title} but failed to delete them")
                     
@@ -298,9 +298,9 @@ def remove_registration_from_event_sheets(registration):
                 logger.error(f"Failed to process worksheet {worksheet_title} for registration {registration.school_code}: {str(e)}")
         
         if total_removed > 0:
-            logger.info(f"Successfully removed total of {total_removed} participant rows for registration {registration.school_code} from event sheets")
+            logger.debug(f"Successfully removed total of {total_removed} participant rows for registration {registration.school_code} from event sheets")
         else:
-            logger.info(f"No participant rows found for registration {registration.school_code} in event sheets")
+            logger.debug(f"No participant rows found for registration {registration.school_code} in event sheets")
         
     except Exception as e:
         logger.error(f"Failed to remove registration {registration.school_code} from event sheets: {str(e)}", exc_info=True)
@@ -411,8 +411,8 @@ def sync_registration_to_event_sheets(registration):
                         registration.teacher_mobile,
                         participant.name,
                         participant.grade,
-                        registration.created_at.strftime('%Y-%m-%d %H:%M:%S'),
-                        registration.updated_at.strftime('%Y-%m-%d %H:%M:%S'),
+                        timezone.localtime(registration.created_at).strftime('%Y-%m-%d %H:%M:%S'),
+                        timezone.localtime(registration.updated_at).strftime('%Y-%m-%d %H:%M:%S'),
                     ]
                     
                     def _sync_event_operation():
@@ -424,7 +424,7 @@ def sync_registration_to_event_sheets(registration):
                         def _retry_sync_event():
                             return timeout_operation(_sync_event_operation)
                         retry_with_backoff(_retry_sync_event)
-                        logger.info(f"Successfully added participant {participant.name} to {event_name} sheet")
+                        logger.debug(f"Successfully added participant {participant.name} to {event_name} sheet")
                     except SheetRateLimitError as e:
                         logger.error(f"Rate limit exceeded for participant {participant.name} to {event_name} sheet: {str(e)}")
                         # Continue with next participant instead of failing completely
