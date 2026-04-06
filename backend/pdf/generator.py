@@ -10,6 +10,7 @@ import os
 import logging
 import threading
 import time
+from django.utils import timezone
 
 logger = logging.getLogger(__name__)
 
@@ -154,7 +155,7 @@ def generate_registration_pdf(registration):
             
             # Registered On
             pdf.cell(col_width_label, row_height, txt="Registered On:", border=1)
-            pdf.cell(col_width_value, row_height, txt=registration.created_at.strftime('%Y-%m-%d %H:%M:%S'), border=1, ln=True)
+            pdf.cell(col_width_value, row_height, txt=timezone.localtime(registration.created_at).strftime('%Y-%m-%d %H:%M:%S'), border=1, ln=True)
             
             pdf.ln(10)
 
@@ -221,7 +222,7 @@ def generate_registration_pdf(registration):
 
             # Footer
             pdf.set_font("Arial", size=10)
-            pdf.cell(200, 10, txt=f"Generated on {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}", ln=True, align='C')
+            pdf.cell(200, 10, txt=f"Generated on {timezone.localtime(timezone.now()).strftime('%Y-%m-%d %H:%M:%S')}", ln=True, align='C')
 
             # Output to file with proper error handling
             try:

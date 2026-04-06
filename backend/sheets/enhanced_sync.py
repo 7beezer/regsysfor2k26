@@ -5,6 +5,7 @@ while adding event-specific worksheets with participant details.
 Includes rate limiting and batch operations to avoid API quota issues.
 """
 from django.conf import settings
+from django.utils import timezone
 from .client import get_spreadsheet
 import logging
 import time
@@ -333,8 +334,8 @@ def sync_registration_to_main_sheet(registration):
             registration.school_email,
             registration.teacher_name,
             registration.teacher_mobile,
-            registration.created_at.strftime('%Y-%m-%d %H:%M:%S'),
-            registration.updated_at.strftime('%Y-%m-%d %H:%M:%S'),
+            timezone.localtime(registration.created_at).strftime('%Y-%m-%d %H:%M:%S'),
+            timezone.localtime(registration.updated_at).strftime('%Y-%m-%d %H:%M:%S'),
             events_str,
             participants_str,
         ]

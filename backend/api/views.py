@@ -388,17 +388,22 @@ def request_password_reset(request):
         frontend_url = settings.FRONTEND_URL.rstrip('/')
         reset_link = f"{frontend_url}/reset-password/{uid}/{token}"
 
-        send_mail(
-            subject='code2k26 — Password Reset',
-            message=f'Click the link to reset your password: {reset_link}\n\nThis link expires in 24 hours. If you did not request this, ignore this email.',
-            from_email=settings.DEFAULT_FROM_EMAIL,
-            recipient_list=[email],
-            fail_silently=False,
-        )
+        def _send_reset_email():
+            try:
+                send_mail(
+                    subject='code2k26 — Password Reset',
+                    message=f'Click the link to reset your password: {reset_link}\n\nThis link expires in 24 hours. If you did not request this, ignore this email.',
+                    from_email=settings.DEFAULT_FROM_EMAIL,
+                    recipient_list=[email],
+                    fail_silently=False,
+                )
+            except Exception as e:
+                logger.error(f"Failed to send password reset email to {email}: {str(e)}")
+
+        threading.Thread(target=_send_reset_email).start()
+
     except User.DoesNotExist:
         pass  # Don't reveal whether email exists
-    except Exception as e:
-        logger.error(f"Failed to send password reset email to {email}: {str(e)}")
 
     return Response({'message': 'If an account exists with that email, a reset link has been sent.'})
 
