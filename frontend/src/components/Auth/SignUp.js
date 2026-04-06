@@ -15,6 +15,10 @@ export default function SignUp() {
   const [generalError, setGeneralError] = useState('');
   const [loading, setLoading] = useState(false);
 
+  const [showGuide, setShowGuide] = useState(false);
+
+  const toggleGuide = () => setShowGuide(!showGuide);
+
   const handleChange = (field) => (e) => {
     setForm({ ...form, [field]: e.target.value });
     if (errors[field]) {
@@ -67,6 +71,106 @@ export default function SignUp() {
 
   return (
     <div className="auth-page">
+      {/* Guide Button Top Left */}
+      <button 
+        onClick={toggleGuide} 
+        style={{ 
+          position: 'fixed', 
+          top: '24px', 
+          left: '24px', 
+          zIndex: 100, 
+          background: 'rgba(255, 255, 255, 0.8)', 
+          backdropFilter: 'blur(8px)', 
+          border: '1px solid var(--border-color)', 
+          padding: '6px 12px', 
+          borderRadius: '4px', 
+          fontSize: '0.7rem', 
+          fontWeight: 700, 
+          letterSpacing: '0.05em', 
+          cursor: 'pointer', 
+          boxShadow: 'var(--shadow-sm)', 
+          color: 'var(--text-primary)',
+          opacity: loading ? 0 : 1,
+          pointerEvents: loading ? 'none' : 'auto',
+          transition: 'opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), transform 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
+          transform: loading ? 'translateX(-20px)' : 'translateX(0)'
+        }}
+      >
+        GUIDE
+      </button>
+
+      {/* Translucent Guide Panel */}
+      {showGuide && (
+        <div 
+          onClick={toggleGuide}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 1000,
+            background: 'rgba(248, 248, 247, 0.4)',
+            backdropFilter: 'blur(12px)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '24px',
+            animation: 'fadeIn 0.2s ease'
+          }}
+        >
+          <div 
+            onClick={e => e.stopPropagation()}
+            className="card"
+            style={{
+              maxWidth: '480px',
+              border: '1px solid var(--border-strong)',
+              boxShadow: 'var(--shadow-md)',
+              position: 'relative'
+            }}
+          >
+            <button 
+              onClick={toggleGuide}
+              style={{
+                position: 'absolute',
+                top: '16px',
+                right: '16px',
+                background: 'none',
+                border: 'none',
+                fontSize: '1.2rem',
+                cursor: 'pointer',
+                color: 'var(--text-muted)'
+              }}
+            >
+              Ã—
+            </button>
+            <h2 style={{ marginBottom: '1.5rem', fontFamily: 'Space Grotesk' }}>Quick Guide</h2>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+              <div>
+                <h3 style={{ fontSize: '0.9375rem', marginBottom: '0.25rem' }}>1. Create an Account</h3>
+                <p>Register your school to get access to the Team Dashboard. This account is for the school's point of contact.</p>
+              </div>
+              <div>
+                <h3 style={{ fontSize: '0.9375rem', marginBottom: '0.25rem' }}>2. Individual Logins</h3>
+                <p>Once registered, you can log in to the dashboard any time to manage your school's entry.</p>
+              </div>
+              <div>
+                <h3 style={{ fontSize: '0.9375rem', marginBottom: '0.25rem' }}>3. Log Student Participants</h3>
+                <p>Use the dashboard to enter the names of students participating in any of the 17 events at CODE 2K26.</p>
+              </div>
+              <div>
+                <h3 style={{ fontSize: '0.9375rem', marginBottom: '0.25rem' }}>4. Automatic Sync</h3>
+                <p>Your entries are synced instantly to the main participation sheet. You can always edit them later.</p>
+              </div>
+            </div>
+            <button 
+              className="btn btn-primary btn-full" 
+              style={{ marginTop: '2rem' }}
+              onClick={toggleGuide}
+            >
+              Got it, thanks!
+            </button>
+          </div>
+        </div>
+      )}
+
       <div className="card card-auth">
         <div className="auth-header">
           <div className="auth-brand">code2k26</div>
@@ -158,7 +262,7 @@ export default function SignUp() {
             disabled={loading}
             id="signup-submit"
           >
-            {loading ? 'Creating account…' : 'Register School'}
+            {loading ? 'Creating accountâ€¦' : 'Register School'}
           </button>
         </form>
 
