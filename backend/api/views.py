@@ -34,16 +34,20 @@ class SignUpView(generics.CreateAPIView):
         registration = serializer.save()
 
         # Sync to Google Sheets (non-blocking)
-        try:
-            enhanced_sync_registration_to_sheets(registration)
-        except Exception as e:
-            logger.error(f"Failed to sync registration {registration.school_code} to Sheets: {str(e)}")
+        def _sync_sheets():
+            try:
+                enhanced_sync_registration_to_sheets(registration)
+            except Exception as e:
+                logger.error(f"Failed to sync registration {registration.school_code} to Sheets: {str(e)}")
+        threading.Thread(target=_sync_sheets).start()
 
         # Send email (non-blocking)
-        try:
-            send_registration_email(registration)
-        except Exception as e:
-            logger.error(f"Failed to send email for registration {registration.school_code}: {str(e)}")
+        def _send_email():
+            try:
+                send_registration_email(registration)
+            except Exception as e:
+                logger.error(f"Failed to send email for registration {registration.school_code}: {str(e)}")
+        threading.Thread(target=_send_email).start()
 
         return Response(
             {'school_code': registration.school_code, 'message': 'Registration successful'},
@@ -85,16 +89,20 @@ class RegistrationViewSet(viewsets.ViewSet):
         registration = serializer.save()
 
         # Sync to Google Sheets (non-blocking)
-        try:
-            enhanced_sync_registration_to_sheets(registration)
-        except Exception as e:
-            logger.error(f"Failed to sync registration {registration.school_code} to Sheets: {str(e)}")
+        def _sync_sheets():
+            try:
+                enhanced_sync_registration_to_sheets(registration)
+            except Exception as e:
+                logger.error(f"Failed to sync registration {registration.school_code} to Sheets: {str(e)}")
+        threading.Thread(target=_sync_sheets).start()
 
         # Send update email (non-blocking)
-        try:
-            send_registration_update_email(registration)
-        except Exception as e:
-            logger.error(f"Failed to send update email for registration {registration.school_code}: {str(e)}")
+        def _send_update():
+            try:
+                send_registration_update_email(registration)
+            except Exception as e:
+                logger.error(f"Failed to send update email for registration {registration.school_code}: {str(e)}")
+        threading.Thread(target=_send_update).start()
 
         response_serializer = RegistrationSerializer(registration)
         return Response(response_serializer.data)
@@ -128,8 +136,7 @@ class RegistrationViewSet(viewsets.ViewSet):
             except Exception as e:
                 logger.error(f"Failed to cleanup sheets for {reg_data['school_code']}: {str(e)}")
 
-        t = threading.Thread(target=_cleanup, daemon=True)
-        t.start()
+        threading.Thread(target=_cleanup).start()
 
         return Response(status=status.HTTP_204_NO_CONTENT)
 
